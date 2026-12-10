@@ -14,6 +14,27 @@ import (
 	"github.com/oapi-codegen/runtime"
 )
 
+// Defines values for PulsightInternalCoreDomainAggregatorBondingCurveStateMeasure.
+const (
+	BaseSold     PulsightInternalCoreDomainAggregatorBondingCurveStateMeasure = "base_sold"
+	PriceTarget  PulsightInternalCoreDomainAggregatorBondingCurveStateMeasure = "price_target"
+	QuoteReserve PulsightInternalCoreDomainAggregatorBondingCurveStateMeasure = "quote_reserve"
+)
+
+// Valid indicates whether the value is a known member of the PulsightInternalCoreDomainAggregatorBondingCurveStateMeasure enum.
+func (e PulsightInternalCoreDomainAggregatorBondingCurveStateMeasure) Valid() bool {
+	switch e {
+	case BaseSold:
+		return true
+	case PriceTarget:
+		return true
+	case QuoteReserve:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for PulsightInternalCoreDomainAggregatorRiskLevel.
 const (
 	RiskDanger PulsightInternalCoreDomainAggregatorRiskLevel = "danger"
@@ -386,6 +407,27 @@ func (e PulsightInternalCoreDomainWebhookType) Valid() bool {
 	}
 }
 
+// Defines values for PulsightInternalCorePortsInputDatastreamUsageMode.
+const (
+	Enforce PulsightInternalCorePortsInputDatastreamUsageMode = "enforce"
+	Off     PulsightInternalCorePortsInputDatastreamUsageMode = "off"
+	Shadow  PulsightInternalCorePortsInputDatastreamUsageMode = "shadow"
+)
+
+// Valid indicates whether the value is a known member of the PulsightInternalCorePortsInputDatastreamUsageMode enum.
+func (e PulsightInternalCorePortsInputDatastreamUsageMode) Valid() bool {
+	switch e {
+	case Enforce:
+		return true
+	case Off:
+		return true
+	case Shadow:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for PulsightInternalCoreUsecasesBacktestBacktestStatus.
 const (
 	BacktestStatusCancelled PulsightInternalCoreUsecasesBacktestBacktestStatus = "cancelled"
@@ -440,6 +482,7 @@ const (
 	DeclineMaxBuysPerPosition  PulsightInternalCoreUsecasesBacktestDeclineReason = "max_buys_per_position"
 	DeclineNoBracket           PulsightInternalCoreUsecasesBacktestDeclineReason = "no_bracket"
 	DeclineNonSolQuote         PulsightInternalCoreUsecasesBacktestDeclineReason = "non_sol_quote"
+	DeclineNotLanded           PulsightInternalCoreUsecasesBacktestDeclineReason = "not_landed"
 	DeclinePoolNotSimulated    PulsightInternalCoreUsecasesBacktestDeclineReason = "pool_not_simulated"
 	DeclineRateLimited         PulsightInternalCoreUsecasesBacktestDeclineReason = "rate_limited"
 	DeclineReverted            PulsightInternalCoreUsecasesBacktestDeclineReason = "reverted"
@@ -465,6 +508,8 @@ func (e PulsightInternalCoreUsecasesBacktestDeclineReason) Valid() bool {
 	case DeclineNoBracket:
 		return true
 	case DeclineNonSolQuote:
+		return true
+	case DeclineNotLanded:
 		return true
 	case DeclinePoolNotSimulated:
 		return true
@@ -497,6 +542,24 @@ func (e PulsightInternalCoreUsecasesBacktestSide) Valid() bool {
 	case SideBuy:
 		return true
 	case SideSell:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PulsightInternalCoreUsecasesBacktestTipSubmission.
+const (
+	TipSubmissionFailover PulsightInternalCoreUsecasesBacktestTipSubmission = "failover"
+	TipSubmissionSpam     PulsightInternalCoreUsecasesBacktestTipSubmission = "spam"
+)
+
+// Valid indicates whether the value is a known member of the PulsightInternalCoreUsecasesBacktestTipSubmission enum.
+func (e PulsightInternalCoreUsecasesBacktestTipSubmission) Valid() bool {
+	switch e {
+	case TipSubmissionFailover:
+		return true
+	case TipSubmissionSpam:
 		return true
 	default:
 		return false
@@ -611,6 +674,51 @@ func (e GetMintsParamsHours) Valid() bool {
 	case N24:
 		return true
 	case N6:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetMintsByPubkeyMarketsParamsSort.
+const (
+	Last   GetMintsByPubkeyMarketsParamsSort = "last"
+	Market GetMintsByPubkeyMarketsParamsSort = "market"
+	Swaps  GetMintsByPubkeyMarketsParamsSort = "swaps"
+	Tax    GetMintsByPubkeyMarketsParamsSort = "tax"
+	Volume GetMintsByPubkeyMarketsParamsSort = "volume"
+)
+
+// Valid indicates whether the value is a known member of the GetMintsByPubkeyMarketsParamsSort enum.
+func (e GetMintsByPubkeyMarketsParamsSort) Valid() bool {
+	switch e {
+	case Last:
+		return true
+	case Market:
+		return true
+	case Swaps:
+		return true
+	case Tax:
+		return true
+	case Volume:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetMintsByPubkeyMarketsParamsOrder.
+const (
+	Asc  GetMintsByPubkeyMarketsParamsOrder = "asc"
+	Desc GetMintsByPubkeyMarketsParamsOrder = "desc"
+)
+
+// Valid indicates whether the value is a known member of the GetMintsByPubkeyMarketsParamsOrder enum.
+func (e GetMintsByPubkeyMarketsParamsOrder) Valid() bool {
+	switch e {
+	case Asc:
+		return true
+	case Desc:
 		return true
 	default:
 		return false
@@ -1247,27 +1355,63 @@ type PulsightInternalCoreDomainAggregatorAuthorityStat struct {
 
 // PulsightInternalCoreDomainAggregatorBondingCurveState defines model for pulsight_internal_core_domain_aggregator.BondingCurveState.
 type PulsightInternalCoreDomainAggregatorBondingCurveState struct {
+	// Complete The curve's condition is met: its program latched it, a price-target pool
+	// reached its target, or a graduation out of this curve is on file. It never
+	// returns to false.
+	Complete *bool `json:"complete,omitempty"`
+
+	// Done How far the curve has gone, in its measure (decimal string): the tokens
+	// sold, the quote held, or the sqrt price's rise above the pool's opening
+	// one, 0 below it. null when no event of the curve stated it.
+	Done *string `json:"done,omitempty"`
+
 	// Graduated True iff a graduation is on file for this mint.
 	Graduated *bool `json:"graduated,omitempty"`
 
 	// GraduationTargetDex Destination dex of the graduation; nil when not graduated.
 	GraduationTargetDex *string `json:"graduation_target_dex,omitempty"`
 
-	// Launchpad Launchpad slug — pumpfun_amm | raydium_launchpad | meteora_dbc.
+	// Launchpad Curve venue slug — pumpfun_amm | raydium_launchpad | meteora_dbc | meteora_dlmm_pro.
 	Launchpad *string `json:"launchpad,omitempty"`
 
-	// ProgressPct Curve progress 0..=100. nil for Raydium Launchpad / Meteora DBC
-	// (per-pool config not persisted); always set for PumpFun.
+	// Measure The quantity done and target count: the base token's raw units for
+	// base_sold, the quote token's for quote_reserve, the pool's Q64.64 sqrt
+	// price for price_target.
+	Measure *PulsightInternalCoreDomainAggregatorBondingCurveStateMeasure `json:"measure,omitempty"`
+
+	// Pool The curve's pool address, the value a Datastream curve frame carries in
+	// pool: this is the curve a frame reports when the two are equal. null when
+	// the address cannot be resolved, as for a graduation with no curve on file.
+	Pool *string `json:"pool,omitempty"`
+
+	// ProgressPct How far the curve is toward completion, 0–100: the tokens sold over the
+	// sale allocation on a base_sold curve, the quote raised over the migration
+	// threshold on a quote_reserve one, the sqrt price's rise above the pool's
+	// opening one over the rise its price-target phase requires on a
+	// price_target one, as min(done ÷ target, 1) × 100, and 100 once complete.
+	// null when it is unknown, never 0.
 	ProgressPct *float32 `json:"progress_pct,omitempty"`
 
-	// VirtualSolLamports Latest observed quote reserve of the launchpad curve, in lamports. 0
-	// for a graduation with no curve trade on file.
+	// Target The quantity at which the curve completes, in its measure (decimal
+	// string): the sale allocation, the migration threshold, or the rise of the
+	// sqrt price the pool's price-target phase requires, the opening sqrt price
+	// × (target_increase_bps − 10 000) ÷ 10 000. null when no event of the
+	// curve stated it.
+	Target *string `json:"target,omitempty"`
+
+	// VirtualSolLamports Latest observed quote reserve of a pump.fun, LaunchLab or DBC curve, in
+	// lamports. 0 on a DLMM Pro pool and for a graduation with no curve trade on file.
 	VirtualSolLamports *int `json:"virtual_sol_lamports,omitempty"`
 
 	// VirtualToken Latest observed base reserve of the curve (decimal string for JSON
 	// safety). "0" when no curve trade is on file.
 	VirtualToken *string `json:"virtual_token,omitempty"`
 }
+
+// PulsightInternalCoreDomainAggregatorBondingCurveStateMeasure The quantity done and target count: the base token's raw units for
+// base_sold, the quote token's for quote_reserve, the pool's Q64.64 sqrt
+// price for price_target.
+type PulsightInternalCoreDomainAggregatorBondingCurveStateMeasure string
 
 // PulsightInternalCoreDomainAggregatorBundlerEntry defines model for pulsight_internal_core_domain_aggregator.BundlerEntry.
 type PulsightInternalCoreDomainAggregatorBundlerEntry struct {
@@ -1487,6 +1631,31 @@ type PulsightInternalCoreDomainAggregatorCohortStat struct {
 	// TotalPct % of circulating
 	TotalPct *float32                                           `json:"total_pct,omitempty"`
 	Wallets  *[]PulsightInternalCoreDomainAggregatorHolderEntry `json:"wallets,omitempty"`
+}
+
+// PulsightInternalCoreDomainAggregatorCopyRelation defines model for pulsight_internal_core_domain_aggregator.CopyRelation.
+type PulsightInternalCoreDomainAggregatorCopyRelation struct {
+	// AvgLagSlots AvgLagSlots is the copier's mean delay behind the leader, in slots
+	// (0 = the same slot).
+	AvgLagSlots *float32 `json:"avg_lag_slots,omitempty"`
+
+	// DaysSeen DaysSeen is the number of days of the window the relation was seen on.
+	DaysSeen *int `json:"days_seen,omitempty"`
+
+	// ReverseTokens ReverseTokens is the same count in the other direction, at most a
+	// quarter of Tokens.
+	ReverseTokens *int `json:"reverse_tokens,omitempty"`
+
+	// SameSlotShare SameSlotShare is the share of Tokens bought in the leader's own slot,
+	// 0..1.
+	SameSlotShare *float32 `json:"same_slot_share,omitempty"`
+
+	// Tokens Tokens is the number of tokens the copier bought within 25 slots after
+	// the leader over the window.
+	Tokens *int `json:"tokens,omitempty"`
+
+	// Wallet Wallet is the other wallet of the relation.
+	Wallet *string `json:"wallet,omitempty"`
 }
 
 // PulsightInternalCoreDomainAggregatorCosts defines model for pulsight_internal_core_domain_aggregator.Costs.
@@ -1987,12 +2156,26 @@ type PulsightInternalCoreDomainAggregatorMintRow struct {
 	MintAuthority *string `json:"mint_authority,omitempty"`
 	Name          *string `json:"name,omitempty"`
 
-	// PriceSparkline PriceSparkline is the mint's last-24h price shape: the USD closes of
-	// its dominant pool at 15-minute buckets, oldest→newest, at most
-	// priceSparklineMaxPoints values rounded to 6 significant digits. Only
-	// buckets that traded appear. It is a SHAPE (the client normalises to
-	// its own min/max), not a price read. Omitted below 2 points.
+	// PriceBasisPool PriceBasisPool is the pool behind PriceUsd, MarketCapUsd and the
+	// windows' pool depth: the mint's reference pool, which a live leg has to
+	// trade on to move them. nil when the mint has no priced reference pool.
+	PriceBasisPool *string `json:"price_basis_pool,omitempty"`
+
+	// PriceSparkline PriceSparkline is the mint's recent price shape in USD per whole token,
+	// oldest→newest, rounded to 6 significant digits: a SHAPE the client
+	// normalises to its own min/max, not a price read. On the listing each
+	// value is the mint's close at the end of one bucket of the regular grid
+	// PriceSparklineGrid describes — the stamped USD price of its latest
+	// priced trade on any of its pools, the rule the windows' price change
+	// closes on — over the last 96 buckets or since its first traded bucket,
+	// an outlier or a bucket with no trade carrying the previous close; on
+	// the token page, the default market's closes of every traded minute of
+	// the last 24h, at most 96. Omitted below 2 points.
 	PriceSparkline *[]float32 `json:"price_sparkline,omitempty"`
+
+	// PriceSparklineGrid PriceSparklineGrid places the listing's PriceSparkline in time. nil on
+	// the token page and wherever PriceSparkline is omitted.
+	PriceSparklineGrid *PulsightInternalCoreDomainAggregatorPriceSparklineGrid `json:"price_sparkline_grid,omitempty"`
 
 	// PriceUsd PriceUsd is the stored latest price per WHOLE token in USD (the
 	// reference pool's per-raw-unit stamp scaled by the mint's decimals);
@@ -2011,6 +2194,11 @@ type PulsightInternalCoreDomainAggregatorMintRow struct {
 	RiskVerdict *string `json:"risk_verdict,omitempty"`
 	SellCount   *int    `json:"sell_count,omitempty"`
 
+	// ShortWindowsThrough ShortWindowsThrough is, on the listing, the newest second of the mint's
+	// trades its 1m, 5m and 1h windows count, read with them: a trade of a
+	// later second is not in those windows. nil on the detail page.
+	ShortWindowsThrough *string `json:"short_windows_through,omitempty"`
+
 	// Stats Windowed stats bundle keyed by window, the same MintStatsByWindow
 	// struct GET /api/mints/:pubkey/stats returns. /api/mints (ListActive)
 	// fills the requested window and the short 1m/5m/1h windows; the other
@@ -2025,7 +2213,10 @@ type PulsightInternalCoreDomainAggregatorMintRow struct {
 	// SwapCount Activity counts. On the listing they count the `?hours` gate the page
 	// was filtered on, off the board row's gate counters; on the detail page
 	// SwapCount, BuyCount and SellCount are lifetime and TraderCount is 0.
-	// MarketsCount is the number of pools the mint trades in.
+	// MarketsCount is the number of pools the mint trades in. LastTradeTS is
+	// the mint's newest trade the row counts: on the listing, its board
+	// generation's, which the counts, the 24h window, TotalFeesSol and the
+	// price fields include and a later trade is not in.
 	SwapCount *int    `json:"swap_count,omitempty"`
 	Symbol    *string `json:"symbol,omitempty"`
 
@@ -2170,6 +2361,11 @@ type PulsightInternalCoreDomainAggregatorMintWindowStats struct {
 	NetBuySol *int `json:"net_buy_sol,omitempty"`
 	NetBuyUsd *int `json:"net_buy_usd,omitempty"`
 
+	// OpenPriceUsd OpenPriceUsd is the window's opening price in USD per whole token, the
+	// open PriceChangePct is measured from; the listing fills it, nil
+	// elsewhere and when the window has no priced leg.
+	OpenPriceUsd *float32 `json:"open_price_usd,omitempty"`
+
 	// PoolSol The reference pool's latest quote-side depth, in lamports.
 	PoolSol *int `json:"pool_sol,omitempty"`
 	PoolUsd *int `json:"pool_usd,omitempty"`
@@ -2182,6 +2378,12 @@ type PulsightInternalCoreDomainAggregatorMintWindowStats struct {
 	SellVolumeSol *int `json:"sell_volume_sol,omitempty"`
 	SellVolumeUsd *int `json:"sell_volume_usd,omitempty"`
 	SwapCount     *int `json:"swap_count,omitempty"`
+
+	// Tail Tail is, on the listing's 1m, 5m and 1h windows, the window's oldest
+	// buckets: the trades that leave it first as it slides, which a client
+	// adding later trades to the window removes as they age out. nil on every
+	// other window and surface.
+	Tail *PulsightInternalCoreDomainAggregatorMintWindowTail `json:"tail,omitempty"`
 
 	// TotalFeesSol Total network fees paid trading the mint in the window, in lamports:
 	// tx fees (base + priority) plus MEV tips over its trades.
@@ -2219,10 +2421,63 @@ type PulsightInternalCoreDomainAggregatorMintWindowStatsBundle struct {
 	TotalTxCountLifetime *int `json:"total_tx_count_lifetime,omitempty"`
 }
 
+// PulsightInternalCoreDomainAggregatorMintWindowTail defines model for pulsight_internal_core_domain_aggregator.MintWindowTail.
+type PulsightInternalCoreDomainAggregatorMintWindowTail struct {
+	// Buckets Buckets are the window's buckets with a trade that start before Until,
+	// oldest first.
+	Buckets *[]PulsightInternalCoreDomainAggregatorMintWindowTailBucket `json:"buckets,omitempty"`
+
+	// NextOpenUsd NextOpenUsd is the opening price in USD per whole token of the window's
+	// first priced bucket starting at or after Until: the window's open once
+	// every priced bucket of Buckets has left it. Omitted when no trade of the
+	// window from Until on is priced.
+	NextOpenUsd *float32 `json:"next_open_usd,omitempty"`
+
+	// StepSecs StepSecs is the width of one bucket in seconds: 1 on the 1m window, 60
+	// on the 5m and 1h windows, which sum whole minutes.
+	StepSecs *int `json:"step_secs,omitempty"`
+
+	// Until Until is the first second Buckets do not cover: every bucket of the
+	// window that starts before it is in Buckets, and the next one starts at
+	// or after it.
+	Until *string `json:"until,omitempty"`
+}
+
+// PulsightInternalCoreDomainAggregatorMintWindowTailBucket defines model for pulsight_internal_core_domain_aggregator.MintWindowTailBucket.
+type PulsightInternalCoreDomainAggregatorMintWindowTailBucket struct {
+	// OpenUsd OpenUsd is the price in USD per whole token of the bucket's first priced
+	// trade, the window's open while the bucket is its oldest priced one.
+	// Omitted when no trade of the bucket is priced.
+	OpenUsd *float32 `json:"open_usd,omitempty"`
+
+	// S S is the bucket's first second, in unix seconds.
+	S *int `json:"s,omitempty"`
+
+	// VolumeSol VolumeSol is the bucket's traded volume in lamports.
+	VolumeSol *int `json:"volume_sol,omitempty"`
+
+	// VolumeUsd VolumeUsd is the bucket's traded volume in micro-USD, the stored twin of
+	// VolumeSol.
+	VolumeUsd *int `json:"volume_usd,omitempty"`
+}
+
 // PulsightInternalCoreDomainAggregatorMoney defines model for pulsight_internal_core_domain_aggregator.Money.
 type PulsightInternalCoreDomainAggregatorMoney struct {
 	Sol *int `json:"sol,omitempty"`
 	Usd *int `json:"usd,omitempty"`
+}
+
+// PulsightInternalCoreDomainAggregatorPriceSparklineGrid defines model for pulsight_internal_core_domain_aggregator.PriceSparklineGrid.
+type PulsightInternalCoreDomainAggregatorPriceSparklineGrid struct {
+	// AsOf AsOf is when the closes were read: a trade after it is not in them.
+	AsOf *string `json:"as_of,omitempty"`
+
+	// LastBucket LastBucket is the start of the newest bucket, the one holding AsOf.
+	LastBucket *string `json:"last_bucket,omitempty"`
+
+	// StepSecs StepSecs is the width of one bucket in seconds, the narrowest of 1, 5,
+	// 15, 30, 60, 300 and 900 whose 96 buckets cover the mint's age.
+	StepSecs *int `json:"step_secs,omitempty"`
 }
 
 // PulsightInternalCoreDomainAggregatorProgramBoardCounts defines model for pulsight_internal_core_domain_aggregator.ProgramBoardCounts.
@@ -2989,6 +3244,42 @@ type PulsightInternalCoreDomainAggregatorTraderCashbackStats struct {
 	Window              *PulsightInternalCoreDomainAggregatorWindow             `json:"window,omitempty"`
 }
 
+// PulsightInternalCoreDomainAggregatorTraderCopyRelations defines model for pulsight_internal_core_domain_aggregator.TraderCopyRelations.
+type PulsightInternalCoreDomainAggregatorTraderCopyRelations struct {
+	// Available Available is false while the ledger does not serve copy relations:
+	// every count then reads 0 and both lists are empty.
+	Available *bool `json:"available,omitempty"`
+
+	// CopiedBy CopiedBy lists the wallets that copy this one, most tokens first, at
+	// most CopiedByCount and 10 rows.
+	CopiedBy *[]PulsightInternalCoreDomainAggregatorCopyRelation `json:"copied_by,omitempty"`
+
+	// CopiedByCount CopiedByCount is the number of wallets that copy this one.
+	CopiedByCount *int `json:"copied_by_count,omitempty"`
+
+	// CopiedTokens CopiedTokens is the number of tokens this wallet bought right after a
+	// wallet it copies, summed over those wallets.
+	CopiedTokens *int `json:"copied_tokens,omitempty"`
+
+	// Copies Copies lists the wallets this one copies, most tokens first, at most
+	// CopiesCount and 10 rows.
+	Copies *[]PulsightInternalCoreDomainAggregatorCopyRelation `json:"copies,omitempty"`
+
+	// CopiesCount CopiesCount is the number of wallets this one copies.
+	CopiesCount *int `json:"copies_count,omitempty"`
+
+	// MatureTokens MatureTokens is the number of distinct mature tokens this wallet
+	// bought over the window: the denominator of its copy share.
+	MatureTokens *int `json:"mature_tokens,omitempty"`
+
+	// Wallet Wallet is the subject wallet.
+	Wallet *string `json:"wallet,omitempty"`
+
+	// WindowEnd WindowEnd is the last UTC day (YYYY-MM-DD) the relations cover; null
+	// when the wallet has no copy relation.
+	WindowEnd *string `json:"window_end,omitempty"`
+}
+
 // PulsightInternalCoreDomainAggregatorTraderPeriodStatsRow defines model for pulsight_internal_core_domain_aggregator.TraderPeriodStatsRow.
 type PulsightInternalCoreDomainAggregatorTraderPeriodStatsRow struct {
 	// ArbPnlLamports ArbPnlLamports — the window's arbitrage take-home (tx-grain), ALREADY
@@ -3301,6 +3592,10 @@ type PulsightInternalCoreDomainStrategyNodeKind = map[string]any
 // PulsightInternalCoreDomainStrategyRecord defines model for pulsight_internal_core_domain_strategy.Record.
 type PulsightInternalCoreDomainStrategyRecord struct {
 	CreatedAt *string `json:"created_at,omitempty"`
+
+	// CreatedBy CreatedBy is "automation" on a strategy an automated service wrote for
+	// its owner; absent on a strategy the owner wrote or has since edited.
+	CreatedBy *string `json:"created_by,omitempty"`
 
 	// Def Config is the visual node-graph DSL. JSON-serialised as `def`
 	// to match the frontend contract (pulsight/new-front/src/api/
@@ -3776,6 +4071,102 @@ type PulsightInternalCoreDomainWebhookNotifier struct {
 // PulsightInternalCoreDomainWebhookType defines model for pulsight_internal_core_domain_webhook.Type.
 type PulsightInternalCoreDomainWebhookType string
 
+// PulsightInternalCorePortsInputDatastreamClassUsage defines model for pulsight_internal_core_ports_input.DatastreamClassUsage.
+type PulsightInternalCorePortsInputDatastreamClassUsage struct {
+	// Bytes Bytes is the uncompressed event bytes the class's rooms carried, before its multiplier.
+	//
+	// Example: 1000000
+	Bytes *int `json:"bytes,omitempty"`
+
+	// Multiplier Multiplier is the class's multiplier in force now, the figure the class's bytes are weighted by before they are charged; null while the stream settings cannot be read.
+	//
+	// Example: 10
+	Multiplier *float32 `json:"multiplier,omitempty"`
+
+	// Weighted Weighted is the bytes times the class's multiplier when they were metered, rounded down.
+	//
+	// Example: 3000000
+	Weighted *int `json:"weighted,omitempty"`
+}
+
+// PulsightInternalCorePortsInputDatastreamClassesUsage defines model for pulsight_internal_core_ports_input.DatastreamClassesUsage.
+type PulsightInternalCorePortsInputDatastreamClassesUsage struct {
+	Bulk      *PulsightInternalCorePortsInputDatastreamClassUsage `json:"bulk,omitempty"`
+	Conflated *PulsightInternalCorePortsInputDatastreamClassUsage `json:"conflated,omitempty"`
+	Discovery *PulsightInternalCorePortsInputDatastreamClassUsage `json:"discovery,omitempty"`
+}
+
+// PulsightInternalCorePortsInputDatastreamCreditsUsage defines model for pulsight_internal_core_ports_input.DatastreamCreditsUsage.
+type PulsightInternalCorePortsInputDatastreamCreditsUsage struct {
+	// Debited Debited is the credits debited from the account's api pool, under enforce.
+	//
+	// Example: 0
+	Debited *int `json:"debited,omitempty"`
+
+	// Shadow Shadow is the credits the streams would have been debited under shadow, never taken.
+	//
+	// Example: 35
+	Shadow *int `json:"shadow,omitempty"`
+}
+
+// PulsightInternalCorePortsInputDatastreamStreamsUsage defines model for pulsight_internal_core_ports_input.DatastreamStreamsUsage.
+type PulsightInternalCorePortsInputDatastreamStreamsUsage struct {
+	// Cap Cap is the plan's cap on concurrent streams; 0 means the plan has no stream.
+	//
+	// Example: 3
+	Cap *int `json:"cap,omitempty"`
+
+	// Open Open is the account's streams open now across every gateway replica; null when they cannot be read.
+	//
+	// Example: 1
+	Open *int `json:"open,omitempty"`
+}
+
+// PulsightInternalCorePortsInputDatastreamUsage defines model for pulsight_internal_core_ports_input.DatastreamUsage.
+type PulsightInternalCorePortsInputDatastreamUsage struct {
+	// Classes Classes is the month's bytes per room class.
+	Classes *PulsightInternalCorePortsInputDatastreamClassesUsage `json:"classes,omitempty"`
+
+	// Credits Credits is the month's credits.
+	Credits *PulsightInternalCorePortsInputDatastreamCreditsUsage `json:"credits,omitempty"`
+
+	// Mode Mode is the metering mode the streams run under: off counts nothing, shadow counts and debits nothing, enforce debits the credits.
+	//
+	// Example: shadow
+	Mode *PulsightInternalCorePortsInputDatastreamUsageMode `json:"mode,omitempty"`
+
+	// Month Month is the first instant of the UTC month the figures cover.
+	Month *string `json:"month,omitempty"`
+
+	// MonthBytes MonthBytes is the month's unweighted bytes over every class: the figure the monthly cap counts, and the month_bytes a stream's usage message reports.
+	//
+	// Example: 1500000
+	MonthBytes *int `json:"month_bytes,omitempty"`
+
+	// MonthlyCapBytes MonthlyCapBytes is the plan's monthly data cap in bytes; null when the plan has none.
+	//
+	// Example: 100000000
+	MonthlyCapBytes *int `json:"monthly_cap_bytes,omitempty"`
+
+	// MonthlyCapLeftBytes MonthlyCapLeftBytes is what is left of the monthly data cap in bytes, 0 once it is reached; null when the plan has none.
+	//
+	// Example: 98500000
+	MonthlyCapLeftBytes *int `json:"monthly_cap_left_bytes,omitempty"`
+
+	// Streams Streams is the account's open streams against its plan's cap.
+	Streams *PulsightInternalCorePortsInputDatastreamStreamsUsage `json:"streams,omitempty"`
+
+	// WeightedTotal WeightedTotal is the sum of the classes' weighted bytes.
+	//
+	// Example: 3500000
+	WeightedTotal *int `json:"weighted_total,omitempty"`
+}
+
+// PulsightInternalCorePortsInputDatastreamUsageMode Mode is the metering mode the streams run under: off counts nothing, shadow counts and debits nothing, enforce debits the credits.
+//
+// Example: shadow
+type PulsightInternalCorePortsInputDatastreamUsageMode string
+
 // PulsightInternalCorePortsInputFilterCreateRequest defines model for pulsight_internal_core_ports_input.FilterCreateRequest.
 type PulsightInternalCorePortsInputFilterCreateRequest struct {
 	Filters   *[]int  `json:"filters,omitempty"`
@@ -3802,12 +4193,48 @@ type PulsightInternalCorePortsInputPlanLimitsRead struct {
 	MaxStrategies *int  `json:"max_strategies,omitempty"`
 	MaxWebhooks   *int  `json:"max_webhooks,omitempty"`
 	McpAccess     *bool `json:"mcp_access,omitempty"`
+
+	// StreamConnections StreamConnections caps the account's concurrent Datastream streams; 0 means the plan has no stream.
+	StreamConnections *int `json:"stream_connections,omitempty"`
+
+	// StreamCreditsPerMb StreamCreditsPerMB is the credits a megabyte (10^6 bytes) of weighted stream data costs.
+	StreamCreditsPerMb *int `json:"stream_credits_per_mb,omitempty"`
+
+	// StreamFirehose StreamFirehose opens the firehose rooms.
+	StreamFirehose *bool `json:"stream_firehose,omitempty"`
+
+	// StreamMonthlyMbCap StreamMonthlyMBCap caps the unweighted megabytes streamed per UTC month; 0 means no cap.
+	StreamMonthlyMbCap *int `json:"stream_monthly_mb_cap,omitempty"`
+
+	// StreamMultipliers StreamMultipliers is what a byte of each room class weighs before StreamCreditsPerMB prices it, the same for every plan; null while the stream settings have never been read, and then the plan's stream price is unknown.
+	StreamMultipliers *PulsightInternalCorePortsInputStreamMultipliers `json:"stream_multipliers,omitempty"`
+
+	// StreamRooms StreamRooms caps the rooms one stream may hold.
+	StreamRooms *int `json:"stream_rooms,omitempty"`
 }
 
 // PulsightInternalCorePortsInputStrategyValidation defines model for pulsight_internal_core_ports_input.StrategyValidation.
 type PulsightInternalCorePortsInputStrategyValidation struct {
 	Errors *[]string `json:"errors,omitempty"`
 	Valid  *bool     `json:"valid,omitempty"`
+}
+
+// PulsightInternalCorePortsInputStreamMultipliers defines model for pulsight_internal_core_ports_input.StreamMultipliers.
+type PulsightInternalCorePortsInputStreamMultipliers struct {
+	// Bulk Bulk is the multiplier of the bulk rooms, which deliver every matching event.
+	//
+	// Example: 1
+	Bulk *float32 `json:"bulk,omitempty"`
+
+	// Conflated Conflated is the multiplier of the conflated rooms, which deliver the latest state.
+	//
+	// Example: 3
+	Conflated *float32 `json:"conflated,omitempty"`
+
+	// Discovery Discovery is the multiplier of the discovery rooms, which deliver new tokens, pools and other finds.
+	//
+	// Example: 10
+	Discovery *float32 `json:"discovery,omitempty"`
 }
 
 // PulsightInternalCorePortsInputSubscriptionInfo defines model for pulsight_internal_core_ports_input.SubscriptionInfo.
@@ -3885,6 +4312,10 @@ type PulsightInternalCoreUsecasesBacktestBacktestBreakdown struct {
 // PulsightInternalCoreUsecasesBacktestBacktestDecline defines model for pulsight_internal_core_usecases_backtest.BacktestDecline.
 type PulsightInternalCoreUsecasesBacktestBacktestDecline struct {
 	BacktestId *string `json:"backtest_id,omitempty"`
+
+	// BaseFeeSol BaseFeeSol is the network fee per signature a `reverted` fill's
+	// transaction still paid (already inside the summary's base_fees_paid_sol).
+	BaseFeeSol *float32 `json:"base_fee_sol,omitempty"`
 
 	// Detail Detail is a short human-readable specific for the reason (the cap
 	// that was full, the drift that tripped the gate, …).
@@ -3979,8 +4410,12 @@ type PulsightInternalCoreUsecasesBacktestBacktestPosition struct {
 
 // PulsightInternalCoreUsecasesBacktestBacktestRecord defines model for pulsight_internal_core_usecases_backtest.BacktestRecord.
 type PulsightInternalCoreUsecasesBacktestBacktestRecord struct {
-	CreatedAt          *string                                             `json:"created_at,omitempty"`
-	Error              *string                                             `json:"error,omitempty"`
+	CreatedAt *string `json:"created_at,omitempty"`
+	Error     *string `json:"error,omitempty"`
+
+	// ExecutionCosts ExecutionCosts is the execution-cost profile stamped at submit, nil on a
+	// run from before the cost model.
+	ExecutionCosts     *PulsightInternalCoreUsecasesBacktestExecutionCosts `json:"execution_costs,omitempty"`
 	FinishedAt         *string                                             `json:"finished_at,omitempty"`
 	Id                 *string                                             `json:"id,omitempty"`
 	LatencySlots       *int                                                `json:"latency_slots,omitempty"`
@@ -4016,6 +4451,12 @@ type PulsightInternalCoreUsecasesBacktestBacktestRecord struct {
 
 // PulsightInternalCoreUsecasesBacktestBacktestRequest defines model for pulsight_internal_core_usecases_backtest.BacktestRequest.
 type PulsightInternalCoreUsecasesBacktestBacktestRequest struct {
+	// ExecutionCosts ExecutionCosts is what every transaction pays on top of the swap: the
+	// network fee per signature, the token and WSOL accounts' rent, and the
+	// landing providers whose tip floors the run charges. Every field left out
+	// takes the value live trading pays at submit.
+	ExecutionCosts *PulsightInternalCoreUsecasesBacktestExecutionCosts `json:"execution_costs,omitempty"`
+
 	// LatencySlots LatencySlots is the copy-fill landing latency in slots (blocks),
 	// 0..MaxLatencySlots. 0 (default) keeps the zero-latency model: a copy
 	// fills at the target's own post-swap price with slippage charged as a
@@ -4064,11 +4505,24 @@ type PulsightInternalCoreUsecasesBacktestBacktestStatus string
 
 // PulsightInternalCoreUsecasesBacktestBacktestSummary defines model for pulsight_internal_core_usecases_backtest.BacktestSummary.
 type PulsightInternalCoreUsecasesBacktestBacktestSummary struct {
+	// AtaRentLockedSol AtaRentLockedSol is the token-account rent still locked at the end of the
+	// run: one deposit per position left open. Never P&L — it comes back when
+	// the position closes.
+	AtaRentLockedSol *float32 `json:"ata_rent_locked_sol,omitempty"`
+
 	// AvgLandingDriftBps AvgLandingDriftBps is the mean ADVERSE-signed drift (bps) actually
 	// crossed by the run's FILLED copies — what latency cost on the fills that
 	// went through (reverted ones are excluded; their cost shows as
 	// RevertFeesSol + missed entries). Nil when the run had no landing fills.
 	AvgLandingDriftBps *float32 `json:"avg_landing_drift_bps,omitempty"`
+
+	// BaseFeesPaidSol BaseFeesPaidSol is the network fee per signature every fill and every
+	// reverted fill paid, folded out of realized PnL like priority fees.
+	BaseFeesPaidSol *float32 `json:"base_fees_paid_sol,omitempty"`
+
+	// BuysNotLanded BuysNotLanded counts the buys sent that did not land, by the run's
+	// execution_costs failure rates (`not_landed` declines on the buy side).
+	BuysNotLanded *int `json:"buys_not_landed,omitempty"`
 
 	// CapitalModel CapitalModel is how the run's cash constrained its buys: "portfolio" or
 	// "unlimited". Absent on a run from before the cash gate, which never
@@ -4112,9 +4566,10 @@ type PulsightInternalCoreUsecasesBacktestBacktestSummary struct {
 	// target's swap and our simulated landing. Unlike CopiesSkippedUnpriced
 	// this is an EXECUTION OUTCOME, not a coverage gap — the data was fine,
 	// the market moved, and a real transaction would have landed and reverted.
-	// Each revert still pays its tip + priority fee (folded into
-	// FeesPaidSol/TipsPaidSol and broken out in RevertFeesSol). Only possible
-	// on latency_slots > 0 runs. Additive JSONB field — old rows decode as 0.
+	// Each revert still pays its priority fee and base fee (folded into
+	// FeesPaidSol and BaseFeesPaidSol and broken out in RevertFeesSol). Only
+	// possible on latency_slots > 0 runs. Additive JSONB field — old rows
+	// decode as 0.
 	CopiesReverted *int `json:"copies_reverted,omitempty"`
 
 	// CopiesSkippedNonSolQuote CopiesSkippedNonSolQuote is the part of CopiesSkippedUnpriced whose
@@ -4166,6 +4621,10 @@ type PulsightInternalCoreUsecasesBacktestBacktestSummary struct {
 	EmitBuysDeclined *int     `json:"emit_buys_declined,omitempty"`
 	EndingBalanceSol *float32 `json:"ending_balance_sol,omitempty"`
 
+	// ExecutionCosts ExecutionCosts echoes the execution-cost profile the run charged. Absent
+	// on a run from before the cost model, which charged none of it.
+	ExecutionCosts *PulsightInternalCoreUsecasesBacktestExecutionCosts `json:"execution_costs,omitempty"`
+
 	// ExitsAtFallbackMark ExitsAtFallbackMark counts signal-driven exits whose triggering swap
 	// could not be priced (no SOL price on the leg, or no honest post-swap
 	// price) and that filled anyway on the run's own market: at the last mark
@@ -4215,6 +4674,11 @@ type PulsightInternalCoreUsecasesBacktestBacktestSummary struct {
 	// NativeReservePct NativeReservePct echoes the run's native reserve (req.NativeReservePct).
 	NativeReservePct *float32 `json:"native_reserve_pct,omitempty"`
 
+	// NotLandedFeesSol NotLandedFeesSol is the priority fee and base fee total the transactions
+	// that failed on chain burned. Already included in FeesPaidSol and
+	// BaseFeesPaidSol.
+	NotLandedFeesSol *float32 `json:"not_landed_fees_sol,omitempty"`
+
 	// OurAvgPriceImpactPct Price-impact rollups, in percent of mid. "Our*" averages over every
 	// simulated trade that had a pool snapshot; "Target*" averages over the
 	// copy trades that mirrored a target swap 1:1 (same timestamp). Zero when
@@ -4253,12 +4717,11 @@ type PulsightInternalCoreUsecasesBacktestBacktestSummary struct {
 	PositionsOpenedUnmarked *int     `json:"positions_opened_unmarked,omitempty"`
 	RealizedPnlSol          *float32 `json:"realized_pnl_sol,omitempty"`
 
-	// RevertFeesSol RevertFeesSol is the tip + priority-fee total burned by CopiesReverted
-	// fills — money spent on txs that opened or closed nothing. Already
-	// included in FeesPaidSol/TipsPaidSol; broken out so the cost of a
-	// too-tight slippage setting is visible on its own. NOT walked into
-	// MaxDrawdownSol (the drawdown walk only sees trade rows) — a documented
-	// approximation.
+	// RevertFeesSol RevertFeesSol is the priority fee and base fee total burned by
+	// CopiesReverted fills — money spent on txs that opened or closed nothing,
+	// their tips rolling back. Already included in FeesPaidSol and
+	// BaseFeesPaidSol; broken out so the cost of a too-tight slippage setting
+	// is visible on its own.
 	RevertFeesSol *float32 `json:"revert_fees_sol,omitempty"`
 	RoiPct        *float32 `json:"roi_pct,omitempty"`
 
@@ -4268,6 +4731,10 @@ type PulsightInternalCoreUsecasesBacktestBacktestSummary struct {
 	// whatever is left at the end is marked in HeldPositions. Additive JSONB
 	// field — old rows decode as 0.
 	ScopeExitsUnpriced *int `json:"scope_exits_unpriced,omitempty"`
+
+	// SellsNotLanded SellsNotLanded counts the sales sent that did not land, every resend
+	// included (`not_landed` declines on the sell side).
+	SellsNotLanded *int `json:"sells_not_landed,omitempty"`
 
 	// SimulationAssumptions SimulationAssumptions is free-text notes about which real-world
 	// cost components the simulator did NOT model (route hops, MEV,
@@ -4291,11 +4758,19 @@ type PulsightInternalCoreUsecasesBacktestBacktestSummary struct {
 	// selection that stopped at its candidate cap. Additive JSONB field.
 	Warnings *[]string `json:"warnings,omitempty"`
 	Wins     *int      `json:"wins,omitempty"`
+
+	// WsolRentSol WsolRentSol is the WSOL account's rent the run's first buy locked; 0
+	// when the run bought nothing.
+	WsolRentSol *float32 `json:"wsol_rent_sol,omitempty"`
 }
 
 // PulsightInternalCoreUsecasesBacktestBacktestTrade defines model for pulsight_internal_core_usecases_backtest.BacktestTrade.
 type PulsightInternalCoreUsecasesBacktestBacktestTrade struct {
-	BacktestId *string  `json:"backtest_id,omitempty"`
+	BacktestId *string `json:"backtest_id,omitempty"`
+
+	// BaseFeeSol BaseFeeSol is the network fee this fill's transaction paid per
+	// signature, folded out of realized PnL like FeeSol.
+	BaseFeeSol *float32 `json:"base_fee_sol,omitempty"`
 	FeeSol     *float32 `json:"fee_sol,omitempty"`
 	Idx        *int     `json:"idx,omitempty"`
 
@@ -4323,12 +4798,18 @@ type PulsightInternalCoreUsecasesBacktestBacktestTrade struct {
 	// Nil when the engine had no pool snapshot at the tick (impact unknown →
 	// pricing degraded to slippage-only). A buy moves price up, a sell down;
 	// the magnitude is recorded either way.
-	PriceImpactPct *float32                                         `json:"price_impact_pct,omitempty"`
-	PricePerToken  *float32                                         `json:"price_per_token,omitempty"`
-	RealizedPnlSol *float32                                         `json:"realized_pnl_sol,omitempty"`
-	Side           *PulsightInternalCoreUsecasesBacktestSide        `json:"side,omitempty"`
-	SolAmount      *float32                                         `json:"sol_amount,omitempty"`
-	Source         *PulsightInternalCoreUsecasesBacktestTradeSource `json:"source,omitempty"`
+	PriceImpactPct *float32 `json:"price_impact_pct,omitempty"`
+	PricePerToken  *float32 `json:"price_per_token,omitempty"`
+	RealizedPnlSol *float32 `json:"realized_pnl_sol,omitempty"`
+
+	// RentSol RentSol is the account rent this fill moved out of the cash: the token
+	// account's on the buy that opens a position, plus the WSOL account's on
+	// the run's first buy; negative on the sale that closes the position, when
+	// the token account's rent comes back. Locked capital, never P&L.
+	RentSol   *float32                                         `json:"rent_sol,omitempty"`
+	Side      *PulsightInternalCoreUsecasesBacktestSide        `json:"side,omitempty"`
+	SolAmount *float32                                         `json:"sol_amount,omitempty"`
+	Source    *PulsightInternalCoreUsecasesBacktestTradeSource `json:"source,omitempty"`
 
 	// SwapFeeBps SwapFeeBps is the venue swap fee this fill paid, rounded to the nearest
 	// basis point; the fill itself is charged to the millionth.
@@ -4371,6 +4852,62 @@ type PulsightInternalCoreUsecasesBacktestEquityCurve struct {
 type PulsightInternalCoreUsecasesBacktestEquityPoint struct {
 	BalanceSol *float32 `json:"balance_sol,omitempty"`
 	Ts         *string  `json:"ts,omitempty"`
+}
+
+// PulsightInternalCoreUsecasesBacktestExecutionCosts defines model for pulsight_internal_core_usecases_backtest.ExecutionCosts.
+type PulsightInternalCoreUsecasesBacktestExecutionCosts struct {
+	// AtaRentLamports AtaRentLamports is the rent deposit of the token account a position
+	// opens: it leaves the cash at the position's opening fill and comes back
+	// when a sale closes the position entirely, so it is locked capital, never
+	// P&L, and stays locked while any remainder rides. Default 2039280.
+	AtaRentLamports *int `json:"ata_rent_lamports,omitempty"`
+
+	// BaseFeeLamports BaseFeeLamports is the network fee each transaction pays per signature,
+	// on every fill and every reverted fill. Default 5000.
+	BaseFeeLamports *int `json:"base_fee_lamports,omitempty"`
+
+	// BuyDroppedRate BuyDroppedRate is the share of sent buys that never reach the chain
+	// (dropped or expired): the buy fills nothing and pays nothing. 0..1,
+	// default 0 until the live calibration is validated.
+	BuyDroppedRate *float32 `json:"buy_dropped_rate,omitempty"`
+
+	// BuyFailedRate BuyFailedRate is the share of sent buys that land on chain and fail for
+	// a cause the run does not simulate itself: the buy fills nothing, burns
+	// its priority fee and base fee, and its tip rolls back with it. 0..1,
+	// default 0.
+	BuyFailedRate *float32 `json:"buy_failed_rate,omitempty"`
+
+	// LandingSeed LandingSeed seeds the draw that decides which transactions do not land:
+	// each one is drawn from the seed, the mint, the side, the attempt and the
+	// triggering swap's signature (a candle-driven fill's second otherwise),
+	// so a run and its re-run lose the same transactions. Default 0.
+	LandingSeed *int `json:"landing_seed,omitempty"`
+
+	// SellDroppedRate SellDroppedRate is the share of sent sales that never reach the chain:
+	// the position stays open and nothing is paid; the sale is sent again as
+	// the exit's retry_attempts allow (3 times for a scope exit), else its
+	// exit re-arms. 0..1, default 0.
+	SellDroppedRate *float32 `json:"sell_dropped_rate,omitempty"`
+
+	// SellFailedRate SellFailedRate is the share of sent sales that land on chain and fail:
+	// as a dropped sale, plus its priority fee and base fee burned and its tip
+	// rolled back. 0..1, default 0.
+	SellFailedRate *float32 `json:"sell_failed_rate,omitempty"`
+
+	// TipProviders TipProviders names the landing providers a live transaction is sent
+	// through (helius, jito, nextblock, …). Each raises the exec node's tip to
+	// its floor and, when the node sets none, pays its default tip. Empty
+	// (default) charges the exec node's tip as it stands.
+	TipProviders *[]string `json:"tip_providers,omitempty"`
+
+	// TipSubmission TipSubmission is how the transaction reaches those providers: "spam"
+	// (default) pays the highest of their tips, "failover" the first one's.
+	TipSubmission *PulsightInternalCoreUsecasesBacktestTipSubmission `json:"tip_submission,omitempty"`
+
+	// WsolRentLamports WsolRentLamports is the rent deposit of the run's WSOL account, taken
+	// from the cash once, at the run's first buy, and locked for the rest of
+	// the run. Default 2039280.
+	WsolRentLamports *int `json:"wsol_rent_lamports,omitempty"`
 }
 
 // PulsightInternalCoreUsecasesBacktestMintBreakdown defines model for pulsight_internal_core_usecases_backtest.MintBreakdown.
@@ -4464,6 +5001,9 @@ type PulsightInternalCoreUsecasesBacktestTimeRange struct {
 	From *string `json:"from,omitempty"`
 	To   *string `json:"to,omitempty"`
 }
+
+// PulsightInternalCoreUsecasesBacktestTipSubmission defines model for pulsight_internal_core_usecases_backtest.TipSubmission.
+type PulsightInternalCoreUsecasesBacktestTipSubmission string
 
 // PulsightInternalCoreUsecasesBacktestTokenScope defines model for pulsight_internal_core_usecases_backtest.TokenScope.
 type PulsightInternalCoreUsecasesBacktestTokenScope struct {
@@ -5156,12 +5696,39 @@ type GetMintsByPubkeyMarketsParams struct {
 	// Window Window (1m|5m|1h|24h|all, default 24h)
 	Window *string `form:"window,omitempty" json:"window,omitempty"`
 
+	// IncludeIdle With a window shorter than all, also list every market that did not trade in it, with zero swaps and volume; ties on the sort key rank by lifetime volume
+	IncludeIdle *bool `form:"include_idle,omitempty" json:"include_idle,omitempty"`
+
+	// Sort Rank by SOL volume (also the share's order), swap count, latest swap, tax (its known part; a pool whose swap fee is unknown ranks last either way) or market (venue, then the pair's other token). Default volume.
+	Sort *GetMintsByPubkeyMarketsParamsSort `form:"sort,omitempty" json:"sort,omitempty"`
+
+	// Order Sort direction; default desc, asc for market
+	Order *GetMintsByPubkeyMarketsParamsOrder `form:"order,omitempty" json:"order,omitempty"`
+
+	// Limit Page size, 1 to 500; every market when omitted
+	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// Offset Markets to skip before the page
+	Offset *int `form:"offset,omitempty" json:"offset,omitempty"`
+
+	// Q Search, at most 64 characters: every word must appear in the venue, the pair (either way round), the pool address or the other token's mint, ignoring case, spaces and punctuation
+	Q *string `form:"q,omitempty" json:"q,omitempty"`
+
+	// Pool Keep only these pools, at most 100
+	Pool *[]string `form:"pool,omitempty" json:"pool,omitempty"`
+
 	// MinTax Min tax in percent — each row's own tax: that pool's swap fee plus the mint's transfer fee. Compared exactly, to the millionth (`tax.buy_ppm`), on the known part: a swap fee known only as a lower bound counts as that bound, and a pool whose swap fee is unknown passes only when the mint's transfer fee alone reaches the floor.
 	MinTax *float32 `form:"min_tax,omitempty" json:"min_tax,omitempty"`
 
 	// MaxTax Max tax in percent, on the same basis as min_tax: a pool whose swap fee is unknown passes unless the mint's transfer fee alone exceeds the ceiling.
 	MaxTax *float32 `form:"max_tax,omitempty" json:"max_tax,omitempty"`
 }
+
+// GetMintsByPubkeyMarketsParamsSort defines parameters for GetMintsByPubkeyMarkets.
+type GetMintsByPubkeyMarketsParamsSort string
+
+// GetMintsByPubkeyMarketsParamsOrder defines parameters for GetMintsByPubkeyMarkets.
+type GetMintsByPubkeyMarketsParamsOrder string
 
 // GetMintsByPubkeyRiskCohortsParams defines parameters for GetMintsByPubkeyRiskCohorts.
 type GetMintsByPubkeyRiskCohortsParams struct {
@@ -5767,6 +6334,13 @@ type ClientInterface interface {
 	// Corresponds with GET /api/cashback/summary (the `GetCashbackSummary` operationId).
 	GetCashbackSummary(ctx context.Context, params *GetCashbackSummaryParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetDatastreamUsage Get Datastream usage
+	//
+	// The calling account's Datastream usage in the current UTC month: each room class's bytes, weighted bytes and multiplier in force now, their weighted total, the month's debited and shadow credits, the plan's monthly data cap and what is left of it, the metering mode, and the streams open now against the plan's cap. Read with a session or an api token carrying the stream:read scope, for the caller's own account only. Costs no credits.
+	//
+	// Corresponds with GET /api/datastream/usage (the `GetDatastreamUsage` operationId).
+	GetDatastreamUsage(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetHealth Get Health
 	//
 	// Evaluates the connectivity of backing services and returns a system status overview.
@@ -5881,7 +6455,7 @@ type ClientInterface interface {
 
 	// GetMintsByPubkeyMarkets List Mint Markets
 	//
-	// Returns per-(pool, dex) rollup with SOL-volume share (0..1) for a single mint over the requested window. `window=all` lists every market the mint ever traded on — use it to resolve markets for tokens with no recent activity. At most one pool carries `is_default: true` (window-independent): the mint's default market, the same pool an unpinned `/api/ohlcv` chart resolves to. An idle default market may be absent from short-window listings, so resolve defaults from `window=all`. Every row carries the `tax` a trade of the mint pays on that pool (its swap fee plus the mint's transfer fee); `min_tax`/`max_tax` filter on it, and `sol_volume_share` stays a share of every market's volume.
+	// Returns per-(pool, dex) rollup with SOL-volume share (0..1) for a single mint over the requested window. `window=all` lists every market the mint ever traded on — use it to resolve markets for tokens with no recent activity. At most one pool carries `is_default: true` (window-independent): the mint's default market, the same pool an unpinned `/api/ohlcv` chart resolves to, whose address `X-Default-Pool` carries whether or not it is on the page. A window shorter than `all` lists only the markets that traded in it unless `include_idle` is set. Every row carries the `tax` a trade of the mint pays on that pool (its swap fee plus the mint's transfer fee). `q`, `pool` and `min_tax`/`max_tax` filter every market of the window before `sort` ranks them and `limit`/`offset` page them; `X-Total-Count` is the number of markets the filters keep, and `sol_volume_share` stays a share of every market's volume. Without `limit` the response holds every market the filters keep.
 	//
 	// Corresponds with GET /api/mints/{pubkey}/markets (the `GetMintsByPubkeyMarkets` operationId).
 	GetMintsByPubkeyMarkets(ctx context.Context, pubkey string, params *GetMintsByPubkeyMarketsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -6093,7 +6667,7 @@ type ClientInterface interface {
 
 	// GetSwaps List Swaps
 	//
-	// Returns the ledger's trade rows filtered by `mint` and/or one-or-more `trader` params (AND-combined; at least one required). `trader` may be repeated (trader=a&trader=b) or comma-separated. `pool` narrows to one or more markets by the trade's primary pool and accepts the same repeated/comma-separated forms, OR-combined — pass the whole set when a token's market spans several pools (a graduated token's bonding curve plus the pool it migrated to). Every money field is a `{sol, usd}` pair fixed at execution (lamports and micro-USD; null = unpriced). A quote-registry mint (SOL or a registered dollar) lists the legs whose base it is, keyed by the leg, with no realized PnL. All time params are optional; with none supplied the latest rows are returned regardless of age. Supports RFC3339 from/to, Unix epoch from_ts/to_ts, and cursor-based before_ts (returns the latest rows strictly older than the cursor — no lower bound, so pagination crosses activity gaps). A page never ends inside a second: when `limit` falls inside a second, the page stops before it and the next page returns it whole, so a page can hold fewer than `limit` rows while older rows remain, and a page that is a single second returns that whole second, up to 5000 rows. Page by passing the oldest returned row's second (`floor(ts_ms / 1000)`) as before_ts until a page comes back empty; no row is skipped or repeated.
+	// Returns the ledger's trade rows filtered by `mint` and/or one-or-more `trader` params (AND-combined; at least one required). `trader` may be repeated (trader=a&trader=b) or comma-separated. `pool` narrows to one or more markets by the trade's primary pool and accepts the same repeated/comma-separated forms, OR-combined — pass the whole set when a token's market spans several pools (a graduated token's bonding curve plus the pool it migrated to). Every money field is a `{sol, usd}` pair fixed at execution (lamports and micro-USD); each figure is null only when the row is flagged unpriced in that currency and the figure is 0, so a row flagged unpriced still states the fees and costs it paid. A quote-registry mint (SOL or a registered dollar) lists the legs whose base it is, keyed by the leg, with no realized PnL. All time params are optional; with none supplied the latest rows are returned regardless of age. Supports RFC3339 from/to, Unix epoch from_ts/to_ts, and cursor-based before_ts (returns the latest rows strictly older than the cursor — no lower bound, so pagination crosses activity gaps). A page never ends inside a second: when `limit` falls inside a second, the page stops before it and the next page returns it whole, so a page can hold fewer than `limit` rows while older rows remain, and a page that is a single second returns that whole second, up to 5000 rows. Page by passing the oldest returned row's second (`floor(ts_ms / 1000)`) as before_ts until a page comes back empty; no row is skipped or repeated.
 	//
 	// Corresponds with GET /api/swaps (the `GetSwaps` operationId).
 	GetSwaps(ctx context.Context, params *GetSwapsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -6284,6 +6858,11 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /api/traders/{walletAddress}/cashback/claims (the `GetTradersByWalletAddressCashbackClaims` operationId).
 	GetTradersByWalletAddressCashbackClaims(ctx context.Context, walletAddress string, params *GetTradersByWalletAddressCashbackClaimsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetTradersByWalletAddressCopyRelations Copy-trading relations of a wallet
+	//
+	// Corresponds with GET /api/traders/{walletAddress}/copy-relations (the `GetTradersByWalletAddressCopyRelations` operationId).
+	GetTradersByWalletAddressCopyRelations(ctx context.Context, walletAddress string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetTradersByWalletAddressCreatedTokens List Trader Created Tokens
 	//
@@ -6645,6 +7224,23 @@ func (c *Client) GetCashbackSummary(ctx context.Context, params *GetCashbackSumm
 	return c.Client.Do(req)
 }
 
+// GetDatastreamUsage Get Datastream usage
+//
+// The calling account's Datastream usage in the current UTC month: each room class's bytes, weighted bytes and multiplier in force now, their weighted total, the month's debited and shadow credits, the plan's monthly data cap and what is left of it, the metering mode, and the streams open now against the plan's cap. Read with a session or an api token carrying the stream:read scope, for the caller's own account only. Costs no credits.
+//
+// Corresponds with GET /api/datastream/usage (the `GetDatastreamUsage` operationId).
+func (c *Client) GetDatastreamUsage(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetDatastreamUsageRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // GetHealth Get Health
 //
 // Evaluates the connectivity of backing services and returns a system status overview.
@@ -6919,7 +7515,7 @@ func (c *Client) GetMintsByPubkeyLpEvents(ctx context.Context, pubkey string, pa
 
 // GetMintsByPubkeyMarkets List Mint Markets
 //
-// Returns per-(pool, dex) rollup with SOL-volume share (0..1) for a single mint over the requested window. `window=all` lists every market the mint ever traded on — use it to resolve markets for tokens with no recent activity. At most one pool carries `is_default: true` (window-independent): the mint's default market, the same pool an unpinned `/api/ohlcv` chart resolves to. An idle default market may be absent from short-window listings, so resolve defaults from `window=all`. Every row carries the `tax` a trade of the mint pays on that pool (its swap fee plus the mint's transfer fee); `min_tax`/`max_tax` filter on it, and `sol_volume_share` stays a share of every market's volume.
+// Returns per-(pool, dex) rollup with SOL-volume share (0..1) for a single mint over the requested window. `window=all` lists every market the mint ever traded on — use it to resolve markets for tokens with no recent activity. At most one pool carries `is_default: true` (window-independent): the mint's default market, the same pool an unpinned `/api/ohlcv` chart resolves to, whose address `X-Default-Pool` carries whether or not it is on the page. A window shorter than `all` lists only the markets that traded in it unless `include_idle` is set. Every row carries the `tax` a trade of the mint pays on that pool (its swap fee plus the mint's transfer fee). `q`, `pool` and `min_tax`/`max_tax` filter every market of the window before `sort` ranks them and `limit`/`offset` page them; `X-Total-Count` is the number of markets the filters keep, and `sol_volume_share` stays a share of every market's volume. Without `limit` the response holds every market the filters keep.
 //
 // Corresponds with GET /api/mints/{pubkey}/markets (the `GetMintsByPubkeyMarkets` operationId).
 func (c *Client) GetMintsByPubkeyMarkets(ctx context.Context, pubkey string, params *GetMintsByPubkeyMarketsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -7451,7 +8047,7 @@ func (c *Client) GetSubscriptionsMe(ctx context.Context, reqEditors ...RequestEd
 
 // GetSwaps List Swaps
 //
-// Returns the ledger's trade rows filtered by `mint` and/or one-or-more `trader` params (AND-combined; at least one required). `trader` may be repeated (trader=a&trader=b) or comma-separated. `pool` narrows to one or more markets by the trade's primary pool and accepts the same repeated/comma-separated forms, OR-combined — pass the whole set when a token's market spans several pools (a graduated token's bonding curve plus the pool it migrated to). Every money field is a `{sol, usd}` pair fixed at execution (lamports and micro-USD; null = unpriced). A quote-registry mint (SOL or a registered dollar) lists the legs whose base it is, keyed by the leg, with no realized PnL. All time params are optional; with none supplied the latest rows are returned regardless of age. Supports RFC3339 from/to, Unix epoch from_ts/to_ts, and cursor-based before_ts (returns the latest rows strictly older than the cursor — no lower bound, so pagination crosses activity gaps). A page never ends inside a second: when `limit` falls inside a second, the page stops before it and the next page returns it whole, so a page can hold fewer than `limit` rows while older rows remain, and a page that is a single second returns that whole second, up to 5000 rows. Page by passing the oldest returned row's second (`floor(ts_ms / 1000)`) as before_ts until a page comes back empty; no row is skipped or repeated.
+// Returns the ledger's trade rows filtered by `mint` and/or one-or-more `trader` params (AND-combined; at least one required). `trader` may be repeated (trader=a&trader=b) or comma-separated. `pool` narrows to one or more markets by the trade's primary pool and accepts the same repeated/comma-separated forms, OR-combined — pass the whole set when a token's market spans several pools (a graduated token's bonding curve plus the pool it migrated to). Every money field is a `{sol, usd}` pair fixed at execution (lamports and micro-USD); each figure is null only when the row is flagged unpriced in that currency and the figure is 0, so a row flagged unpriced still states the fees and costs it paid. A quote-registry mint (SOL or a registered dollar) lists the legs whose base it is, keyed by the leg, with no realized PnL. All time params are optional; with none supplied the latest rows are returned regardless of age. Supports RFC3339 from/to, Unix epoch from_ts/to_ts, and cursor-based before_ts (returns the latest rows strictly older than the cursor — no lower bound, so pagination crosses activity gaps). A page never ends inside a second: when `limit` falls inside a second, the page stops before it and the next page returns it whole, so a page can hold fewer than `limit` rows while older rows remain, and a page that is a single second returns that whole second, up to 5000 rows. Page by passing the oldest returned row's second (`floor(ts_ms / 1000)`) as before_ts until a page comes back empty; no row is skipped or repeated.
 //
 // Corresponds with GET /api/swaps (the `GetSwaps` operationId).
 func (c *Client) GetSwaps(ctx context.Context, params *GetSwapsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -7893,6 +8489,21 @@ func (c *Client) GetTradersByWalletAddressCashback(ctx context.Context, walletAd
 // Corresponds with GET /api/traders/{walletAddress}/cashback/claims (the `GetTradersByWalletAddressCashbackClaims` operationId).
 func (c *Client) GetTradersByWalletAddressCashbackClaims(ctx context.Context, walletAddress string, params *GetTradersByWalletAddressCashbackClaimsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetTradersByWalletAddressCashbackClaimsRequest(c.Server, walletAddress, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetTradersByWalletAddressCopyRelations Copy-trading relations of a wallet
+//
+// Corresponds with GET /api/traders/{walletAddress}/copy-relations (the `GetTradersByWalletAddressCopyRelations` operationId).
+func (c *Client) GetTradersByWalletAddressCopyRelations(ctx context.Context, walletAddress string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetTradersByWalletAddressCopyRelationsRequest(c.Server, walletAddress)
 	if err != nil {
 		return nil, err
 	}
@@ -8958,6 +9569,33 @@ func NewGetCashbackSummaryRequest(server string, params *GetCashbackSummaryParam
 			rawQueryFragments = append(rawQueryFragments, encoded)
 		}
 		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetDatastreamUsageRequest constructs an http.Request for the GetDatastreamUsage method
+func NewGetDatastreamUsageRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/datastream/usage"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
 	}
 
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
@@ -10049,6 +10687,90 @@ func NewGetMintsByPubkeyMarketsRequest(server string, pubkey string, params *Get
 		if params.Window != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "window", *params.Window, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.IncludeIdle != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "include_idle", *params.IncludeIdle, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Sort != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort", *params.Sort, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Order != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "order", *params.Order, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Offset != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "offset", *params.Offset, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Q != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "q", *params.Q, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Pool != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "pool", *params.Pool, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -12972,6 +13694,40 @@ func NewGetTradersByWalletAddressCashbackClaimsRequest(server string, walletAddr
 	return req, nil
 }
 
+// NewGetTradersByWalletAddressCopyRelationsRequest constructs an http.Request for the GetTradersByWalletAddressCopyRelations method
+func NewGetTradersByWalletAddressCopyRelationsRequest(server string, walletAddress string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "walletAddress", walletAddress, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/traders/" + pathParam0 + "/copy-relations"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewGetTradersByWalletAddressCreatedTokensRequest constructs an http.Request for the GetTradersByWalletAddressCreatedTokens method
 func NewGetTradersByWalletAddressCreatedTokensRequest(server string, walletAddress string, params *GetTradersByWalletAddressCreatedTokensParams) (*http.Request, error) {
 	var err error
@@ -13888,6 +14644,15 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /api/cashback/summary (the `GetCashbackSummary` operationId).
 	GetCashbackSummaryWithResponse(ctx context.Context, params *GetCashbackSummaryParams, reqEditors ...RequestEditorFn) (*GetCashbackSummaryResponse, error)
 
+	// GetDatastreamUsageWithResponse Get Datastream usage
+	//
+	// The calling account's Datastream usage in the current UTC month: each room class's bytes, weighted bytes and multiplier in force now, their weighted total, the month's debited and shadow credits, the plan's monthly data cap and what is left of it, the metering mode, and the streams open now against the plan's cap. Read with a session or an api token carrying the stream:read scope, for the caller's own account only. Costs no credits.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/datastream/usage (the `GetDatastreamUsage` operationId).
+	GetDatastreamUsageWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetDatastreamUsageResponse, error)
+
 	// GetHealthWithResponse Get Health
 	//
 	// Evaluates the connectivity of backing services and returns a system status overview.
@@ -14034,7 +14799,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetMintsByPubkeyMarketsWithResponse List Mint Markets
 	//
-	// Returns per-(pool, dex) rollup with SOL-volume share (0..1) for a single mint over the requested window. `window=all` lists every market the mint ever traded on — use it to resolve markets for tokens with no recent activity. At most one pool carries `is_default: true` (window-independent): the mint's default market, the same pool an unpinned `/api/ohlcv` chart resolves to. An idle default market may be absent from short-window listings, so resolve defaults from `window=all`. Every row carries the `tax` a trade of the mint pays on that pool (its swap fee plus the mint's transfer fee); `min_tax`/`max_tax` filter on it, and `sol_volume_share` stays a share of every market's volume.
+	// Returns per-(pool, dex) rollup with SOL-volume share (0..1) for a single mint over the requested window. `window=all` lists every market the mint ever traded on — use it to resolve markets for tokens with no recent activity. At most one pool carries `is_default: true` (window-independent): the mint's default market, the same pool an unpinned `/api/ohlcv` chart resolves to, whose address `X-Default-Pool` carries whether or not it is on the page. A window shorter than `all` lists only the markets that traded in it unless `include_idle` is set. Every row carries the `tax` a trade of the mint pays on that pool (its swap fee plus the mint's transfer fee). `q`, `pool` and `min_tax`/`max_tax` filter every market of the window before `sort` ranks them and `limit`/`offset` page them; `X-Total-Count` is the number of markets the filters keep, and `sol_volume_share` stays a share of every market's volume. Without `limit` the response holds every market the filters keep.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -14290,7 +15055,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetSwapsWithResponse List Swaps
 	//
-	// Returns the ledger's trade rows filtered by `mint` and/or one-or-more `trader` params (AND-combined; at least one required). `trader` may be repeated (trader=a&trader=b) or comma-separated. `pool` narrows to one or more markets by the trade's primary pool and accepts the same repeated/comma-separated forms, OR-combined — pass the whole set when a token's market spans several pools (a graduated token's bonding curve plus the pool it migrated to). Every money field is a `{sol, usd}` pair fixed at execution (lamports and micro-USD; null = unpriced). A quote-registry mint (SOL or a registered dollar) lists the legs whose base it is, keyed by the leg, with no realized PnL. All time params are optional; with none supplied the latest rows are returned regardless of age. Supports RFC3339 from/to, Unix epoch from_ts/to_ts, and cursor-based before_ts (returns the latest rows strictly older than the cursor — no lower bound, so pagination crosses activity gaps). A page never ends inside a second: when `limit` falls inside a second, the page stops before it and the next page returns it whole, so a page can hold fewer than `limit` rows while older rows remain, and a page that is a single second returns that whole second, up to 5000 rows. Page by passing the oldest returned row's second (`floor(ts_ms / 1000)`) as before_ts until a page comes back empty; no row is skipped or repeated.
+	// Returns the ledger's trade rows filtered by `mint` and/or one-or-more `trader` params (AND-combined; at least one required). `trader` may be repeated (trader=a&trader=b) or comma-separated. `pool` narrows to one or more markets by the trade's primary pool and accepts the same repeated/comma-separated forms, OR-combined — pass the whole set when a token's market spans several pools (a graduated token's bonding curve plus the pool it migrated to). Every money field is a `{sol, usd}` pair fixed at execution (lamports and micro-USD); each figure is null only when the row is flagged unpriced in that currency and the figure is 0, so a row flagged unpriced still states the fees and costs it paid. A quote-registry mint (SOL or a registered dollar) lists the legs whose base it is, keyed by the leg, with no realized PnL. All time params are optional; with none supplied the latest rows are returned regardless of age. Supports RFC3339 from/to, Unix epoch from_ts/to_ts, and cursor-based before_ts (returns the latest rows strictly older than the cursor — no lower bound, so pagination crosses activity gaps). A page never ends inside a second: when `limit` falls inside a second, the page stops before it and the next page returns it whole, so a page can hold fewer than `limit` rows while older rows remain, and a page that is a single second returns that whole second, up to 5000 rows. Page by passing the oldest returned row's second (`floor(ts_ms / 1000)`) as before_ts until a page comes back empty; no row is skipped or repeated.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -14517,6 +15282,13 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /api/traders/{walletAddress}/cashback/claims (the `GetTradersByWalletAddressCashbackClaims` operationId).
 	GetTradersByWalletAddressCashbackClaimsWithResponse(ctx context.Context, walletAddress string, params *GetTradersByWalletAddressCashbackClaimsParams, reqEditors ...RequestEditorFn) (*GetTradersByWalletAddressCashbackClaimsResponse, error)
+
+	// GetTradersByWalletAddressCopyRelationsWithResponse Copy-trading relations of a wallet
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/traders/{walletAddress}/copy-relations (the `GetTradersByWalletAddressCopyRelations` operationId).
+	GetTradersByWalletAddressCopyRelationsWithResponse(ctx context.Context, walletAddress string, reqEditors ...RequestEditorFn) (*GetTradersByWalletAddressCopyRelationsResponse, error)
 
 	// GetTradersByWalletAddressCreatedTokensWithResponse List Trader Created Tokens
 	//
@@ -15295,6 +16067,68 @@ func (r GetCashbackSummaryResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetCashbackSummaryResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetDatastreamUsageResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *PulsightInternalCorePortsInputDatastreamUsage
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetDatastreamUsageResponse) GetJSON200() *PulsightInternalCorePortsInputDatastreamUsage {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetDatastreamUsageResponse) GetJSON401() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetDatastreamUsageResponse) GetJSON403() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON403
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetDatastreamUsageResponse) GetJSON500() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetDatastreamUsageResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetDatastreamUsageResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetDatastreamUsageResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetDatastreamUsageResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -16125,6 +16959,12 @@ func (r GetMintsByPubkeyLpEventsResponse) ContentType() string {
 	return ""
 }
 
+// GetMintsByPubkeyMarketsResponse200Headers the declared response headers of an HTTP 200 response for GetMintsByPubkeyMarkets
+type GetMintsByPubkeyMarketsResponse200Headers struct {
+	XDefaultPool *string
+	XTotalCount  *int
+}
+
 type GetMintsByPubkeyMarketsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -16134,6 +16974,8 @@ type GetMintsByPubkeyMarketsResponse struct {
 	JSON400 *InternalAdaptersPrimaryHttpHandlerErrorResponse
 	// JSON500 the response for an HTTP 500 `application/json` response
 	JSON500 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+	// Headers200 the parsed response headers for an HTTP 200 response
+	Headers200 *GetMintsByPubkeyMarketsResponse200Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -17048,6 +17890,10 @@ type PostStrategiesResponse struct {
 	JSON400 *InternalAdaptersPrimaryHttpHandlerErrorResponse
 	// JSON403 the response for an HTTP 403 `application/json` response
 	JSON403 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *InternalAdaptersPrimaryHttpHandlerErrorResponse
 }
 
 // GetJSON201 returns the response for an HTTP 201 `application/json` response
@@ -17063,6 +17909,16 @@ func (r PostStrategiesResponse) GetJSON400() *InternalAdaptersPrimaryHttpHandler
 // GetJSON403 returns the response for an HTTP 403 `application/json` response
 func (r PostStrategiesResponse) GetJSON403() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
 	return r.JSON403
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r PostStrategiesResponse) GetJSON409() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON409
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r PostStrategiesResponse) GetJSON429() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON429
 }
 
 // GetBody returns the raw response body bytes
@@ -18862,6 +19718,54 @@ func (r GetTradersByWalletAddressCashbackClaimsResponse) ContentType() string {
 	return ""
 }
 
+type GetTradersByWalletAddressCopyRelationsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *PulsightInternalCoreDomainAggregatorTraderCopyRelations
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetTradersByWalletAddressCopyRelationsResponse) GetJSON200() *PulsightInternalCoreDomainAggregatorTraderCopyRelations {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetTradersByWalletAddressCopyRelationsResponse) GetJSON400() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON400
+}
+
+// GetBody returns the raw response body bytes
+func (r GetTradersByWalletAddressCopyRelationsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetTradersByWalletAddressCopyRelationsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetTradersByWalletAddressCopyRelationsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetTradersByWalletAddressCopyRelationsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type GetTradersByWalletAddressCreatedTokensResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -19826,6 +20730,21 @@ func (c *ClientWithResponses) GetCashbackSummaryWithResponse(ctx context.Context
 	return ParseGetCashbackSummaryResponse(rsp)
 }
 
+// GetDatastreamUsageWithResponse Get Datastream usage
+//
+// The calling account's Datastream usage in the current UTC month: each room class's bytes, weighted bytes and multiplier in force now, their weighted total, the month's debited and shadow credits, the plan's monthly data cap and what is left of it, the metering mode, and the streams open now against the plan's cap. Read with a session or an api token carrying the stream:read scope, for the caller's own account only. Costs no credits.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/datastream/usage (the `GetDatastreamUsage` operationId).
+func (c *ClientWithResponses) GetDatastreamUsageWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetDatastreamUsageResponse, error) {
+	rsp, err := c.GetDatastreamUsage(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetDatastreamUsageResponse(rsp)
+}
+
 // GetHealthWithResponse Get Health
 //
 // Evaluates the connectivity of backing services and returns a system status overview.
@@ -20068,7 +20987,7 @@ func (c *ClientWithResponses) GetMintsByPubkeyLpEventsWithResponse(ctx context.C
 
 // GetMintsByPubkeyMarketsWithResponse List Mint Markets
 //
-// Returns per-(pool, dex) rollup with SOL-volume share (0..1) for a single mint over the requested window. `window=all` lists every market the mint ever traded on — use it to resolve markets for tokens with no recent activity. At most one pool carries `is_default: true` (window-independent): the mint's default market, the same pool an unpinned `/api/ohlcv` chart resolves to. An idle default market may be absent from short-window listings, so resolve defaults from `window=all`. Every row carries the `tax` a trade of the mint pays on that pool (its swap fee plus the mint's transfer fee); `min_tax`/`max_tax` filter on it, and `sol_volume_share` stays a share of every market's volume.
+// Returns per-(pool, dex) rollup with SOL-volume share (0..1) for a single mint over the requested window. `window=all` lists every market the mint ever traded on — use it to resolve markets for tokens with no recent activity. At most one pool carries `is_default: true` (window-independent): the mint's default market, the same pool an unpinned `/api/ohlcv` chart resolves to, whose address `X-Default-Pool` carries whether or not it is on the page. A window shorter than `all` lists only the markets that traded in it unless `include_idle` is set. Every row carries the `tax` a trade of the mint pays on that pool (its swap fee plus the mint's transfer fee). `q`, `pool` and `min_tax`/`max_tax` filter every market of the window before `sort` ranks them and `limit`/`offset` page them; `X-Total-Count` is the number of markets the filters keep, and `sol_volume_share` stays a share of every market's volume. Without `limit` the response holds every market the filters keep.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -20516,7 +21435,7 @@ func (c *ClientWithResponses) GetSubscriptionsMeWithResponse(ctx context.Context
 
 // GetSwapsWithResponse List Swaps
 //
-// Returns the ledger's trade rows filtered by `mint` and/or one-or-more `trader` params (AND-combined; at least one required). `trader` may be repeated (trader=a&trader=b) or comma-separated. `pool` narrows to one or more markets by the trade's primary pool and accepts the same repeated/comma-separated forms, OR-combined — pass the whole set when a token's market spans several pools (a graduated token's bonding curve plus the pool it migrated to). Every money field is a `{sol, usd}` pair fixed at execution (lamports and micro-USD; null = unpriced). A quote-registry mint (SOL or a registered dollar) lists the legs whose base it is, keyed by the leg, with no realized PnL. All time params are optional; with none supplied the latest rows are returned regardless of age. Supports RFC3339 from/to, Unix epoch from_ts/to_ts, and cursor-based before_ts (returns the latest rows strictly older than the cursor — no lower bound, so pagination crosses activity gaps). A page never ends inside a second: when `limit` falls inside a second, the page stops before it and the next page returns it whole, so a page can hold fewer than `limit` rows while older rows remain, and a page that is a single second returns that whole second, up to 5000 rows. Page by passing the oldest returned row's second (`floor(ts_ms / 1000)`) as before_ts until a page comes back empty; no row is skipped or repeated.
+// Returns the ledger's trade rows filtered by `mint` and/or one-or-more `trader` params (AND-combined; at least one required). `trader` may be repeated (trader=a&trader=b) or comma-separated. `pool` narrows to one or more markets by the trade's primary pool and accepts the same repeated/comma-separated forms, OR-combined — pass the whole set when a token's market spans several pools (a graduated token's bonding curve plus the pool it migrated to). Every money field is a `{sol, usd}` pair fixed at execution (lamports and micro-USD); each figure is null only when the row is flagged unpriced in that currency and the figure is 0, so a row flagged unpriced still states the fees and costs it paid. A quote-registry mint (SOL or a registered dollar) lists the legs whose base it is, keyed by the leg, with no realized PnL. All time params are optional; with none supplied the latest rows are returned regardless of age. Supports RFC3339 from/to, Unix epoch from_ts/to_ts, and cursor-based before_ts (returns the latest rows strictly older than the cursor — no lower bound, so pagination crosses activity gaps). A page never ends inside a second: when `limit` falls inside a second, the page stops before it and the next page returns it whole, so a page can hold fewer than `limit` rows while older rows remain, and a page that is a single second returns that whole second, up to 5000 rows. Page by passing the oldest returned row's second (`floor(ts_ms / 1000)`) as before_ts until a page comes back empty; no row is skipped or repeated.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -20898,6 +21817,19 @@ func (c *ClientWithResponses) GetTradersByWalletAddressCashbackClaimsWithRespons
 		return nil, err
 	}
 	return ParseGetTradersByWalletAddressCashbackClaimsResponse(rsp)
+}
+
+// GetTradersByWalletAddressCopyRelationsWithResponse Copy-trading relations of a wallet
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/traders/{walletAddress}/copy-relations (the `GetTradersByWalletAddressCopyRelations` operationId).
+func (c *ClientWithResponses) GetTradersByWalletAddressCopyRelationsWithResponse(ctx context.Context, walletAddress string, reqEditors ...RequestEditorFn) (*GetTradersByWalletAddressCopyRelationsResponse, error) {
+	rsp, err := c.GetTradersByWalletAddressCopyRelations(ctx, walletAddress, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetTradersByWalletAddressCopyRelationsResponse(rsp)
 }
 
 // GetTradersByWalletAddressCreatedTokensWithResponse List Trader Created Tokens
@@ -21592,6 +22524,53 @@ func ParseGetCashbackSummaryResponse(rsp *http.Response) (*GetCashbackSummaryRes
 	return response, nil
 }
 
+// ParseGetDatastreamUsageResponse parses an HTTP response from a GetDatastreamUsageWithResponse call
+func ParseGetDatastreamUsageResponse(rsp *http.Response) (*GetDatastreamUsageResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetDatastreamUsageResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PulsightInternalCorePortsInputDatastreamUsage
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseGetHealthResponse parses an HTTP response from a GetHealthWithResponse call
 func ParseGetHealthResponse(rsp *http.Response) (*GetHealthResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -22199,6 +23178,26 @@ func ParseGetMintsByPubkeyMarketsResponse(rsp *http.Response) (*GetMintsByPubkey
 		}
 		response.JSON500 = &dest
 
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		var headers GetMintsByPubkeyMarketsResponse200Headers
+		if values := rsp.Header.Values("X-Default-Pool"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Default-Pool", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XDefaultPool = &value
+		}
+		if values := rsp.Header.Values("X-Total-Count"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Total-Count", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTotalCount = &value
+		}
+		response.Headers200 = &headers
 	}
 
 	return response, nil
@@ -22854,6 +23853,20 @@ func ParsePostStrategiesResponse(rsp *http.Response) (*PostStrategiesResponse, e
 			return nil, err
 		}
 		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
 
 	}
 
@@ -24149,6 +25162,39 @@ func ParseGetTradersByWalletAddressCashbackClaimsResponse(rsp *http.Response) (*
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest PulsightInternalCoreDomainAggregatorCashbackClaimsPage
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetTradersByWalletAddressCopyRelationsResponse parses an HTTP response from a GetTradersByWalletAddressCopyRelationsWithResponse call
+func ParseGetTradersByWalletAddressCopyRelationsResponse(rsp *http.Response) (*GetTradersByWalletAddressCopyRelationsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetTradersByWalletAddressCopyRelationsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PulsightInternalCoreDomainAggregatorTraderCopyRelations
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}

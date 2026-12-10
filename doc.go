@@ -15,5 +15,6 @@
 //	resp, _ := api.GetTraders(ctx, &generated.GetTradersParams{})
 //	// map non-2xx with pulsight.ErrorFromResponse(resp).
 //
-// See README.md for the full generated-client wiring and submit_and_wait.
+// See README.md for the full generated-client wiring and submit_and_wait. The stream
+// subpackage is the client of the Datastream WebSocket.
 package pulsight
