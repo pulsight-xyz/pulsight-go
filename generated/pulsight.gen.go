@@ -2199,6 +2199,12 @@ type PulsightInternalCoreDomainAggregatorMintRow struct {
 	// later second is not in those windows. nil on the detail page.
 	ShortWindowsThrough *string `json:"short_windows_through,omitempty"`
 
+	// SniperPct SniperPct is the share of circulating supply the mint's snipers hold, in
+	// percent (0..100), off the same holder-stats plane as Top10Pct — the
+	// figure the risk card's sniper cohort reads. nil until the plane has
+	// measured the mint's sniper cohort.
+	SniperPct *float32 `json:"sniper_pct,omitempty"`
+
 	// Stats Windowed stats bundle keyed by window, the same MintStatsByWindow
 	// struct GET /api/mints/:pubkey/stats returns. /api/mints (ListActive)
 	// fills the requested window and the short 1m/5m/1h windows; the other
