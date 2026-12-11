@@ -365,6 +365,30 @@ func (e PulsightInternalCoreDomainSubscriptionSubscriptionTier) Valid() bool {
 	}
 }
 
+// Defines values for PulsightInternalCoreDomainTokenviewScope.
+const (
+	ScopeListing       PulsightInternalCoreDomainTokenviewScope = "listing"
+	ScopePulseFinal    PulsightInternalCoreDomainTokenviewScope = "pulse_final"
+	ScopePulseMigrated PulsightInternalCoreDomainTokenviewScope = "pulse_migrated"
+	ScopePulseNew      PulsightInternalCoreDomainTokenviewScope = "pulse_new"
+)
+
+// Valid indicates whether the value is a known member of the PulsightInternalCoreDomainTokenviewScope enum.
+func (e PulsightInternalCoreDomainTokenviewScope) Valid() bool {
+	switch e {
+	case ScopeListing:
+		return true
+	case ScopePulseFinal:
+		return true
+	case ScopePulseMigrated:
+		return true
+	case ScopePulseNew:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for PulsightInternalCoreDomainTraderSimilarityLabel.
 const (
 	SimilarityAlike         PulsightInternalCoreDomainTraderSimilarityLabel = "alike"
@@ -422,6 +446,30 @@ func (e PulsightInternalCorePortsInputDatastreamUsageMode) Valid() bool {
 	case Off:
 		return true
 	case Shadow:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PulsightInternalCorePortsInputTokenFilterCreateRequestScope.
+const (
+	PulsightInternalCorePortsInputTokenFilterCreateRequestScopeListing       PulsightInternalCorePortsInputTokenFilterCreateRequestScope = "listing"
+	PulsightInternalCorePortsInputTokenFilterCreateRequestScopePulseFinal    PulsightInternalCorePortsInputTokenFilterCreateRequestScope = "pulse_final"
+	PulsightInternalCorePortsInputTokenFilterCreateRequestScopePulseMigrated PulsightInternalCorePortsInputTokenFilterCreateRequestScope = "pulse_migrated"
+	PulsightInternalCorePortsInputTokenFilterCreateRequestScopePulseNew      PulsightInternalCorePortsInputTokenFilterCreateRequestScope = "pulse_new"
+)
+
+// Valid indicates whether the value is a known member of the PulsightInternalCorePortsInputTokenFilterCreateRequestScope enum.
+func (e PulsightInternalCorePortsInputTokenFilterCreateRequestScope) Valid() bool {
+	switch e {
+	case PulsightInternalCorePortsInputTokenFilterCreateRequestScopeListing:
+		return true
+	case PulsightInternalCorePortsInputTokenFilterCreateRequestScopePulseFinal:
+		return true
+	case PulsightInternalCorePortsInputTokenFilterCreateRequestScopePulseMigrated:
+		return true
+	case PulsightInternalCorePortsInputTokenFilterCreateRequestScopePulseNew:
 		return true
 	default:
 		return false
@@ -719,6 +767,30 @@ func (e GetMintsByPubkeyMarketsParamsOrder) Valid() bool {
 	case Asc:
 		return true
 	case Desc:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetTokenFiltersParamsScope.
+const (
+	GetTokenFiltersParamsScopeListing       GetTokenFiltersParamsScope = "listing"
+	GetTokenFiltersParamsScopePulseFinal    GetTokenFiltersParamsScope = "pulse_final"
+	GetTokenFiltersParamsScopePulseMigrated GetTokenFiltersParamsScope = "pulse_migrated"
+	GetTokenFiltersParamsScopePulseNew      GetTokenFiltersParamsScope = "pulse_new"
+)
+
+// Valid indicates whether the value is a known member of the GetTokenFiltersParamsScope enum.
+func (e GetTokenFiltersParamsScope) Valid() bool {
+	switch e {
+	case GetTokenFiltersParamsScopeListing:
+		return true
+	case GetTokenFiltersParamsScopePulseFinal:
+		return true
+	case GetTokenFiltersParamsScopePulseMigrated:
+		return true
+	case GetTokenFiltersParamsScopePulseNew:
 		return true
 	default:
 		return false
@@ -3814,14 +3886,18 @@ type PulsightInternalCoreDomainSubscriptionSubscriptionTier string
 
 // PulsightInternalCoreDomainTokenviewFilter defines model for pulsight_internal_core_domain_tokenview.Filter.
 type PulsightInternalCoreDomainTokenviewFilter struct {
-	CreatedAt *string         `json:"created_at,omitempty"`
-	Filters   *map[string]any `json:"filters,omitempty"`
-	Id        *string         `json:"id,omitempty"`
-	IsDefault *bool           `json:"is_default,omitempty"`
-	Name      *string         `json:"name,omitempty"`
-	UpdatedAt *string         `json:"updated_at,omitempty"`
-	UserId    *string         `json:"user_id,omitempty"`
+	CreatedAt *string                                   `json:"created_at,omitempty"`
+	Filters   *map[string]any                           `json:"filters,omitempty"`
+	Id        *string                                   `json:"id,omitempty"`
+	IsDefault *bool                                     `json:"is_default,omitempty"`
+	Name      *string                                   `json:"name,omitempty"`
+	Scope     *PulsightInternalCoreDomainTokenviewScope `json:"scope,omitempty"`
+	UpdatedAt *string                                   `json:"updated_at,omitempty"`
+	UserId    *string                                   `json:"user_id,omitempty"`
 }
+
+// PulsightInternalCoreDomainTokenviewScope defines model for pulsight_internal_core_domain_tokenview.Scope.
+type PulsightInternalCoreDomainTokenviewScope string
 
 // PulsightInternalCoreDomainTraderFilter defines model for pulsight_internal_core_domain_trader.Filter.
 type PulsightInternalCoreDomainTraderFilter struct {
@@ -4372,6 +4448,11 @@ type PulsightInternalCorePortsInputSubscriptionInfo struct {
 	Label  *string                                       `json:"label,omitempty"`
 	Limits *PulsightInternalCorePortsInputPlanLimitsRead `json:"limits,omitempty"`
 
+	// PaidTier PaidTier is the plan the account's card or crypto subscription is paid
+	// at, kept once it is canceled or lapsed so a resubscribe can offer it
+	// again. Absent when the account never had one.
+	PaidTier *PulsightInternalCoreDomainSubscriptionSubscriptionTier `json:"paid_tier,omitempty"`
+
 	// PendingAt PendingAt is when the scheduled change takes effect: the end of the paid
 	// period.
 	PendingAt *string `json:"pending_at,omitempty"`
@@ -4388,6 +4469,19 @@ type PulsightInternalCorePortsInputSubscriptionInfo struct {
 	Tier        *PulsightInternalCoreDomainSubscriptionSubscriptionTier `json:"tier,omitempty"`
 	Usage       *PulsightInternalCorePortsInputUsageCounts              `json:"usage,omitempty"`
 }
+
+// PulsightInternalCorePortsInputTokenFilterCreateRequest defines model for pulsight_internal_core_ports_input.TokenFilterCreateRequest.
+type PulsightInternalCorePortsInputTokenFilterCreateRequest struct {
+	Filters   *[]int  `json:"filters,omitempty"`
+	IsDefault *bool   `json:"is_default,omitempty"`
+	Name      *string `json:"name,omitempty"`
+
+	// Scope Surface the preset belongs to; listing when omitted.
+	Scope *PulsightInternalCorePortsInputTokenFilterCreateRequestScope `json:"scope,omitempty"`
+}
+
+// PulsightInternalCorePortsInputTokenFilterCreateRequestScope Surface the preset belongs to; listing when omitted.
+type PulsightInternalCorePortsInputTokenFilterCreateRequestScope string
 
 // PulsightInternalCorePortsInputUsageCounts defines model for pulsight_internal_core_ports_input.UsageCounts.
 type PulsightInternalCorePortsInputUsageCounts struct {
@@ -6128,6 +6222,15 @@ type GetTipsServicesSeriesParams struct {
 	Window *string `form:"window,omitempty" json:"window,omitempty"`
 }
 
+// GetTokenFiltersParams defines parameters for GetTokenFilters.
+type GetTokenFiltersParams struct {
+	// Scope Surface the presets belong to: the listing or one pulse column
+	Scope *GetTokenFiltersParamsScope `form:"scope,omitempty" json:"scope,omitempty"`
+}
+
+// GetTokenFiltersParamsScope defines parameters for GetTokenFilters.
+type GetTokenFiltersParamsScope string
+
 // GetTradersParams defines parameters for GetTraders.
 type GetTradersParams struct {
 	// Limit Limit
@@ -6306,7 +6409,7 @@ type PostStrategiesValidateJSONRequestBody = InternalAdaptersPrimaryHttpHandlerV
 type PutStrategiesByIdJSONRequestBody = InternalAdaptersPrimaryHttpHandlerStrategyUpdateRequest
 
 // PostTokenFiltersJSONRequestBody defines body for PostTokenFilters for application/json ContentType.
-type PostTokenFiltersJSONRequestBody = PulsightInternalCorePortsInputFilterCreateRequest
+type PostTokenFiltersJSONRequestBody = PulsightInternalCorePortsInputTokenFilterCreateRequest
 
 // PutTokenFiltersByIdJSONRequestBody defines body for PutTokenFiltersById for application/json ContentType.
 type PutTokenFiltersByIdJSONRequestBody = PulsightInternalCorePortsInputFilterUpdateRequest
@@ -6879,14 +6982,14 @@ type ClientInterface interface {
 
 	// GetTokenFilters List Token Filters
 	//
-	// Returns all saved Tokens-board filter presets belonging to the authenticated user.
+	// Returns the saved Tokens-board filter presets of one surface belonging to the authenticated user.
 	//
 	// Corresponds with GET /api/token-filters/ (the `GetTokenFilters` operationId).
-	GetTokenFilters(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+	GetTokenFilters(ctx context.Context, params *GetTokenFiltersParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PostTokenFiltersWithBody Create Token Filter
 	//
-	// Creates a new Tokens-board filter preset for the authenticated user.
+	// Creates a new Tokens-board filter preset for the authenticated user, on one surface: the listing or one pulse column. The plan's saved-filter cap and the single default are per surface.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6895,7 +6998,7 @@ type ClientInterface interface {
 
 	// PostTokenFilters Create Token Filter
 	//
-	// Creates a new Tokens-board filter preset for the authenticated user.
+	// Creates a new Tokens-board filter preset for the authenticated user, on one surface: the listing or one pulse column. The plan's saved-filter cap and the single default are per surface.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8338,11 +8441,11 @@ func (c *Client) GetTipsServicesSeries(ctx context.Context, params *GetTipsServi
 
 // GetTokenFilters List Token Filters
 //
-// Returns all saved Tokens-board filter presets belonging to the authenticated user.
+// Returns the saved Tokens-board filter presets of one surface belonging to the authenticated user.
 //
 // Corresponds with GET /api/token-filters/ (the `GetTokenFilters` operationId).
-func (c *Client) GetTokenFilters(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetTokenFiltersRequest(c.Server)
+func (c *Client) GetTokenFilters(ctx context.Context, params *GetTokenFiltersParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetTokenFiltersRequest(c.Server, params)
 	if err != nil {
 		return nil, err
 	}
@@ -8355,7 +8458,7 @@ func (c *Client) GetTokenFilters(ctx context.Context, reqEditors ...RequestEdito
 
 // PostTokenFiltersWithBody Create Token Filter
 //
-// Creates a new Tokens-board filter preset for the authenticated user.
+// Creates a new Tokens-board filter preset for the authenticated user, on one surface: the listing or one pulse column. The plan's saved-filter cap and the single default are per surface.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8374,7 +8477,7 @@ func (c *Client) PostTokenFiltersWithBody(ctx context.Context, contentType strin
 
 // PostTokenFilters Create Token Filter
 //
-// Creates a new Tokens-board filter preset for the authenticated user.
+// Creates a new Tokens-board filter preset for the authenticated user, on one surface: the listing or one pulse column. The plan's saved-filter cap and the single default are per surface.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -13179,7 +13282,7 @@ func NewGetTipsServicesSeriesRequest(server string, params *GetTipsServicesSerie
 }
 
 // NewGetTokenFiltersRequest constructs an http.Request for the GetTokenFilters method
-func NewGetTokenFiltersRequest(server string) (*http.Request, error) {
+func NewGetTokenFiltersRequest(server string, params *GetTokenFiltersParams) (*http.Request, error) {
 	var err error
 
 	serverURL, err := url.Parse(server)
@@ -13195,6 +13298,33 @@ func NewGetTokenFiltersRequest(server string) (*http.Request, error) {
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Scope != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "scope", *params.Scope, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
 	}
 
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
@@ -15462,16 +15592,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetTokenFiltersWithResponse List Token Filters
 	//
-	// Returns all saved Tokens-board filter presets belonging to the authenticated user.
+	// Returns the saved Tokens-board filter presets of one surface belonging to the authenticated user.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /api/token-filters/ (the `GetTokenFilters` operationId).
-	GetTokenFiltersWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetTokenFiltersResponse, error)
+	GetTokenFiltersWithResponse(ctx context.Context, params *GetTokenFiltersParams, reqEditors ...RequestEditorFn) (*GetTokenFiltersResponse, error)
 
 	// PostTokenFiltersWithBodyWithResponse Create Token Filter
 	//
-	// Creates a new Tokens-board filter preset for the authenticated user.
+	// Creates a new Tokens-board filter preset for the authenticated user, on one surface: the listing or one pulse column. The plan's saved-filter cap and the single default are per surface.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -15480,7 +15610,7 @@ type ClientWithResponsesInterface interface {
 
 	// PostTokenFiltersWithResponse Create Token Filter
 	//
-	// Creates a new Tokens-board filter preset for the authenticated user.
+	// Creates a new Tokens-board filter preset for the authenticated user, on one surface: the listing or one pulse column. The plan's saved-filter cap and the single default are per surface.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -19146,6 +19276,8 @@ type GetTokenFiltersResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *[]PulsightInternalCoreDomainTokenviewFilter
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *InternalAdaptersPrimaryHttpHandlerErrorResponse
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *InternalAdaptersPrimaryHttpHandlerErrorResponse
 	// JSON500 the response for an HTTP 500 `application/json` response
@@ -19155,6 +19287,11 @@ type GetTokenFiltersResponse struct {
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r GetTokenFiltersResponse) GetJSON200() *[]PulsightInternalCoreDomainTokenviewFilter {
 	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetTokenFiltersResponse) GetJSON400() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON400
 }
 
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
@@ -21978,13 +22115,13 @@ func (c *ClientWithResponses) GetTipsServicesSeriesWithResponse(ctx context.Cont
 
 // GetTokenFiltersWithResponse List Token Filters
 //
-// Returns all saved Tokens-board filter presets belonging to the authenticated user.
+// Returns the saved Tokens-board filter presets of one surface belonging to the authenticated user.
 //
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /api/token-filters/ (the `GetTokenFilters` operationId).
-func (c *ClientWithResponses) GetTokenFiltersWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetTokenFiltersResponse, error) {
-	rsp, err := c.GetTokenFilters(ctx, reqEditors...)
+func (c *ClientWithResponses) GetTokenFiltersWithResponse(ctx context.Context, params *GetTokenFiltersParams, reqEditors ...RequestEditorFn) (*GetTokenFiltersResponse, error) {
+	rsp, err := c.GetTokenFilters(ctx, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -21993,7 +22130,7 @@ func (c *ClientWithResponses) GetTokenFiltersWithResponse(ctx context.Context, r
 
 // PostTokenFiltersWithBodyWithResponse Create Token Filter
 //
-// Creates a new Tokens-board filter preset for the authenticated user.
+// Creates a new Tokens-board filter preset for the authenticated user, on one surface: the listing or one pulse column. The plan's saved-filter cap and the single default are per surface.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -22008,7 +22145,7 @@ func (c *ClientWithResponses) PostTokenFiltersWithBodyWithResponse(ctx context.C
 
 // PostTokenFiltersWithResponse Create Token Filter
 //
-// Creates a new Tokens-board filter preset for the authenticated user.
+// Creates a new Tokens-board filter preset for the authenticated user, on one surface: the listing or one pulse column. The plan's saved-filter cap and the single default are per surface.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -24941,6 +25078,13 @@ func ParseGetTokenFiltersResponse(rsp *http.Response) (*GetTokenFiltersResponse,
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
 		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
