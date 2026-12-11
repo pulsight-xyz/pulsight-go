@@ -1033,6 +1033,20 @@ type InternalAdaptersPrimaryHttpHandlerBacktestSettingsResponse struct {
 	MaxWindowSecs *map[string]int `json:"max_window_secs,omitempty"`
 }
 
+// InternalAdaptersPrimaryHttpHandlerBacktestSubmitErrorResponse defines model for internal_adapters_primary_http_handler.backtestSubmitErrorResponse.
+type InternalAdaptersPrimaryHttpHandlerBacktestSubmitErrorResponse struct {
+	// Code Code is CREDIT_EXHAUSTED on a 402 and BACKTEST_LIMIT on a 429.
+	Code *string `json:"code,omitempty"`
+
+	// Cost Cost is the credits the submission holds, on a 402: the run's price over
+	// its scope's token slots.
+	Cost  *int    `json:"cost,omitempty"`
+	Error *string `json:"error,omitempty"`
+
+	// Limit Limit is the plan's number of runs pending or running at once, on a 429.
+	Limit *int `json:"limit,omitempty"`
+}
+
 // InternalAdaptersPrimaryHttpHandlerBestRunRef defines model for internal_adapters_primary_http_handler.bestRunRef.
 type InternalAdaptersPrimaryHttpHandlerBestRunRef struct {
 	BacktestId   *string  `json:"backtest_id,omitempty"`
@@ -2285,6 +2299,85 @@ type PulsightInternalCoreDomainAggregatorMintRow struct {
 	Verified *bool `json:"verified,omitempty"`
 }
 
+// PulsightInternalCoreDomainAggregatorMintSelectionStats defines model for pulsight_internal_core_domain_aggregator.MintSelectionStats.
+type PulsightInternalCoreDomainAggregatorMintSelectionStats struct {
+	BoughtSol   *int    `json:"bought_sol,omitempty"`
+	BoughtUsd   *int    `json:"bought_usd,omitempty"`
+	Buyers      *int    `json:"buyers,omitempty"`
+	Buys        *int    `json:"buys,omitempty"`
+	FirstTs     *string `json:"first_ts,omitempty"`
+	LastTs      *string `json:"last_ts,omitempty"`
+	RealizedSol *int    `json:"realized_sol,omitempty"`
+	RealizedUsd *int    `json:"realized_usd,omitempty"`
+	Sellers     *int    `json:"sellers,omitempty"`
+	Sells       *int    `json:"sells,omitempty"`
+	SoldSol     *int    `json:"sold_sol,omitempty"`
+	SoldUsd     *int    `json:"sold_usd,omitempty"`
+	TokensNet   *string `json:"tokens_net,omitempty"`
+	Traders     *int    `json:"traders,omitempty"`
+}
+
+// PulsightInternalCoreDomainAggregatorMintSelectionTrader defines model for pulsight_internal_core_domain_aggregator.MintSelectionTrader.
+type PulsightInternalCoreDomainAggregatorMintSelectionTrader struct {
+	// ArbTxCount ArbTxCount is the position's arbitrage-flagged trade rows, as on
+	// TraderTokenPosition.ArbTxCount: shown alongside buy/sell, never
+	// subtracted.
+	ArbTxCount        *int    `json:"arb_tx_count,omitempty"`
+	BuyTxCount        *int    `json:"buy_tx_count,omitempty"`
+	CostBasisLamports *string `json:"cost_basis_lamports,omitempty"`
+
+	// CostBasisUsd The Usd twins are the position's figures on its trades' USD stamps
+	// (micro-USD); HoldingPnlUsd is the same realizable exit marked in USD.
+	CostBasisUsd *string `json:"cost_basis_usd,omitempty"`
+
+	// DirectionalBuyTxCount DirectionalBuyTxCount / DirectionalSellTxCount carry the same position
+	// counters as buy_tx_count / sell_tx_count.
+	DirectionalBuyTxCount  *int    `json:"directional_buy_tx_count,omitempty"`
+	DirectionalSellTxCount *int    `json:"directional_sell_tx_count,omitempty"`
+	FirstBuyTs             *string `json:"first_buy_ts,omitempty"`
+	HoldingPnlLamports     *int    `json:"holding_pnl_lamports,omitempty"`
+	HoldingPnlUsd          *int    `json:"holding_pnl_usd,omitempty"`
+
+	// InitialPctOfSupply InitialPctOfSupply is a bundler's net launch acquisition as % of total
+	// supply, set only on the bundlers path.
+	InitialPctOfSupply *float32 `json:"initial_pct_of_supply,omitempty"`
+	IsBundler          *bool    `json:"is_bundler,omitempty"`
+	IsInsider          *bool    `json:"is_insider,omitempty"`
+	IsSniper           *bool    `json:"is_sniper,omitempty"`
+
+	// Label Label/LabelType identify a known wallet (CEX/fee/...) from the
+	// known-addresses registry; empty when unknown.
+	Label        *string `json:"label,omitempty"`
+	LabelType    *string `json:"label_type,omitempty"`
+	LastActiveTs *string `json:"last_active_ts,omitempty"`
+
+	// PctOfSupply PctOfSupply is the holder's % of circulating supply, set on the
+	// top-holders and cohort paths (from the on-chain `holder_accounts`).
+	// nil on the top-traders path. IsSniper/IsBundler/IsInsider flag cohort
+	// membership on every per-mint trader list.
+	PctOfSupply       *float32                                               `json:"pct_of_supply,omitempty"`
+	RealizedProfit    *int                                                   `json:"realized_profit,omitempty"`
+	RealizedProfitUsd *int                                                   `json:"realized_profit_usd,omitempty"`
+	Selection         *PulsightInternalCoreDomainAggregatorSelectionActivity `json:"selection,omitempty"`
+	SellTxCount       *int                                                   `json:"sell_tx_count,omitempty"`
+	TokenBalance      *string                                                `json:"token_balance,omitempty"`
+	TokenPnl          *int                                                   `json:"token_pnl,omitempty"`
+	TokenPnlUsd       *int                                                   `json:"token_pnl_usd,omitempty"`
+	TotalFees         *int                                                   `json:"total_fees,omitempty"`
+	TotalFeesUsd      *int                                                   `json:"total_fees_usd,omitempty"`
+	TotalInvested     *int                                                   `json:"total_invested,omitempty"`
+	TotalInvestedUsd  *int                                                   `json:"total_invested_usd,omitempty"`
+	Trader            *string                                                `json:"trader,omitempty"`
+}
+
+// PulsightInternalCoreDomainAggregatorMintSelectionTraders defines model for pulsight_internal_core_domain_aggregator.MintSelectionTraders.
+type PulsightInternalCoreDomainAggregatorMintSelectionTraders struct {
+	HasMore      *bool                                                      `json:"has_more,omitempty"`
+	RankedWithin *int                                                       `json:"ranked_within,omitempty"`
+	Stats        *PulsightInternalCoreDomainAggregatorMintSelectionStats    `json:"stats,omitempty"`
+	Traders      *[]PulsightInternalCoreDomainAggregatorMintSelectionTrader `json:"traders,omitempty"`
+}
+
 // PulsightInternalCoreDomainAggregatorMintStatsByWindow defines model for pulsight_internal_core_domain_aggregator.MintStatsByWindow.
 type PulsightInternalCoreDomainAggregatorMintStatsByWindow struct {
 	N12h *PulsightInternalCoreDomainAggregatorMintWindowStats `json:"12h,omitempty"`
@@ -2709,6 +2802,21 @@ type PulsightInternalCoreDomainAggregatorSafetyEvent struct {
 	Signer       *string `json:"signer,omitempty"`
 	Slot         *int    `json:"slot,omitempty"`
 	Timestamp    *string `json:"timestamp,omitempty"`
+}
+
+// PulsightInternalCoreDomainAggregatorSelectionActivity defines model for pulsight_internal_core_domain_aggregator.SelectionActivity.
+type PulsightInternalCoreDomainAggregatorSelectionActivity struct {
+	BoughtSol   *int    `json:"bought_sol,omitempty"`
+	BoughtUsd   *int    `json:"bought_usd,omitempty"`
+	Buys        *int    `json:"buys,omitempty"`
+	FirstTs     *string `json:"first_ts,omitempty"`
+	LastTs      *string `json:"last_ts,omitempty"`
+	RealizedSol *int    `json:"realized_sol,omitempty"`
+	RealizedUsd *int    `json:"realized_usd,omitempty"`
+	Sells       *int    `json:"sells,omitempty"`
+	SoldSol     *int    `json:"sold_sol,omitempty"`
+	SoldUsd     *int    `json:"sold_usd,omitempty"`
+	TokensNet   *string `json:"tokens_net,omitempty"`
 }
 
 // PulsightInternalCoreDomainAggregatorServiceDominanceRow defines model for pulsight_internal_core_domain_aggregator.ServiceDominanceRow.
@@ -4191,7 +4299,12 @@ type PulsightInternalCorePortsInputFilterUpdateRequest struct {
 type PulsightInternalCorePortsInputPlanLimitsRead struct {
 	CanUseTagEventFilters *bool `json:"can_use_tag_event_filters,omitempty"`
 	CanViewFullData       *bool `json:"can_view_full_data,omitempty"`
-	MaxFilters            *int  `json:"max_filters,omitempty"`
+
+	// MaxConcurrentBacktests MaxConcurrentBacktests caps the account's backtest runs pending or
+	// running at once, 0 meaning unlimited. It carries the per-tier
+	// `tier_plan_limits` override, not the compiled-in default.
+	MaxConcurrentBacktests *int `json:"max_concurrent_backtests,omitempty"`
+	MaxFilters             *int `json:"max_filters,omitempty"`
 
 	// MaxStrategies MaxStrategies is the strategy cap, 0 meaning UNLIMITED (see
 	// subscription.PlanLimits.MaxStrategies). It carries the per-tier
@@ -4360,14 +4473,23 @@ type PulsightInternalCoreUsecasesBacktestBacktestDecline struct {
 
 // PulsightInternalCoreUsecasesBacktestBacktestEstimate defines model for pulsight_internal_core_usecases_backtest.BacktestEstimate.
 type PulsightInternalCoreUsecasesBacktestBacktestEstimate struct {
-	// Credits Credits is what the run would debit: one api credit per estimated tick.
+	// Credits Credits is what the run is expected to cost in api credits: the
+	// token-days it simulates over the tokens its scope admits, at 10 credits
+	// per token-day (20 below a one-minute timeframe), doubled for a per-pool
+	// run, at least 100, and never more than CreditsHold.
 	Credits *int `json:"credits,omitempty"`
+
+	// CreditsHold CreditsHold is what the submission debits before the run starts: the
+	// same price over the scope's token slots. The part above the run's price
+	// is refunded once its token selection resolves.
+	CreditsHold *int `json:"credits_hold,omitempty"`
 
 	// EstimatedTicks EstimatedTicks is the run's tick count: candles in the window times
 	// the scope's token slots (times the pools per mint on a per-pool run).
 	EstimatedTicks *int `json:"estimated_ticks,omitempty"`
 
-	// MaxTickBudget MaxTickBudget is the per-run tick ceiling, the most a run may cost.
+	// MaxTickBudget MaxTickBudget is the per-run tick ceiling, an admission limit on a
+	// run's size that is independent of its price.
 	MaxTickBudget *int `json:"max_tick_budget,omitempty"`
 
 	// MaxWindowSecs MaxWindowSecs is the longest window the request's timeframe allows, in
@@ -4417,7 +4539,13 @@ type PulsightInternalCoreUsecasesBacktestBacktestPosition struct {
 // PulsightInternalCoreUsecasesBacktestBacktestRecord defines model for pulsight_internal_core_usecases_backtest.BacktestRecord.
 type PulsightInternalCoreUsecasesBacktestBacktestRecord struct {
 	CreatedAt *string `json:"created_at,omitempty"`
-	Error     *string `json:"error,omitempty"`
+
+	// CreditsCharged CreditsCharged is what the run costs in api credits: the hold debited at
+	// submit, lowered to the run's price once its token selection resolves,
+	// and 0 once a failed run is refunded. Absent on a run that was not
+	// metered.
+	CreditsCharged *int    `json:"credits_charged,omitempty"`
+	Error          *string `json:"error,omitempty"`
 
 	// ExecutionCosts ExecutionCosts is the execution-cost profile stamped at submit, nil on a
 	// run from before the cost model.
@@ -5015,13 +5143,10 @@ type PulsightInternalCoreUsecasesBacktestTipSubmission string
 type PulsightInternalCoreUsecasesBacktestTokenScope struct {
 	Kind *PulsightInternalCoreUsecasesBacktestTokenScopeKind `json:"kind,omitempty"`
 
-	// MaxMints MaxMints — on a Strategy scope this is STAMPED BY THE RUNNER at submit
-	// (from the def's Universe node / mirror default) so the tick-budget and
-	// credit math have a mint bound; requests don't set it. Legacy kinds
-	// carried it on the wire. (The other legacy payload fields — trader,
-	// window, include/exclude filters — were dropped 2026-07-28 with the
-	// standalone resolution path; unknown keys on old persisted rows are
-	// ignored on decode, so tolerant reads are unaffected.)
+	// MaxMints MaxMints is the strategy scope's token slot cap, stamped by the runner
+	// at submit from the def's concurrency cap so the tick budget and the
+	// credit hold have a token bound; requests don't set it. Legacy kinds
+	// carried it on the wire.
 	MaxMints *int `json:"max_mints,omitempty"`
 
 	// Mint SingleMint
@@ -5754,6 +5879,36 @@ type GetMintsByPubkeySafetyEventsParams struct {
 	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
+// GetMintsByPubkeySelectionTradersParams defines parameters for GetMintsByPubkeySelectionTraders.
+type GetMintsByPubkeySelectionTradersParams struct {
+	// Ranges Comma-separated from-to unix-second spans, end exclusive
+	Ranges string `form:"ranges" json:"ranges"`
+
+	// Pool Restrict to trades whose primary pool is one of these (repeat or comma-separate)
+	Pool *[]string `form:"pool,omitempty" json:"pool,omitempty"`
+
+	// Side all|buyers|sellers|both|buy_only|sell_only (default all)
+	Side *string `form:"side,omitempty" json:"side,omitempty"`
+
+	// MinVolume Floor on bought plus sold inside the selection, in whole units of unit
+	MinVolume *float32 `form:"min_volume,omitempty" json:"min_volume,omitempty"`
+
+	// Sort volume|bought|sold|net|swaps|realized|pnl|first (default volume)
+	Sort *string `form:"sort,omitempty" json:"sort,omitempty"`
+
+	// Order asc|desc
+	Order *string `form:"order,omitempty" json:"order,omitempty"`
+
+	// Unit sol|usd (default sol)
+	Unit *string `form:"unit,omitempty" json:"unit,omitempty"`
+
+	// Limit Max rows (default 50, max 100)
+	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// Offset Page offset (default 0, offset + limit <= 500)
+	Offset *int `form:"offset,omitempty" json:"offset,omitempty"`
+}
+
 // GetMintsByPubkeySnipersParams defines parameters for GetMintsByPubkeySnipers.
 type GetMintsByPubkeySnipersParams struct {
 	// Sort Sort key (balance|holding_pnl|pnl|volume|swaps|recent, default balance)
@@ -6282,7 +6437,7 @@ type ClientInterface interface {
 
 	// GetBacktestsLimits Get Backtest Limits
 	//
-	// Returns the per-run backtest cost ceiling (max credits per run) and the per-timeframe maximum run window in seconds, so clients can show and pre-check them. An absent timeframe is unlimited.
+	// Returns the per-run backtest size limit (the most ticks a run may replay: time range × tokens ÷ timeframe, each simulated pool counted) and the per-timeframe maximum run window in seconds, so clients can show and pre-check them. An absent timeframe is unlimited. Neither prices a run: a run costs credits per token-day.
 	//
 	// Corresponds with GET /api/backtests/limits (the `GetBacktestsLimits` operationId).
 	GetBacktestsLimits(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -6302,6 +6457,8 @@ type ClientInterface interface {
 	PostBacktestsPickTokens(ctx context.Context, body PostBacktestsPickTokensJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteBacktestsById Cancel Backtest
+	//
+	// Stops a pending or running backtest, which keeps the trades it recorded and ends cancelled. A run cancelled before its token selection resolves is refunded the credits it was charged; one cancelled later keeps its price. Idempotent.
 	//
 	// Corresponds with DELETE /api/backtests/{id} (the `DeleteBacktestsById` operationId).
 	DeleteBacktestsById(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -6493,6 +6650,13 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /api/mints/{pubkey}/safety-events (the `GetMintsByPubkeySafetyEvents` operationId).
 	GetMintsByPubkeySafetyEvents(ctx context.Context, pubkey string, params *GetMintsByPubkeySafetyEventsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetMintsByPubkeySelectionTraders List Mint Selection Traders
+	//
+	// Wallets that bought or sold the mint inside the given time ranges (chart candles), read off the ledger's `trades` rows: each wallet's buys, sells, values and realized PnL inside the selection beside its whole position on the mint (the top-traders row) and its token PnL (realized plus holding PnL when known), with the selection's totals over every wallet whatever the side filter. ranges = comma-separated `from-to` unix seconds, end exclusive, at most 200, within the last 89 days. sort ∈ {volume,bought,sold,net,swaps,realized,pnl,first} (default volume), order ∈ {asc,desc} (default desc, asc for first); money sorts and min_volume are in `unit`. A pnl-sorted page ranks the selection's 2000 largest wallets by volume and says so in `ranked_within`. A selection over 3,000,000 trades is refused with 422. Paged by offset, 100 rows a page, 500 deep. Login required (reveals wallet addresses).
+	//
+	// Corresponds with GET /api/mints/{pubkey}/selection-traders (the `GetMintsByPubkeySelectionTraders` operationId).
+	GetMintsByPubkeySelectionTraders(ctx context.Context, pubkey string, params *GetMintsByPubkeySelectionTradersParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetMintsByPubkeySnipers List Mint Snipers
 	//
@@ -7072,7 +7236,7 @@ func (c *Client) PostBacktestsEstimate(ctx context.Context, body PostBacktestsEs
 
 // GetBacktestsLimits Get Backtest Limits
 //
-// Returns the per-run backtest cost ceiling (max credits per run) and the per-timeframe maximum run window in seconds, so clients can show and pre-check them. An absent timeframe is unlimited.
+// Returns the per-run backtest size limit (the most ticks a run may replay: time range × tokens ÷ timeframe, each simulated pool counted) and the per-timeframe maximum run window in seconds, so clients can show and pre-check them. An absent timeframe is unlimited. Neither prices a run: a run costs credits per token-day.
 //
 // Corresponds with GET /api/backtests/limits (the `GetBacktestsLimits` operationId).
 func (c *Client) GetBacktestsLimits(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -7122,6 +7286,8 @@ func (c *Client) PostBacktestsPickTokens(ctx context.Context, body PostBacktests
 }
 
 // DeleteBacktestsById Cancel Backtest
+//
+// Stops a pending or running backtest, which keeps the trades it recorded and ends cancelled. A run cancelled before its token selection resolves is refunded the credits it was charged; one cancelled later keeps its price. Idempotent.
 //
 // Corresponds with DELETE /api/backtests/{id} (the `DeleteBacktestsById` operationId).
 func (c *Client) DeleteBacktestsById(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -7594,6 +7760,23 @@ func (c *Client) GetMintsByPubkeyRiskCohorts(ctx context.Context, pubkey string,
 // Corresponds with GET /api/mints/{pubkey}/safety-events (the `GetMintsByPubkeySafetyEvents` operationId).
 func (c *Client) GetMintsByPubkeySafetyEvents(ctx context.Context, pubkey string, params *GetMintsByPubkeySafetyEventsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetMintsByPubkeySafetyEventsRequest(c.Server, pubkey, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetMintsByPubkeySelectionTraders List Mint Selection Traders
+//
+// Wallets that bought or sold the mint inside the given time ranges (chart candles), read off the ledger's `trades` rows: each wallet's buys, sells, values and realized PnL inside the selection beside its whole position on the mint (the top-traders row) and its token PnL (realized plus holding PnL when known), with the selection's totals over every wallet whatever the side filter. ranges = comma-separated `from-to` unix seconds, end exclusive, at most 200, within the last 89 days. sort ∈ {volume,bought,sold,net,swaps,realized,pnl,first} (default volume), order ∈ {asc,desc} (default desc, asc for first); money sorts and min_volume are in `unit`. A pnl-sorted page ranks the selection's 2000 largest wallets by volume and says so in `ranked_within`. A selection over 3,000,000 trades is refused with 422. Paged by offset, 100 rows a page, 500 deep. Login required (reveals wallet addresses).
+//
+// Corresponds with GET /api/mints/{pubkey}/selection-traders (the `GetMintsByPubkeySelectionTraders` operationId).
+func (c *Client) GetMintsByPubkeySelectionTraders(ctx context.Context, pubkey string, params *GetMintsByPubkeySelectionTradersParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetMintsByPubkeySelectionTradersRequest(c.Server, pubkey, params)
 	if err != nil {
 		return nil, err
 	}
@@ -11011,6 +11194,159 @@ func NewGetMintsByPubkeySafetyEventsRequest(server string, pubkey string, params
 		if params.Limit != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetMintsByPubkeySelectionTradersRequest constructs an http.Request for the GetMintsByPubkeySelectionTraders method
+func NewGetMintsByPubkeySelectionTradersRequest(server string, pubkey string, params *GetMintsByPubkeySelectionTradersParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "pubkey", pubkey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/mints/" + pathParam0 + "/selection-traders"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "ranges", params.Ranges, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if params.Pool != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "pool", *params.Pool, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Side != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "side", *params.Side, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.MinVolume != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "min_volume", *params.MinVolume, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Sort != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort", *params.Sort, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Order != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "order", *params.Order, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Unit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "unit", *params.Unit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Offset != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "offset", *params.Offset, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -14576,7 +14912,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetBacktestsLimitsWithResponse Get Backtest Limits
 	//
-	// Returns the per-run backtest cost ceiling (max credits per run) and the per-timeframe maximum run window in seconds, so clients can show and pre-check them. An absent timeframe is unlimited.
+	// Returns the per-run backtest size limit (the most ticks a run may replay: time range × tokens ÷ timeframe, each simulated pool counted) and the per-timeframe maximum run window in seconds, so clients can show and pre-check them. An absent timeframe is unlimited. Neither prices a run: a run costs credits per token-day.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -14598,6 +14934,8 @@ type ClientWithResponsesInterface interface {
 	PostBacktestsPickTokensWithResponse(ctx context.Context, body PostBacktestsPickTokensJSONRequestBody, reqEditors ...RequestEditorFn) (*PostBacktestsPickTokensResponse, error)
 
 	// DeleteBacktestsByIdWithResponse Cancel Backtest
+	//
+	// Stops a pending or running backtest, which keeps the trades it recorded and ends cancelled. A run cancelled before its token selection resolves is refunded the credits it was charged; one cancelled later keeps its price. Idempotent.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -14847,6 +15185,15 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /api/mints/{pubkey}/safety-events (the `GetMintsByPubkeySafetyEvents` operationId).
 	GetMintsByPubkeySafetyEventsWithResponse(ctx context.Context, pubkey string, params *GetMintsByPubkeySafetyEventsParams, reqEditors ...RequestEditorFn) (*GetMintsByPubkeySafetyEventsResponse, error)
+
+	// GetMintsByPubkeySelectionTradersWithResponse List Mint Selection Traders
+	//
+	// Wallets that bought or sold the mint inside the given time ranges (chart candles), read off the ledger's `trades` rows: each wallet's buys, sells, values and realized PnL inside the selection beside its whole position on the mint (the top-traders row) and its token PnL (realized plus holding PnL when known), with the selection's totals over every wallet whatever the side filter. ranges = comma-separated `from-to` unix seconds, end exclusive, at most 200, within the last 89 days. sort ∈ {volume,bought,sold,net,swaps,realized,pnl,first} (default volume), order ∈ {asc,desc} (default desc, asc for first); money sorts and min_volume are in `unit`. A pnl-sorted page ranks the selection's 2000 largest wallets by volume and says so in `ranked_within`. A selection over 3,000,000 trades is refused with 422. Paged by offset, 100 rows a page, 500 deep. Login required (reveals wallet addresses).
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/mints/{pubkey}/selection-traders (the `GetMintsByPubkeySelectionTraders` operationId).
+	GetMintsByPubkeySelectionTradersWithResponse(ctx context.Context, pubkey string, params *GetMintsByPubkeySelectionTradersParams, reqEditors ...RequestEditorFn) (*GetMintsByPubkeySelectionTradersResponse, error)
 
 	// GetMintsByPubkeySnipersWithResponse List Mint Snipers
 	//
@@ -15481,9 +15828,13 @@ type PostBacktestsResponse struct {
 	// JSON202 the response for an HTTP 202 `application/json` response
 	JSON202 *PulsightInternalCoreUsecasesBacktestBacktestRecord
 	// JSON400 the response for an HTTP 400 `application/json` response
-	JSON400 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+	JSON400 *InternalAdaptersPrimaryHttpHandlerBacktestSubmitErrorResponse
+	// JSON402 the response for an HTTP 402 `application/json` response
+	JSON402 *InternalAdaptersPrimaryHttpHandlerBacktestSubmitErrorResponse
 	// JSON404 the response for an HTTP 404 `application/json` response
-	JSON404 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+	JSON404 *InternalAdaptersPrimaryHttpHandlerBacktestSubmitErrorResponse
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *InternalAdaptersPrimaryHttpHandlerBacktestSubmitErrorResponse
 }
 
 // GetJSON202 returns the response for an HTTP 202 `application/json` response
@@ -15492,13 +15843,23 @@ func (r PostBacktestsResponse) GetJSON202() *PulsightInternalCoreUsecasesBacktes
 }
 
 // GetJSON400 returns the response for an HTTP 400 `application/json` response
-func (r PostBacktestsResponse) GetJSON400() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+func (r PostBacktestsResponse) GetJSON400() *InternalAdaptersPrimaryHttpHandlerBacktestSubmitErrorResponse {
 	return r.JSON400
 }
 
+// GetJSON402 returns the response for an HTTP 402 `application/json` response
+func (r PostBacktestsResponse) GetJSON402() *InternalAdaptersPrimaryHttpHandlerBacktestSubmitErrorResponse {
+	return r.JSON402
+}
+
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
-func (r PostBacktestsResponse) GetJSON404() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+func (r PostBacktestsResponse) GetJSON404() *InternalAdaptersPrimaryHttpHandlerBacktestSubmitErrorResponse {
 	return r.JSON404
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r PostBacktestsResponse) GetJSON429() *InternalAdaptersPrimaryHttpHandlerBacktestSubmitErrorResponse {
+	return r.JSON429
 }
 
 // GetBody returns the raw response body bytes
@@ -17249,6 +17610,75 @@ func (r GetMintsByPubkeySafetyEventsResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetMintsByPubkeySafetyEventsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetMintsByPubkeySelectionTradersResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *PulsightInternalCoreDomainAggregatorMintSelectionTraders
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetMintsByPubkeySelectionTradersResponse) GetJSON200() *PulsightInternalCoreDomainAggregatorMintSelectionTraders {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetMintsByPubkeySelectionTradersResponse) GetJSON400() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetMintsByPubkeySelectionTradersResponse) GetJSON401() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON401
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r GetMintsByPubkeySelectionTradersResponse) GetJSON422() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetMintsByPubkeySelectionTradersResponse) GetJSON500() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetMintsByPubkeySelectionTradersResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetMintsByPubkeySelectionTradersResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetMintsByPubkeySelectionTradersResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetMintsByPubkeySelectionTradersResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -20602,7 +21032,7 @@ func (c *ClientWithResponses) PostBacktestsEstimateWithResponse(ctx context.Cont
 
 // GetBacktestsLimitsWithResponse Get Backtest Limits
 //
-// Returns the per-run backtest cost ceiling (max credits per run) and the per-timeframe maximum run window in seconds, so clients can show and pre-check them. An absent timeframe is unlimited.
+// Returns the per-run backtest size limit (the most ticks a run may replay: time range × tokens ÷ timeframe, each simulated pool counted) and the per-timeframe maximum run window in seconds, so clients can show and pre-check them. An absent timeframe is unlimited. Neither prices a run: a run costs credits per token-day.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -20642,6 +21072,8 @@ func (c *ClientWithResponses) PostBacktestsPickTokensWithResponse(ctx context.Co
 }
 
 // DeleteBacktestsByIdWithResponse Cancel Backtest
+//
+// Stops a pending or running backtest, which keeps the trades it recorded and ends cancelled. A run cancelled before its token selection resolves is refunded the credits it was charged; one cancelled later keeps its price. Idempotent.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -21064,6 +21496,21 @@ func (c *ClientWithResponses) GetMintsByPubkeySafetyEventsWithResponse(ctx conte
 		return nil, err
 	}
 	return ParseGetMintsByPubkeySafetyEventsResponse(rsp)
+}
+
+// GetMintsByPubkeySelectionTradersWithResponse List Mint Selection Traders
+//
+// Wallets that bought or sold the mint inside the given time ranges (chart candles), read off the ledger's `trades` rows: each wallet's buys, sells, values and realized PnL inside the selection beside its whole position on the mint (the top-traders row) and its token PnL (realized plus holding PnL when known), with the selection's totals over every wallet whatever the side filter. ranges = comma-separated `from-to` unix seconds, end exclusive, at most 200, within the last 89 days. sort ∈ {volume,bought,sold,net,swaps,realized,pnl,first} (default volume), order ∈ {asc,desc} (default desc, asc for first); money sorts and min_volume are in `unit`. A pnl-sorted page ranks the selection's 2000 largest wallets by volume and says so in `ranked_within`. A selection over 3,000,000 trades is refused with 422. Paged by offset, 100 rows a page, 500 deep. Login required (reveals wallet addresses).
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/mints/{pubkey}/selection-traders (the `GetMintsByPubkeySelectionTraders` operationId).
+func (c *ClientWithResponses) GetMintsByPubkeySelectionTradersWithResponse(ctx context.Context, pubkey string, params *GetMintsByPubkeySelectionTradersParams, reqEditors ...RequestEditorFn) (*GetMintsByPubkeySelectionTradersResponse, error) {
+	rsp, err := c.GetMintsByPubkeySelectionTraders(ctx, pubkey, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetMintsByPubkeySelectionTradersResponse(rsp)
 }
 
 // GetMintsByPubkeySnipersWithResponse List Mint Snipers
@@ -22119,18 +22566,32 @@ func ParsePostBacktestsResponse(rsp *http.Response) (*PostBacktestsResponse, err
 		response.JSON202 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
-		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		var dest InternalAdaptersPrimaryHttpHandlerBacktestSubmitErrorResponse
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
 		response.JSON400 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest InternalAdaptersPrimaryHttpHandlerBacktestSubmitErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		var dest InternalAdaptersPrimaryHttpHandlerBacktestSubmitErrorResponse
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
 		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest InternalAdaptersPrimaryHttpHandlerBacktestSubmitErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
 
 	}
 
@@ -23363,6 +23824,60 @@ func ParseGetMintsByPubkeySafetyEventsResponse(rsp *http.Response) (*GetMintsByP
 			return nil, err
 		}
 		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetMintsByPubkeySelectionTradersResponse parses an HTTP response from a GetMintsByPubkeySelectionTradersWithResponse call
+func ParseGetMintsByPubkeySelectionTradersResponse(rsp *http.Response) (*GetMintsByPubkeySelectionTradersResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetMintsByPubkeySelectionTradersResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PulsightInternalCoreDomainAggregatorMintSelectionTraders
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
