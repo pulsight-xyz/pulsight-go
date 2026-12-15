@@ -4863,6 +4863,11 @@ type PulsightInternalCoreUsecasesBacktestBacktestSummary struct {
 	// and looking profitable. Additive JSONB field — old rows decode as 0.
 	CopiesSkippedUnpriced *int `json:"copies_skipped_unpriced,omitempty"`
 
+	// Edge Edge is the per-position expectancy, Sharpe, t-statistic and probabilistic
+	// and deflated Sharpe of the run's closed positions; absent on a run from
+	// before it was measured.
+	Edge *PulsightInternalCoreUsecasesBacktestEdgeStats `json:"edge,omitempty"`
+
 	// EmitBuysDeclined EmitBuysDeclined counts the candle closes on which an Emit buy whose
 	// rule held was refused by a rule or the run's cash — sizing,
 	// max_buys_per_open_position, exposure cap, bracket placement, rate limit,
@@ -5092,6 +5097,39 @@ type PulsightInternalCoreUsecasesBacktestCapitalModel string
 
 // PulsightInternalCoreUsecasesBacktestDeclineReason defines model for pulsight_internal_core_usecases_backtest.DeclineReason.
 type PulsightInternalCoreUsecasesBacktestDeclineReason string
+
+// PulsightInternalCoreUsecasesBacktestEdgeStats defines model for pulsight_internal_core_usecases_backtest.EdgeStats.
+type PulsightInternalCoreUsecasesBacktestEdgeStats struct {
+	// ClosedPositions ClosedPositions is the sample size: positions opened and sold back to flat.
+	ClosedPositions *int `json:"closed_positions,omitempty"`
+
+	// DeflatedSharpe DeflatedSharpe is the probability, between 0 and 1, that the true Sharpe beats the best Sharpe expected by luck across Trials runs of the strategy.
+	DeflatedSharpe *float32 `json:"deflated_sharpe,omitempty"`
+
+	// ExpectancyPct ExpectancyPct is the mean per-position return, in percent of the SOL committed.
+	ExpectancyPct *float32 `json:"expectancy_pct,omitempty"`
+
+	// ExpectancySol ExpectancySol is the mean net PnL per closed position, in SOL.
+	ExpectancySol *float32 `json:"expectancy_sol,omitempty"`
+
+	// ProbabilisticSharpe ProbabilisticSharpe is the probability, between 0 and 1, that the true Sharpe is above zero given the sample's length, skewness and kurtosis.
+	ProbabilisticSharpe *float32 `json:"probabilistic_sharpe,omitempty"`
+
+	// ReturnKurtosis ReturnKurtosis is the returns' kurtosis (fourth standardised moment, 3 for a normal law).
+	ReturnKurtosis *float32 `json:"return_kurtosis,omitempty"`
+
+	// ReturnSkewness ReturnSkewness is the returns' skewness (third standardised moment).
+	ReturnSkewness *float32 `json:"return_skewness,omitempty"`
+
+	// Sharpe Sharpe is the mean per-position return over its sample standard deviation.
+	Sharpe *float32 `json:"sharpe,omitempty"`
+
+	// TStat TStat is the t-statistic of the mean return against zero: Sharpe × √n.
+	TStat *float32 `json:"t_stat,omitempty"`
+
+	// Trials Trials is the number of finished backtests of the strategy the deflation counts, this one included.
+	Trials *int `json:"trials,omitempty"`
+}
 
 // PulsightInternalCoreUsecasesBacktestEquityCurve defines model for pulsight_internal_core_usecases_backtest.EquityCurve.
 type PulsightInternalCoreUsecasesBacktestEquityCurve struct {
