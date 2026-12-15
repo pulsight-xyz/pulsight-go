@@ -728,6 +728,27 @@ func (e GetMintsParamsHours) Valid() bool {
 	}
 }
 
+// Defines values for GetMintsByPubkeyIdentitiesByCategoryParamsCategory.
+const (
+	Fomo    GetMintsByPubkeyIdentitiesByCategoryParamsCategory = "fomo"
+	Kol     GetMintsByPubkeyIdentitiesByCategoryParamsCategory = "kol"
+	Pumpfun GetMintsByPubkeyIdentitiesByCategoryParamsCategory = "pumpfun"
+)
+
+// Valid indicates whether the value is a known member of the GetMintsByPubkeyIdentitiesByCategoryParamsCategory enum.
+func (e GetMintsByPubkeyIdentitiesByCategoryParamsCategory) Valid() bool {
+	switch e {
+	case Fomo:
+		return true
+	case Kol:
+		return true
+	case Pumpfun:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for GetMintsByPubkeyMarketsParamsSort.
 const (
 	Last   GetMintsByPubkeyMarketsParamsSort = "last"
@@ -2037,6 +2058,13 @@ type PulsightInternalCoreDomainAggregatorMintHoneypot struct {
 	// TransferFeeBps TransferFeeBps backs "transfer_fee" (Token-2022): the on-chain transfer
 	// fee in basis points (max of the current and scheduled fee).
 	TransferFeeBps *int `json:"transfer_fee_bps,omitempty"`
+}
+
+// PulsightInternalCoreDomainAggregatorMintIdentityCounts defines model for pulsight_internal_core_domain_aggregator.MintIdentityCounts.
+type PulsightInternalCoreDomainAggregatorMintIdentityCounts struct {
+	Fomo    *int `json:"fomo,omitempty"`
+	Kol     *int `json:"kol,omitempty"`
+	Pumpfun *int `json:"pumpfun,omitempty"`
 }
 
 // PulsightInternalCoreDomainAggregatorMintInsiders defines model for pulsight_internal_core_domain_aggregator.MintInsiders.
@@ -5895,6 +5923,21 @@ type GetMintsByPubkeyBundlersParams struct {
 	Offset *int `form:"offset,omitempty" json:"offset,omitempty"`
 }
 
+// GetMintsByPubkeyIdentitiesByCategoryParams defines parameters for GetMintsByPubkeyIdentitiesByCategory.
+type GetMintsByPubkeyIdentitiesByCategoryParams struct {
+	// Sort Sort key (balance|holding_pnl|pnl|volume|swaps|recent, default pnl)
+	Sort *string `form:"sort,omitempty" json:"sort,omitempty"`
+
+	// Limit Max rows (default 50, max 500)
+	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// Offset Page offset (default 0)
+	Offset *int `form:"offset,omitempty" json:"offset,omitempty"`
+}
+
+// GetMintsByPubkeyIdentitiesByCategoryParamsCategory defines parameters for GetMintsByPubkeyIdentitiesByCategory.
+type GetMintsByPubkeyIdentitiesByCategoryParamsCategory string
+
 // GetMintsByPubkeyInsidersParams defines parameters for GetMintsByPubkeyInsiders.
 type GetMintsByPubkeyInsidersParams struct {
 	// Sort Sort key (balance|holding_pnl|pnl|volume|swaps|recent, default balance)
@@ -6697,6 +6740,20 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /api/mints/{pubkey}/bundlers (the `GetMintsByPubkeyBundlers` operationId).
 	GetMintsByPubkeyBundlers(ctx context.Context, pubkey string, params *GetMintsByPubkeyBundlersParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetMintsByPubkeyIdentities Count Mint Identity Traders
+	//
+	// How many wallets labelled in each identity category of the known-address registry (pump.fun profiles, fomo profiles, KOLs) hold a position on the mint. Served from a per-mint memo refreshed every two minutes and whenever the registry changes. Login required.
+	//
+	// Corresponds with GET /api/mints/{pubkey}/identities (the `GetMintsByPubkeyIdentities` operationId).
+	GetMintsByPubkeyIdentities(ctx context.Context, pubkey string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetMintsByPubkeyIdentitiesByCategory List Mint Identity Traders
+	//
+	// The wallets labelled in one identity category (pumpfun, fomo or kol) that hold a position on the mint — the SAME set `/identities` counts, at most 1000 — in the top-traders row shape: on-chain balance and % of circulating supply, and the position's PnL and first buy. sort ∈ {balance,holding_pnl,pnl,volume,swaps,recent} (default pnl). Paged via offset. Login required (reveals wallet addresses).
+	//
+	// Corresponds with GET /api/mints/{pubkey}/identities/{category} (the `GetMintsByPubkeyIdentitiesByCategory` operationId).
+	GetMintsByPubkeyIdentitiesByCategory(ctx context.Context, pubkey string, category GetMintsByPubkeyIdentitiesByCategoryParamsCategory, params *GetMintsByPubkeyIdentitiesByCategoryParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetMintsByPubkeyInsiders List Mint Insiders
 	//
@@ -7727,6 +7784,40 @@ func (c *Client) GetMintsByPubkeyActivity(ctx context.Context, pubkey string, pa
 // Corresponds with GET /api/mints/{pubkey}/bundlers (the `GetMintsByPubkeyBundlers` operationId).
 func (c *Client) GetMintsByPubkeyBundlers(ctx context.Context, pubkey string, params *GetMintsByPubkeyBundlersParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetMintsByPubkeyBundlersRequest(c.Server, pubkey, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetMintsByPubkeyIdentities Count Mint Identity Traders
+//
+// How many wallets labelled in each identity category of the known-address registry (pump.fun profiles, fomo profiles, KOLs) hold a position on the mint. Served from a per-mint memo refreshed every two minutes and whenever the registry changes. Login required.
+//
+// Corresponds with GET /api/mints/{pubkey}/identities (the `GetMintsByPubkeyIdentities` operationId).
+func (c *Client) GetMintsByPubkeyIdentities(ctx context.Context, pubkey string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetMintsByPubkeyIdentitiesRequest(c.Server, pubkey)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetMintsByPubkeyIdentitiesByCategory List Mint Identity Traders
+//
+// The wallets labelled in one identity category (pumpfun, fomo or kol) that hold a position on the mint — the SAME set `/identities` counts, at most 1000 — in the top-traders row shape: on-chain balance and % of circulating supply, and the position's PnL and first buy. sort ∈ {balance,holding_pnl,pnl,volume,swaps,recent} (default pnl). Paged via offset. Login required (reveals wallet addresses).
+//
+// Corresponds with GET /api/mints/{pubkey}/identities/{category} (the `GetMintsByPubkeyIdentitiesByCategory` operationId).
+func (c *Client) GetMintsByPubkeyIdentitiesByCategory(ctx context.Context, pubkey string, category GetMintsByPubkeyIdentitiesByCategoryParamsCategory, params *GetMintsByPubkeyIdentitiesByCategoryParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetMintsByPubkeyIdentitiesByCategoryRequest(c.Server, pubkey, category, params)
 	if err != nil {
 		return nil, err
 	}
@@ -10681,6 +10772,132 @@ func NewGetMintsByPubkeyBundlersRequest(server string, pubkey string, params *Ge
 	}
 
 	operationPath := "/api/mints/" + pathParam0 + "/bundlers"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Sort != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort", *params.Sort, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Offset != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "offset", *params.Offset, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetMintsByPubkeyIdentitiesRequest constructs an http.Request for the GetMintsByPubkeyIdentities method
+func NewGetMintsByPubkeyIdentitiesRequest(server string, pubkey string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "pubkey", pubkey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/mints/" + pathParam0 + "/identities"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetMintsByPubkeyIdentitiesByCategoryRequest constructs an http.Request for the GetMintsByPubkeyIdentitiesByCategory method
+func NewGetMintsByPubkeyIdentitiesByCategoryRequest(server string, pubkey string, category GetMintsByPubkeyIdentitiesByCategoryParamsCategory, params *GetMintsByPubkeyIdentitiesByCategoryParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "pubkey", pubkey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "category", category, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/mints/" + pathParam0 + "/identities/" + pathParam1
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -15244,6 +15461,24 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /api/mints/{pubkey}/bundlers (the `GetMintsByPubkeyBundlers` operationId).
 	GetMintsByPubkeyBundlersWithResponse(ctx context.Context, pubkey string, params *GetMintsByPubkeyBundlersParams, reqEditors ...RequestEditorFn) (*GetMintsByPubkeyBundlersResponse, error)
 
+	// GetMintsByPubkeyIdentitiesWithResponse Count Mint Identity Traders
+	//
+	// How many wallets labelled in each identity category of the known-address registry (pump.fun profiles, fomo profiles, KOLs) hold a position on the mint. Served from a per-mint memo refreshed every two minutes and whenever the registry changes. Login required.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/mints/{pubkey}/identities (the `GetMintsByPubkeyIdentities` operationId).
+	GetMintsByPubkeyIdentitiesWithResponse(ctx context.Context, pubkey string, reqEditors ...RequestEditorFn) (*GetMintsByPubkeyIdentitiesResponse, error)
+
+	// GetMintsByPubkeyIdentitiesByCategoryWithResponse List Mint Identity Traders
+	//
+	// The wallets labelled in one identity category (pumpfun, fomo or kol) that hold a position on the mint — the SAME set `/identities` counts, at most 1000 — in the top-traders row shape: on-chain balance and % of circulating supply, and the position's PnL and first buy. sort ∈ {balance,holding_pnl,pnl,volume,swaps,recent} (default pnl). Paged via offset. Login required (reveals wallet addresses).
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/mints/{pubkey}/identities/{category} (the `GetMintsByPubkeyIdentitiesByCategory` operationId).
+	GetMintsByPubkeyIdentitiesByCategoryWithResponse(ctx context.Context, pubkey string, category GetMintsByPubkeyIdentitiesByCategoryParamsCategory, params *GetMintsByPubkeyIdentitiesByCategoryParams, reqEditors ...RequestEditorFn) (*GetMintsByPubkeyIdentitiesByCategoryResponse, error)
+
 	// GetMintsByPubkeyInsidersWithResponse List Mint Insiders
 	//
 	// Insiders of one mint (wallets reached from the creator over token transfers, pool inventory and the burn address excluded, up to 500 closest to the creator first) — the SAME set `/risk` counts — in the top-traders row shape. A wallet joins within about a minute of the transfer that reaches it and never leaves. sort ∈ {balance,holding_pnl,pnl,volume,swaps,recent} (default balance). Paged via offset. Login required (reveals wallet addresses).
@@ -17278,6 +17513,130 @@ func (r GetMintsByPubkeyBundlersResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetMintsByPubkeyBundlersResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetMintsByPubkeyIdentitiesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *PulsightInternalCoreDomainAggregatorMintIdentityCounts
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetMintsByPubkeyIdentitiesResponse) GetJSON200() *PulsightInternalCoreDomainAggregatorMintIdentityCounts {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetMintsByPubkeyIdentitiesResponse) GetJSON400() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetMintsByPubkeyIdentitiesResponse) GetJSON401() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON401
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetMintsByPubkeyIdentitiesResponse) GetJSON500() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetMintsByPubkeyIdentitiesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetMintsByPubkeyIdentitiesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetMintsByPubkeyIdentitiesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetMintsByPubkeyIdentitiesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetMintsByPubkeyIdentitiesByCategoryResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]PulsightInternalCoreDomainAggregatorMintTraderRow
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetMintsByPubkeyIdentitiesByCategoryResponse) GetJSON200() *[]PulsightInternalCoreDomainAggregatorMintTraderRow {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetMintsByPubkeyIdentitiesByCategoryResponse) GetJSON400() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetMintsByPubkeyIdentitiesByCategoryResponse) GetJSON401() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON401
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetMintsByPubkeyIdentitiesByCategoryResponse) GetJSON500() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetMintsByPubkeyIdentitiesByCategoryResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetMintsByPubkeyIdentitiesByCategoryResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetMintsByPubkeyIdentitiesByCategoryResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetMintsByPubkeyIdentitiesByCategoryResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -21515,6 +21874,36 @@ func (c *ClientWithResponses) GetMintsByPubkeyBundlersWithResponse(ctx context.C
 	return ParseGetMintsByPubkeyBundlersResponse(rsp)
 }
 
+// GetMintsByPubkeyIdentitiesWithResponse Count Mint Identity Traders
+//
+// How many wallets labelled in each identity category of the known-address registry (pump.fun profiles, fomo profiles, KOLs) hold a position on the mint. Served from a per-mint memo refreshed every two minutes and whenever the registry changes. Login required.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/mints/{pubkey}/identities (the `GetMintsByPubkeyIdentities` operationId).
+func (c *ClientWithResponses) GetMintsByPubkeyIdentitiesWithResponse(ctx context.Context, pubkey string, reqEditors ...RequestEditorFn) (*GetMintsByPubkeyIdentitiesResponse, error) {
+	rsp, err := c.GetMintsByPubkeyIdentities(ctx, pubkey, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetMintsByPubkeyIdentitiesResponse(rsp)
+}
+
+// GetMintsByPubkeyIdentitiesByCategoryWithResponse List Mint Identity Traders
+//
+// The wallets labelled in one identity category (pumpfun, fomo or kol) that hold a position on the mint — the SAME set `/identities` counts, at most 1000 — in the top-traders row shape: on-chain balance and % of circulating supply, and the position's PnL and first buy. sort ∈ {balance,holding_pnl,pnl,volume,swaps,recent} (default pnl). Paged via offset. Login required (reveals wallet addresses).
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/mints/{pubkey}/identities/{category} (the `GetMintsByPubkeyIdentitiesByCategory` operationId).
+func (c *ClientWithResponses) GetMintsByPubkeyIdentitiesByCategoryWithResponse(ctx context.Context, pubkey string, category GetMintsByPubkeyIdentitiesByCategoryParamsCategory, params *GetMintsByPubkeyIdentitiesByCategoryParams, reqEditors ...RequestEditorFn) (*GetMintsByPubkeyIdentitiesByCategoryResponse, error) {
+	rsp, err := c.GetMintsByPubkeyIdentitiesByCategory(ctx, pubkey, category, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetMintsByPubkeyIdentitiesByCategoryResponse(rsp)
+}
+
 // GetMintsByPubkeyInsidersWithResponse List Mint Insiders
 //
 // Insiders of one mint (wallets reached from the creator over token transfers, pool inventory and the burn address excluded, up to 500 closest to the creator first) — the SAME set `/risk` counts — in the top-traders row shape. A wallet joins within about a minute of the transfer that reaches it and never leaves. sort ∈ {balance,holding_pnl,pnl,volume,swaps,recent} (default balance). Paged via offset. Login required (reveals wallet addresses).
@@ -23582,6 +23971,100 @@ func ParseGetMintsByPubkeyBundlersResponse(rsp *http.Response) (*GetMintsByPubke
 	}
 
 	response := &GetMintsByPubkeyBundlersResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []PulsightInternalCoreDomainAggregatorMintTraderRow
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetMintsByPubkeyIdentitiesResponse parses an HTTP response from a GetMintsByPubkeyIdentitiesWithResponse call
+func ParseGetMintsByPubkeyIdentitiesResponse(rsp *http.Response) (*GetMintsByPubkeyIdentitiesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetMintsByPubkeyIdentitiesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PulsightInternalCoreDomainAggregatorMintIdentityCounts
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetMintsByPubkeyIdentitiesByCategoryResponse parses an HTTP response from a GetMintsByPubkeyIdentitiesByCategoryWithResponse call
+func ParseGetMintsByPubkeyIdentitiesByCategoryResponse(rsp *http.Response) (*GetMintsByPubkeyIdentitiesByCategoryResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetMintsByPubkeyIdentitiesByCategoryResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
