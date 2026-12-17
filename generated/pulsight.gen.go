@@ -4200,6 +4200,18 @@ type PulsightInternalCoreDomainTokenviewFilter struct {
 // PulsightInternalCoreDomainTokenviewScope defines model for pulsight_internal_core_domain_tokenview.Scope.
 type PulsightInternalCoreDomainTokenviewScope string
 
+// PulsightInternalCoreDomainTraderAccountCounts defines model for pulsight_internal_core_domain_trader.AccountCounts.
+type PulsightInternalCoreDomainTraderAccountCounts struct {
+	// Favorited Favorited counts the accounts that have the wallet in their favorites.
+	Favorited *int `json:"favorited,omitempty"`
+
+	// Renamed Renamed counts the accounts that gave the wallet a name of their own.
+	Renamed *int `json:"renamed,omitempty"`
+
+	// Tracked Tracked counts the accounts whose live tracker list holds the wallet, whatever its switches.
+	Tracked *int `json:"tracked,omitempty"`
+}
+
 // PulsightInternalCoreDomainTraderFilter defines model for pulsight_internal_core_domain_trader.Filter.
 type PulsightInternalCoreDomainTraderFilter struct {
 	CreatedAt *string         `json:"created_at,omitempty"`
@@ -5677,22 +5689,25 @@ type PulsightInternalCoreUsecasesTraderPnlSeriesResult struct {
 
 // PulsightInternalCoreUsecasesTraderTraderListItem defines model for pulsight_internal_core_usecases_trader.TraderListItem.
 type PulsightInternalCoreUsecasesTraderTraderListItem struct {
-	ArbTxRatio1d            *float32 `json:"arb_tx_ratio_1d,omitempty"`
-	ArbTxRatio30d           *float32 `json:"arb_tx_ratio_30d,omitempty"`
-	ArbTxRatio7d            *float32 `json:"arb_tx_ratio_7d,omitempty"`
-	ArbTxRatioAll           *float32 `json:"arb_tx_ratio_all,omitempty"`
-	AvgBuyCountPerToken     *float32 `json:"avg_buy_count_per_token,omitempty"`
-	AvgFirstBuyReactivity   *float32 `json:"avg_first_buy_reactivity,omitempty"`
-	AvgHoldingTime          *float32 `json:"avg_holding_time,omitempty"`
-	AvgRealizedProfit1d     *float32 `json:"avg_realized_profit_1d,omitempty"`
-	AvgRealizedProfit1dUsd  *float32 `json:"avg_realized_profit_1d_usd,omitempty"`
-	AvgRealizedProfit30d    *float32 `json:"avg_realized_profit_30d,omitempty"`
-	AvgRealizedProfit30dUsd *float32 `json:"avg_realized_profit_30d_usd,omitempty"`
-	AvgRealizedProfit7d     *float32 `json:"avg_realized_profit_7d,omitempty"`
-	AvgRealizedProfit7dUsd  *float32 `json:"avg_realized_profit_7d_usd,omitempty"`
-	AvgRealizedProfitAll    *float32 `json:"avg_realized_profit_all,omitempty"`
-	AvgRealizedProfitAllUsd *float32 `json:"avg_realized_profit_all_usd,omitempty"`
-	AvgSellCountPerToken    *float32 `json:"avg_sell_count_per_token,omitempty"`
+	// AccountCounts AccountCounts is the row's wallet's Tracked · Renamed · Fav counters, set only on a
+	// session-less traders board read, whose caller cannot read the counters' own route.
+	AccountCounts           *PulsightInternalCoreDomainTraderAccountCounts `json:"account_counts,omitempty"`
+	ArbTxRatio1d            *float32                                       `json:"arb_tx_ratio_1d,omitempty"`
+	ArbTxRatio30d           *float32                                       `json:"arb_tx_ratio_30d,omitempty"`
+	ArbTxRatio7d            *float32                                       `json:"arb_tx_ratio_7d,omitempty"`
+	ArbTxRatioAll           *float32                                       `json:"arb_tx_ratio_all,omitempty"`
+	AvgBuyCountPerToken     *float32                                       `json:"avg_buy_count_per_token,omitempty"`
+	AvgFirstBuyReactivity   *float32                                       `json:"avg_first_buy_reactivity,omitempty"`
+	AvgHoldingTime          *float32                                       `json:"avg_holding_time,omitempty"`
+	AvgRealizedProfit1d     *float32                                       `json:"avg_realized_profit_1d,omitempty"`
+	AvgRealizedProfit1dUsd  *float32                                       `json:"avg_realized_profit_1d_usd,omitempty"`
+	AvgRealizedProfit30d    *float32                                       `json:"avg_realized_profit_30d,omitempty"`
+	AvgRealizedProfit30dUsd *float32                                       `json:"avg_realized_profit_30d_usd,omitempty"`
+	AvgRealizedProfit7d     *float32                                       `json:"avg_realized_profit_7d,omitempty"`
+	AvgRealizedProfit7dUsd  *float32                                       `json:"avg_realized_profit_7d_usd,omitempty"`
+	AvgRealizedProfitAll    *float32                                       `json:"avg_realized_profit_all,omitempty"`
+	AvgRealizedProfitAllUsd *float32                                       `json:"avg_realized_profit_all_usd,omitempty"`
+	AvgSellCountPerToken    *float32                                       `json:"avg_sell_count_per_token,omitempty"`
 
 	// Behavioral1d Behavioral1d/7d/30d/All are the rows the "Behavioural" panel
 	// toggles between. nil → panel renders its empty state for that
