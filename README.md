@@ -1,6 +1,9 @@
 # pulsight-go
 
-Official Go client for the [Pulsight](https://pulsight.xyz) public API.
+Official Go client for the [Pulsight](https://pulsight.xyz)
+[Solana Data API](https://pulsight.xyz/solana-data-api) and
+[Datastream](https://pulsight.xyz/solana-datastream): wallet PnL and leaderboards, tokens,
+candles, swaps and backtests, plus the live WebSocket stream.
 
 📦 **[pkg.go.dev/github.com/pulsight-xyz/pulsight-go](https://pkg.go.dev/github.com/pulsight-xyz/pulsight-go)** — `go get github.com/pulsight-xyz/pulsight-go@latest`
 

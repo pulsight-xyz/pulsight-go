@@ -14,6 +14,168 @@ import (
 	"github.com/oapi-codegen/runtime"
 )
 
+// Defines values for ServiceIncidentImpact.
+const (
+	ServiceIncidentImpactDegraded ServiceIncidentImpact = "degraded"
+	ServiceIncidentImpactOutage   ServiceIncidentImpact = "outage"
+)
+
+// Valid indicates whether the value is a known member of the ServiceIncidentImpact enum.
+func (e ServiceIncidentImpact) Valid() bool {
+	switch e {
+	case ServiceIncidentImpactDegraded:
+		return true
+	case ServiceIncidentImpactOutage:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ServiceIncidentStatus.
+const (
+	ServiceIncidentStatusIdentified    ServiceIncidentStatus = "identified"
+	ServiceIncidentStatusInvestigating ServiceIncidentStatus = "investigating"
+	ServiceIncidentStatusMonitoring    ServiceIncidentStatus = "monitoring"
+	ServiceIncidentStatusResolved      ServiceIncidentStatus = "resolved"
+)
+
+// Valid indicates whether the value is a known member of the ServiceIncidentStatus enum.
+func (e ServiceIncidentStatus) Valid() bool {
+	switch e {
+	case ServiceIncidentStatusIdentified:
+		return true
+	case ServiceIncidentStatusInvestigating:
+		return true
+	case ServiceIncidentStatusMonitoring:
+		return true
+	case ServiceIncidentStatusResolved:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ServiceIncidentUpdateStatus.
+const (
+	ServiceIncidentUpdateStatusIdentified    ServiceIncidentUpdateStatus = "identified"
+	ServiceIncidentUpdateStatusInvestigating ServiceIncidentUpdateStatus = "investigating"
+	ServiceIncidentUpdateStatusMonitoring    ServiceIncidentUpdateStatus = "monitoring"
+	ServiceIncidentUpdateStatusResolved      ServiceIncidentUpdateStatus = "resolved"
+)
+
+// Valid indicates whether the value is a known member of the ServiceIncidentUpdateStatus enum.
+func (e ServiceIncidentUpdateStatus) Valid() bool {
+	switch e {
+	case ServiceIncidentUpdateStatusIdentified:
+		return true
+	case ServiceIncidentUpdateStatusInvestigating:
+		return true
+	case ServiceIncidentUpdateStatusMonitoring:
+		return true
+	case ServiceIncidentUpdateStatusResolved:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ServiceStatusState.
+const (
+	ServiceStatusStateDegraded    ServiceStatusState = "degraded"
+	ServiceStatusStateOperational ServiceStatusState = "operational"
+	ServiceStatusStateOutage      ServiceStatusState = "outage"
+)
+
+// Valid indicates whether the value is a known member of the ServiceStatusState enum.
+func (e ServiceStatusState) Valid() bool {
+	switch e {
+	case ServiceStatusStateDegraded:
+		return true
+	case ServiceStatusStateOperational:
+		return true
+	case ServiceStatusStateOutage:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ServiceStatusDayState.
+const (
+	ServiceStatusDayStateDegraded    ServiceStatusDayState = "degraded"
+	ServiceStatusDayStateNoData      ServiceStatusDayState = "no_data"
+	ServiceStatusDayStateOperational ServiceStatusDayState = "operational"
+	ServiceStatusDayStateOutage      ServiceStatusDayState = "outage"
+)
+
+// Valid indicates whether the value is a known member of the ServiceStatusDayState enum.
+func (e ServiceStatusDayState) Valid() bool {
+	switch e {
+	case ServiceStatusDayStateDegraded:
+		return true
+	case ServiceStatusDayStateNoData:
+		return true
+	case ServiceStatusDayStateOperational:
+		return true
+	case ServiceStatusDayStateOutage:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ServiceStatusEntryKey.
+const (
+	Api        ServiceStatusEntryKey = "api"
+	Backtests  ServiceStatusEntryKey = "backtests"
+	Data       ServiceStatusEntryKey = "data"
+	Datastream ServiceStatusEntryKey = "datastream"
+	Mcp        ServiceStatusEntryKey = "mcp"
+	Website    ServiceStatusEntryKey = "website"
+)
+
+// Valid indicates whether the value is a known member of the ServiceStatusEntryKey enum.
+func (e ServiceStatusEntryKey) Valid() bool {
+	switch e {
+	case Api:
+		return true
+	case Backtests:
+		return true
+	case Data:
+		return true
+	case Datastream:
+		return true
+	case Mcp:
+		return true
+	case Website:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ServiceStatusEntryState.
+const (
+	ServiceStatusEntryStateDegraded    ServiceStatusEntryState = "degraded"
+	ServiceStatusEntryStateOperational ServiceStatusEntryState = "operational"
+	ServiceStatusEntryStateOutage      ServiceStatusEntryState = "outage"
+)
+
+// Valid indicates whether the value is a known member of the ServiceStatusEntryState enum.
+func (e ServiceStatusEntryState) Valid() bool {
+	switch e {
+	case ServiceStatusEntryStateDegraded:
+		return true
+	case ServiceStatusEntryStateOperational:
+		return true
+	case ServiceStatusEntryStateOutage:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for PulsightInternalCoreDomainAggregatorBondingCurveStateMeasure.
 const (
 	BaseSold     PulsightInternalCoreDomainAggregatorBondingCurveStateMeasure = "base_sold"
@@ -1006,6 +1168,117 @@ func (e GetTradersByWalletAddressPnlSeriesParamsWindow) Valid() bool {
 		return false
 	}
 }
+
+// ServiceIncident defines model for ServiceIncident.
+type ServiceIncident struct {
+	// Id ID identifies the incident.
+	Id *string `json:"id,omitempty"`
+
+	// Impact Impact is how badly the named services are affected while the incident is open.
+	Impact *ServiceIncidentImpact `json:"impact,omitempty"`
+
+	// ResolvedAt ResolvedAt is when it was resolved; null while open.
+	ResolvedAt *string `json:"resolved_at,omitempty"`
+
+	// Services Services are the keys of the services affected.
+	Services *[]string `json:"services,omitempty"`
+
+	// StartedAt StartedAt is when the incident was opened.
+	StartedAt *string `json:"started_at,omitempty"`
+
+	// Status Status is where the incident stands.
+	Status *ServiceIncidentStatus `json:"status,omitempty"`
+
+	// Title Title names the incident.
+	Title *string `json:"title,omitempty"`
+
+	// Updates Updates are the incident's messages, newest first.
+	Updates *[]ServiceIncidentUpdate `json:"updates,omitempty"`
+}
+
+// ServiceIncidentImpact Impact is how badly the named services are affected while the incident is open.
+type ServiceIncidentImpact string
+
+// ServiceIncidentStatus Status is where the incident stands.
+type ServiceIncidentStatus string
+
+// ServiceIncidentUpdate defines model for ServiceIncidentUpdate.
+type ServiceIncidentUpdate struct {
+	// CreatedAt CreatedAt is when it was posted.
+	CreatedAt *string `json:"created_at,omitempty"`
+
+	// Message Message is the update's text.
+	Message *string `json:"message,omitempty"`
+
+	// Status Status is the status the update moved the incident to.
+	Status *ServiceIncidentUpdateStatus `json:"status,omitempty"`
+}
+
+// ServiceIncidentUpdateStatus Status is the status the update moved the incident to.
+type ServiceIncidentUpdateStatus string
+
+// ServiceStatus defines model for ServiceStatus.
+type ServiceStatus struct {
+	// CheckedAt CheckedAt is when the services were last checked.
+	CheckedAt *string `json:"checked_at,omitempty"`
+
+	// Incidents Incidents are the open incidents and those of the history window, newest first.
+	Incidents *[]ServiceIncident `json:"incidents,omitempty"`
+
+	// Services Services are the public services in display order.
+	Services *[]ServiceStatusEntry `json:"services,omitempty"`
+
+	// State State is the worst state among the services.
+	State *ServiceStatusState `json:"state,omitempty"`
+}
+
+// ServiceStatusState State is the worst state among the services.
+type ServiceStatusState string
+
+// ServiceStatusDay defines model for ServiceStatusDay.
+type ServiceStatusDay struct {
+	// Date Date is the UTC date, YYYY-MM-DD.
+	Date *string `json:"date,omitempty"`
+
+	// DegradedMinutes DegradedMinutes counts the minutes checked degraded.
+	DegradedMinutes *int `json:"degraded_minutes,omitempty"`
+
+	// OutageMinutes OutageMinutes counts the minutes checked in outage.
+	OutageMinutes *int `json:"outage_minutes,omitempty"`
+
+	// State State colours the day: outage from 10 minutes of outage, degraded from 5 minutes of either, no_data without checks.
+	State *ServiceStatusDayState `json:"state,omitempty"`
+
+	// Uptime Uptime is the percentage of the day's checked minutes not in outage; null without any.
+	Uptime *float32 `json:"uptime,omitempty"`
+}
+
+// ServiceStatusDayState State colours the day: outage from 10 minutes of outage, degraded from 5 minutes of either, no_data without checks.
+type ServiceStatusDayState string
+
+// ServiceStatusEntry defines model for ServiceStatusEntry.
+type ServiceStatusEntry struct {
+	// Days Days is the history, oldest first, one day per UTC date; empty while the history is unreadable.
+	Days *[]ServiceStatusDay `json:"days,omitempty"`
+
+	// Key Key identifies the service.
+	Key *ServiceStatusEntryKey `json:"key,omitempty"`
+
+	// Name Name is the service's public name.
+	Name *string `json:"name,omitempty"`
+
+	// State State is the service's state now, an open incident naming it included.
+	State *ServiceStatusEntryState `json:"state,omitempty"`
+
+	// Uptime Uptime is the percentage of checked minutes not in outage over the history window; null without any.
+	Uptime *float32 `json:"uptime,omitempty"`
+}
+
+// ServiceStatusEntryKey Key identifies the service.
+type ServiceStatusEntryKey string
+
+// ServiceStatusEntryState State is the service's state now, an open incident naming it included.
+type ServiceStatusEntryState string
 
 // InternalAdaptersPrimaryHttpHandlerConfluencePreviewRequest defines model for internal_adapters_primary_http_handler.ConfluencePreviewRequest.
 type InternalAdaptersPrimaryHttpHandlerConfluencePreviewRequest struct {
@@ -6931,6 +7204,13 @@ type ClientInterface interface {
 	// Corresponds with GET /api/sol-price (the `GetSolPrice` operationId).
 	GetSolPrice(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetStatus Service status
+	//
+	// Each public service's state, its uptime and daily history over the last 90 days, and the incidents of that window, newest first. No authentication required.
+	//
+	// Corresponds with GET /api/status (the `GetStatus` operationId).
+	GetStatus(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetStrategies List Strategies
 	//
 	// Corresponds with GET /api/strategies (the `GetStrategies` operationId).
@@ -8194,6 +8474,23 @@ func (c *Client) GetProgramsByProgramIdDaily(ctx context.Context, programId stri
 // Corresponds with GET /api/sol-price (the `GetSolPrice` operationId).
 func (c *Client) GetSolPrice(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetSolPriceRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetStatus Service status
+//
+// Each public service's state, its uptime and daily history over the last 90 days, and the incidents of that window, newest first. No authentication required.
+//
+// Corresponds with GET /api/status (the `GetStatus` operationId).
+func (c *Client) GetStatus(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetStatusRequest(c.Server)
 	if err != nil {
 		return nil, err
 	}
@@ -12655,6 +12952,33 @@ func NewGetSolPriceRequest(server string) (*http.Request, error) {
 	return req, nil
 }
 
+// NewGetStatusRequest constructs an http.Request for the GetStatus method
+func NewGetStatusRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/status"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewGetStrategiesRequest constructs an http.Request for the GetStrategies method
 func NewGetStrategiesRequest(server string, params *GetStrategiesParams) (*http.Request, error) {
 	var err error
@@ -15694,6 +16018,15 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /api/sol-price (the `GetSolPrice` operationId).
 	GetSolPriceWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetSolPriceResponse, error)
+
+	// GetStatusWithResponse Service status
+	//
+	// Each public service's state, its uptime and daily history over the last 90 days, and the incidents of that window, newest first. No authentication required.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/status (the `GetStatus` operationId).
+	GetStatusWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetStatusResponse, error)
 
 	// GetStrategiesWithResponse List Strategies
 	//
@@ -18783,6 +19116,54 @@ func (r GetSolPriceResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetSolPriceResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetStatusResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ServiceStatus
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetStatusResponse) GetJSON200() *ServiceStatus {
+	return r.JSON200
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetStatusResponse) GetJSON500() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetStatusResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetStatusResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetStatusResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetStatusResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -22240,6 +22621,21 @@ func (c *ClientWithResponses) GetSolPriceWithResponse(ctx context.Context, reqEd
 	return ParseGetSolPriceResponse(rsp)
 }
 
+// GetStatusWithResponse Service status
+//
+// Each public service's state, its uptime and daily history over the last 90 days, and the incidents of that window, newest first. No authentication required.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/status (the `GetStatus` operationId).
+func (c *ClientWithResponses) GetStatusWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetStatusResponse, error) {
+	rsp, err := c.GetStatus(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetStatusResponse(rsp)
+}
+
 // GetStrategiesWithResponse List Strategies
 //
 // Returns a wrapper object for the known response body format(s).
@@ -24941,6 +25337,39 @@ func ParseGetSolPriceResponse(rsp *http.Response) (*GetSolPriceResponse, error) 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest InternalAdaptersPrimaryHttpHandlerSolPriceResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetStatusResponse parses an HTTP response from a GetStatusWithResponse call
+func ParseGetStatusResponse(rsp *http.Response) (*GetStatusResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetStatusResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ServiceStatus
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
