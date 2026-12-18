@@ -1852,9 +1852,14 @@ type PulsightInternalCoreDomainAggregatorCashbackBoardRow struct {
 
 	// EarnedUsd The Usd twins are the same families on the row's USD stamps
 	// (micro-USD).
-	EarnedUsd           *int `json:"earned_usd,omitempty"`
-	FirstSeenMs         *int `json:"first_seen_ms,omitempty"`
-	HolderRewardPayouts *int `json:"holder_reward_payouts,omitempty"`
+	EarnedUsd *int `json:"earned_usd,omitempty"`
+
+	// Figures Figures are the figures the request's `f=` clauses compared on this
+	// wallet, keyed by each clause's key as sent (`net_profit_7d`). Absent
+	// without a clause on a figure; a `tags` or `label` clause has none.
+	Figures             *map[string]PulsightInternalCoreDomainAggregatorClauseFigure `json:"figures,omitempty"`
+	FirstSeenMs         *int                                                         `json:"first_seen_ms,omitempty"`
+	HolderRewardPayouts *int                                                         `json:"holder_reward_payouts,omitempty"`
 
 	// HolderRewardsLamports HolderRewardsLamports / HolderRewardPayouts — what pump PAID this wallet
 	// in holder rewards in the window, in priced lamports, and the
@@ -2000,6 +2005,16 @@ type PulsightInternalCoreDomainAggregatorCashbackProgramTotals struct {
 	Program              *string `json:"program,omitempty"`
 	TotalClaimedLamports *int    `json:"total_claimed_lamports,omitempty"`
 	TotalEarnedLamports  *int    `json:"total_earned_lamports,omitempty"`
+}
+
+// PulsightInternalCoreDomainAggregatorClauseFigure defines model for pulsight_internal_core_domain_aggregator.ClauseFigure.
+type PulsightInternalCoreDomainAggregatorClauseFigure struct {
+	// Value Value is null when the wallet has no such measure.
+	Value *float32 `json:"value,omitempty"`
+
+	// ValueUsd ValueUsd is the same figure read in USD (micro-USD for money), present
+	// only where the currency changes it.
+	ValueUsd *float32 `json:"value_usd,omitempty"`
 }
 
 // PulsightInternalCoreDomainAggregatorCohortStat defines model for pulsight_internal_core_domain_aggregator.CohortStat.
@@ -6110,7 +6125,7 @@ type GetCashbackLeaderboardParams struct {
 	// Unit Currency the board is ranked and filtered in: sol (lamports) or usd (micro-USD stamped at execution); money clause values are whole units of it. Every row carries both currencies (`_usd` twins).
 	Unit *string `form:"unit,omitempty" json:"unit,omitempty"`
 
-	// SortBy rewards_total|holder_rewards|holder_reward_payouts|cashback|cashback_claimed|cashback_share|cashback_claim_count|cashback_volume (default rewards_total)
+	// SortBy rewards_total|holder_rewards|holder_reward_payouts|cashback|cashback_claimed|cashback_share|cashback_claim_count|cashback_volume over the board's window, or the key of a clause in `f=` as sent, e.g. `net_profit_7d` (default rewards_total)
 	SortBy *string `form:"sort_by,omitempty" json:"sort_by,omitempty"`
 
 	// Direction asc|desc (default desc)
@@ -6122,7 +6137,7 @@ type GetCashbackLeaderboardParams struct {
 	// Offset Page offset
 	Offset *int `form:"offset,omitempty" json:"offset,omitempty"`
 
-	// F Filter clause key|op|value, repeatable
+	// F Filter clause key|op|value, repeatable; `label|any|*` keeps the wallets the known-address registry labels, `label|any|kol` only its KOLs
 	F *[]string `form:"f,omitempty" json:"f,omitempty"`
 }
 
@@ -6617,7 +6632,7 @@ type GetTradersParams struct {
 	// Window The window the page is ranked over: the sorted figure's window and the listed population. A ranked page lists the traders with 10+ trades in the last 30 days: at 1d, 7d and 30d those of them who traded in the window, at all their lifetime figures; a `search`, `favorites_only` or `tracked_only` page matches its wallets whatever their activity. An `f=` clause without a window suffix compiles at 30d when window=30d and at 7d otherwise, whatever this window.
 	Window *GetTradersParamsWindow `form:"window,omitempty" json:"window,omitempty"`
 
-	// F Filter clauses `key[_window]|op|value[|value2]`, AND-combined. A windowed key without a suffix compiles at 30d when window=30d and at 7d otherwise; a buy-impact key without a suffix is refused on a 1d or all page.
+	// F Filter clauses `key[_window]|op|value[|value2]`, AND-combined. A windowed key without a suffix compiles at 30d when window=30d and at 7d otherwise; a buy-impact key without a suffix is refused on a 1d or all page. `label|any|<category>[,<category>]` keeps the wallets the known-address registry labels in one of those categories (such as kol, pumpfun or fomo), and `label|any|*` every labelled wallet, the view the app's board opens on.
 	F *[]string `form:"f,omitempty" json:"f,omitempty"`
 
 	// FavoritesOnly Restrict to the caller's favorited traders (authenticated only)
@@ -6957,7 +6972,7 @@ type ClientInterface interface {
 
 	// GetCashbackLeaderboard Pump rewards leaderboard
 	//
-	// Wallets ranked by what pump paid them over a window, across both programs: holder rewards received and cashback claimed. The default rank is their sum, both cash basis — never cashback earned, which is an accrual of the same money. Accepts the same composable `f=` filter clauses as /api/traders (repeated `f=key|op|value`), plus the rewards sorts.
+	// Wallets ranked by what pump paid them over a window, across both programs: holder rewards received and cashback claimed. The default rank is their sum, both cash basis — never cashback earned, which is an accrual of the same money. Accepts the same composable `f=` filter clauses as /api/traders (repeated `f=key|op|value`), plus the rewards sorts. Each row carries the figures its clauses compared under `figures`, and `sort_by` can rank on any of them.
 	//
 	// Corresponds with GET /api/cashback/leaderboard (the `GetCashbackLeaderboard` operationId).
 	GetCashbackLeaderboard(ctx context.Context, params *GetCashbackLeaderboardParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -7857,7 +7872,7 @@ func (c *Client) GetBacktestsByIdTrades(ctx context.Context, id string, params *
 
 // GetCashbackLeaderboard Pump rewards leaderboard
 //
-// Wallets ranked by what pump paid them over a window, across both programs: holder rewards received and cashback claimed. The default rank is their sum, both cash basis — never cashback earned, which is an accrual of the same money. Accepts the same composable `f=` filter clauses as /api/traders (repeated `f=key|op|value`), plus the rewards sorts.
+// Wallets ranked by what pump paid them over a window, across both programs: holder rewards received and cashback claimed. The default rank is their sum, both cash basis — never cashback earned, which is an accrual of the same money. Accepts the same composable `f=` filter clauses as /api/traders (repeated `f=key|op|value`), plus the rewards sorts. Each row carries the figures its clauses compared under `figures`, and `sort_by` can rank on any of them.
 //
 // Corresponds with GET /api/cashback/leaderboard (the `GetCashbackLeaderboard` operationId).
 func (c *Client) GetCashbackLeaderboard(ctx context.Context, params *GetCashbackLeaderboardParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -15696,7 +15711,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetCashbackLeaderboardWithResponse Pump rewards leaderboard
 	//
-	// Wallets ranked by what pump paid them over a window, across both programs: holder rewards received and cashback claimed. The default rank is their sum, both cash basis — never cashback earned, which is an accrual of the same money. Accepts the same composable `f=` filter clauses as /api/traders (repeated `f=key|op|value`), plus the rewards sorts.
+	// Wallets ranked by what pump paid them over a window, across both programs: holder rewards received and cashback claimed. The default rank is their sum, both cash basis — never cashback earned, which is an accrual of the same money. Accepts the same composable `f=` filter clauses as /api/traders (repeated `f=key|op|value`), plus the rewards sorts. Each row carries the figures its clauses compared under `figures`, and `sort_by` can rank on any of them.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -22070,7 +22085,7 @@ func (c *ClientWithResponses) GetBacktestsByIdTradesWithResponse(ctx context.Con
 
 // GetCashbackLeaderboardWithResponse Pump rewards leaderboard
 //
-// Wallets ranked by what pump paid them over a window, across both programs: holder rewards received and cashback claimed. The default rank is their sum, both cash basis — never cashback earned, which is an accrual of the same money. Accepts the same composable `f=` filter clauses as /api/traders (repeated `f=key|op|value`), plus the rewards sorts.
+// Wallets ranked by what pump paid them over a window, across both programs: holder rewards received and cashback claimed. The default rank is their sum, both cash basis — never cashback earned, which is an accrual of the same money. Accepts the same composable `f=` filter clauses as /api/traders (repeated `f=key|op|value`), plus the rewards sorts. Each row carries the figures its clauses compared under `figures`, and `sort_by` can rank on any of them.
 //
 // Returns a wrapper object for the known response body format(s).
 //
