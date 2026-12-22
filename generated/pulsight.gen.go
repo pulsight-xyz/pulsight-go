@@ -4560,12 +4560,26 @@ type PulsightInternalCoreDomainTraderTraitValue struct {
 type PulsightInternalCoreDomainWebhookNotifier struct {
 	CreatedAt *string `json:"created_at,omitempty"`
 
+	// DeliveryBrokenAt DeliveryBrokenAt is set once the platform refuses the destination for
+	// good: nothing is sent until the destination is edited or is_active is
+	// sent as true.
+	DeliveryBrokenAt *string `json:"delivery_broken_at,omitempty"`
+
+	// DeliveryError DeliveryError says why the last delivery failed, until one succeeds.
+	DeliveryError *string `json:"delivery_error,omitempty"`
+
+	// DeliveryFailedAt DeliveryFailedAt is when that delivery failed.
+	DeliveryFailedAt *string `json:"delivery_failed_at,omitempty"`
+
 	// FilterPresetId Solana trader filter
 	FilterPresetId *string `json:"filter_preset_id,omitempty"`
 	Id             *string `json:"id,omitempty"`
 	IntervalHours  *int    `json:"interval_hours,omitempty"`
 	IsActive       *bool   `json:"is_active,omitempty"`
-	LastSentAt     *string `json:"last_sent_at,omitempty"`
+
+	// LastSentAt LastSentAt is the time of the hourly run whose message was last
+	// delivered; a run that matches nobody or fails to deliver leaves it.
+	LastSentAt *string `json:"last_sent_at,omitempty"`
 
 	// LatestActivitySeconds LatestActivitySeconds restricts delivery to traders whose most recent
 	// activity is within this many seconds (nil = off). Unlike the oldest-trade
@@ -4781,8 +4795,14 @@ type PulsightInternalCorePortsInputSubscriptionInfo struct {
 	// again. Absent when the account never had one.
 	PaidTier *PulsightInternalCoreDomainSubscriptionSubscriptionTier `json:"paid_tier,omitempty"`
 
+	// PaidUntil PaidUntil is the end of the time the account paid for: a new checkout is
+	// refused until 7 days before it. Days won or given on a cancelled plan extend
+	// ExpiresAt, never PaidUntil. Absent when no paid time is running.
+	PaidUntil *string `json:"paid_until,omitempty"`
+
 	// PendingAt PendingAt is when the scheduled change takes effect: the end of the paid
-	// period.
+	// period, or of the access where days won or given on a cancelled plan
+	// make it run longer.
 	PendingAt *string `json:"pending_at,omitempty"`
 
 	// PendingTier PendingTier is the plan a change scheduled for the end of the paid period
@@ -21837,6 +21857,8 @@ type PatchWebhookNotifiersByIdResponse struct {
 	JSON400 *InternalAdaptersPrimaryHttpHandlerErrorResponse
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *InternalAdaptersPrimaryHttpHandlerErrorResponse
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *InternalAdaptersPrimaryHttpHandlerErrorResponse
 	// JSON500 the response for an HTTP 500 `application/json` response
@@ -21856,6 +21878,11 @@ func (r PatchWebhookNotifiersByIdResponse) GetJSON400() *InternalAdaptersPrimary
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r PatchWebhookNotifiersByIdResponse) GetJSON401() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r PatchWebhookNotifiersByIdResponse) GetJSON403() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -27395,6 +27422,13 @@ func ParsePatchWebhookNotifiersByIdResponse(rsp *http.Response) (*PatchWebhookNo
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
