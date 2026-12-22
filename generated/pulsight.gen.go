@@ -1459,22 +1459,32 @@ type InternalAdaptersPrimaryHttpHandlerNeighborStatsResponse struct {
 
 // InternalAdaptersPrimaryHttpHandlerOhlcvRow defines model for internal_adapters_primary_http_handler.ohlcvRow.
 type InternalAdaptersPrimaryHttpHandlerOhlcvRow struct {
-	BaseReserve   *int     `json:"base_reserve,omitempty"`
-	BuyVolumeSol  *int     `json:"buy_volume_sol,omitempty"`
-	BuyVolumeUsd  *int     `json:"buy_volume_usd,omitempty"`
-	Close         *float32 `json:"close,omitempty"`
-	DepthSol      *int     `json:"depth_sol,omitempty"`
-	DepthUsd      *int     `json:"depth_usd,omitempty"`
-	High          *float32 `json:"high,omitempty"`
-	Low           *float32 `json:"low,omitempty"`
+	BaseReserve *int `json:"base_reserve,omitempty"`
+
+	// BuyVolumeSol The Sol volumes and depth are in lamports, their Usd twins in micro-USD.
+	BuyVolumeSol *int     `json:"buy_volume_sol,omitempty"`
+	BuyVolumeUsd *int     `json:"buy_volume_usd,omitempty"`
+	Close        *float32 `json:"close,omitempty"`
+	DepthSol     *int     `json:"depth_sol,omitempty"`
+	DepthUsd     *int     `json:"depth_usd,omitempty"`
+	High         *float32 `json:"high,omitempty"`
+	Low          *float32 `json:"low,omitempty"`
+
+	// Open Open, High, Low and Close are the price of one whole token in the
+	// `quote` asked for.
 	Open          *float32 `json:"open,omitempty"`
 	QuoteReserve  *int     `json:"quote_reserve,omitempty"`
 	SellVolumeSol *int     `json:"sell_volume_sol,omitempty"`
 	SellVolumeUsd *int     `json:"sell_volume_usd,omitempty"`
-	SwapCount     *int     `json:"swap_count,omitempty"`
-	Time          *int     `json:"time,omitempty"`
-	VolumeSol     *int     `json:"volume_sol,omitempty"`
-	VolumeUsd     *int     `json:"volume_usd,omitempty"`
+
+	// SwapCount SwapCount is every swap executed in the charted market over the bucket,
+	// the hops of routed trades and arbitrage included. A token's stats count
+	// trades instead, one per wallet and transaction with arbitrage left out,
+	// so the candles of a busy market add up to more than they do.
+	SwapCount *int `json:"swap_count,omitempty"`
+	Time      *int `json:"time,omitempty"`
+	VolumeSol *int `json:"volume_sol,omitempty"`
+	VolumeUsd *int `json:"volume_usd,omitempty"`
 }
 
 // InternalAdaptersPrimaryHttpHandlerPickTokensRequest defines model for internal_adapters_primary_http_handler.pickTokensRequest.
@@ -2189,10 +2199,10 @@ type PulsightInternalCoreDomainAggregatorHolderEntry struct {
 // PulsightInternalCoreDomainAggregatorHop defines model for pulsight_internal_core_domain_aggregator.Hop.
 type PulsightInternalCoreDomainAggregatorHop struct {
 	Dex       *string `json:"dex,omitempty"`
-	MintInId  *int    `json:"mint_in_id,omitempty"`
-	MintOutId *int    `json:"mint_out_id,omitempty"`
+	MintInId  *uint64 `json:"mint_in_id,omitempty"`
+	MintOutId *uint64 `json:"mint_out_id,omitempty"`
 	Pool      *string `json:"pool,omitempty"`
-	PoolId    *int    `json:"pool_id,omitempty"`
+	PoolId    *uint64 `json:"pool_id,omitempty"`
 }
 
 // PulsightInternalCoreDomainAggregatorLegsExportCatalog defines model for pulsight_internal_core_domain_aggregator.LegsExportCatalog.
@@ -2443,7 +2453,11 @@ type PulsightInternalCoreDomainAggregatorMintMarket struct {
 	QuoteSymbol       *string  `json:"quote_symbol,omitempty"`
 	SolVolumeLamports *int     `json:"sol_volume_lamports,omitempty"`
 	SolVolumeShare    *float32 `json:"sol_volume_share,omitempty"`
-	SwapCount         *int     `json:"swap_count,omitempty"`
+
+	// SwapCount SwapCount is every swap executed in the pool over the window, the hops
+	// of routed trades and arbitrage included, so a token's markets add up to
+	// more than its stats, which count trades.
+	SwapCount *int `json:"swap_count,omitempty"`
 
 	// Tax Tax is what a trade of the page's mint pays on this pool: the pool's
 	// swap fee plus the mint's transfer fee. Always present; its unknown
@@ -2618,8 +2632,10 @@ type PulsightInternalCoreDomainAggregatorMintRow struct {
 	// Populated on the list path to back the market-cap column.
 	Supply *string `json:"supply,omitempty"`
 
-	// SwapCount Activity counts. On the listing they count the `?hours` gate the page
-	// was filtered on, off the board row's gate counters; on the detail page
+	// SwapCount Activity counts, in trades: a wallet's buy or its sell of the token in
+	// one transaction, however many pools it was routed through, arbitrage
+	// left out. On the listing they count the `?hours` gate the page was
+	// filtered on, off the board row's gate counters; on the detail page
 	// SwapCount, BuyCount and SellCount are lifetime and TraderCount is 0.
 	// MarketsCount is the number of pools the mint trades in. LastTradeTS is
 	// the mint's newest trade the row counts: on the listing, its board
@@ -2864,7 +2880,12 @@ type PulsightInternalCoreDomainAggregatorMintWindowStats struct {
 	// SellVolumeSol SOL received from sells, in lamports.
 	SellVolumeSol *int `json:"sell_volume_sol,omitempty"`
 	SellVolumeUsd *int `json:"sell_volume_usd,omitempty"`
-	SwapCount     *int `json:"swap_count,omitempty"`
+
+	// SwapCount SwapCount is the window's trades: a wallet's buy or its sell of the
+	// token in one transaction, however many pools it was routed through,
+	// arbitrage left out. The token's markets and candles count every swap
+	// executed in a pool instead, so their counts add up to more.
+	SwapCount *int `json:"swap_count,omitempty"`
 
 	// Tail Tail is, on the listing's 1m, 5m and 1h windows, the window's oldest
 	// buckets: the trades that leave it first as it slides, which a client
@@ -3568,15 +3589,15 @@ type PulsightInternalCoreDomainAggregatorTrade struct {
 	Attribution     *string                                    `json:"attribution,omitempty"`
 	CarryBasis      *PulsightInternalCoreDomainAggregatorMoney `json:"carry_basis,omitempty"`
 	CarryFromMint   *string                                    `json:"carry_from_mint,omitempty"`
-	CarryFromMintId *int                                       `json:"carry_from_mint_id,omitempty"`
+	CarryFromMintId *uint64                                    `json:"carry_from_mint_id,omitempty"`
 	CarryToMint     *string                                    `json:"carry_to_mint,omitempty"`
-	CarryToMintId   *int                                       `json:"carry_to_mint_id,omitempty"`
+	CarryToMintId   *uint64                                    `json:"carry_to_mint_id,omitempty"`
 	CashbackAccrued *PulsightInternalCoreDomainAggregatorMoney `json:"cashback_accrued,omitempty"`
 	Costs           *PulsightInternalCoreDomainAggregatorCosts `json:"costs,omitempty"`
 	CounterAmount   *int                                       `json:"counter_amount,omitempty"`
 	CounterDecimals *int                                       `json:"counter_decimals,omitempty"`
 	CounterMint     *string                                    `json:"counter_mint,omitempty"`
-	CounterMintId   *int                                       `json:"counter_mint_id,omitempty"`
+	CounterMintId   *uint64                                    `json:"counter_mint_id,omitempty"`
 	CounterSymbol   *string                                    `json:"counter_symbol,omitempty"`
 	Decimals        *int                                       `json:"decimals,omitempty"`
 	Dex             *string                                    `json:"dex,omitempty"`
@@ -3588,31 +3609,34 @@ type PulsightInternalCoreDomainAggregatorTrade struct {
 	Label           *string                                    `json:"label,omitempty"`
 	LabelType       *string                                    `json:"label_type,omitempty"`
 	Mint            *string                                    `json:"mint,omitempty"`
-	MintId          *int                                       `json:"mint_id,omitempty"`
+	MintId          *uint64                                    `json:"mint_id,omitempty"`
 	PriceAgeMs      *int                                       `json:"price_age_ms,omitempty"`
 	PriceSource     *string                                    `json:"price_source,omitempty"`
 	PrimaryPool     *string                                    `json:"primary_pool,omitempty"`
-	PrimaryPoolId   *int                                       `json:"primary_pool_id,omitempty"`
+	PrimaryPoolId   *uint64                                    `json:"primary_pool_id,omitempty"`
 
 	// PrimaryPoolQuoteMint PrimaryPoolQuoteMint is the primary pool's counter asset from this
 	// mint's side (its quote, or its base when the mint is the quote of a
 	// token-quoted pair) — the rule that decides whether a copy can
 	// execute there. REST decoration; absent when the catalog does not know
 	// the pool.
-	PrimaryPoolQuoteMint *string                                    `json:"primary_pool_quote_mint,omitempty"`
-	Qty                  *string                                    `json:"qty,omitempty"`
-	Realized             *PulsightInternalCoreDomainAggregatorMoney `json:"realized,omitempty"`
-	Route                *[]PulsightInternalCoreDomainAggregatorHop `json:"route,omitempty"`
-	Signature            *string                                    `json:"signature,omitempty"`
-	Slot                 *int                                       `json:"slot,omitempty"`
-	SolPostLamports      *int                                       `json:"sol_post_lamports,omitempty"`
-	SolUsd               *float32                                   `json:"sol_usd,omitempty"`
-	Trader               *string                                    `json:"trader,omitempty"`
-	TsMs                 *int                                       `json:"ts_ms,omitempty"`
-	TxIndex              *int                                       `json:"tx_index,omitempty"`
-	VSource              *string                                    `json:"v_source,omitempty"`
-	Value                *PulsightInternalCoreDomainAggregatorMoney `json:"value,omitempty"`
-	WsolPostLamports     *int                                       `json:"wsol_post_lamports,omitempty"`
+	PrimaryPoolQuoteMint *string `json:"primary_pool_quote_mint,omitempty"`
+
+	// Qty Signed raw quantity: positive when the trader gained the token, negative
+	// when they gave it up. Can exceed 2^53.
+	Qty              *int                                       `json:"qty,omitempty"`
+	Realized         *PulsightInternalCoreDomainAggregatorMoney `json:"realized,omitempty"`
+	Route            *[]PulsightInternalCoreDomainAggregatorHop `json:"route,omitempty"`
+	Signature        *string                                    `json:"signature,omitempty"`
+	Slot             *int                                       `json:"slot,omitempty"`
+	SolPostLamports  *int                                       `json:"sol_post_lamports,omitempty"`
+	SolUsd           *float32                                   `json:"sol_usd,omitempty"`
+	Trader           *string                                    `json:"trader,omitempty"`
+	TsMs             *int                                       `json:"ts_ms,omitempty"`
+	TxIndex          *int                                       `json:"tx_index,omitempty"`
+	VSource          *string                                    `json:"v_source,omitempty"`
+	Value            *PulsightInternalCoreDomainAggregatorMoney `json:"value,omitempty"`
+	WsolPostLamports *int                                       `json:"wsol_post_lamports,omitempty"`
 }
 
 // PulsightInternalCoreDomainAggregatorTraderBehavioralStats defines model for pulsight_internal_core_domain_aggregator.TraderBehavioralStats.
@@ -3819,10 +3843,16 @@ type PulsightInternalCoreDomainAggregatorTraderPeriodStatsRow struct {
 	// the fees+tips of landed no-CPI arb probes. 0 when none were recorded.
 	FailedCostLamports *int `json:"failed_cost_lamports,omitempty"`
 	FailedCostUsd      *int `json:"failed_cost_usd,omitempty"`
-	LossProfit         *int `json:"loss_profit,omitempty"`
-	LossProfitUsd      *int `json:"loss_profit_usd,omitempty"`
-	LossSells          *int `json:"loss_sells,omitempty"`
-	LossSellsUsd       *int `json:"loss_sells_usd,omitempty"`
+
+	// HolderRewardsLamports HolderRewardsLamports — pump holder rewards the wallet RECEIVED in the
+	// window, valued at receipt. Like the kept cashback, it is a gain
+	// NetRealizedProfit adds and RealizedProfit leaves out.
+	HolderRewardsLamports *int `json:"holder_rewards_lamports,omitempty"`
+	HolderRewardsUsd      *int `json:"holder_rewards_usd,omitempty"`
+	LossProfit            *int `json:"loss_profit,omitempty"`
+	LossProfitUsd         *int `json:"loss_profit_usd,omitempty"`
+	LossSells             *int `json:"loss_sells,omitempty"`
+	LossSellsUsd          *int `json:"loss_sells_usd,omitempty"`
 
 	// NetRealizedProfit NetRealizedProfit is the board row's net PnL: RealizedProfit minus
 	// TotalFees, Topups, TotalTips and FailedCostLamports, plus the kept
@@ -5999,20 +6029,24 @@ type PulsightInternalCoreUsecasesTraderTraderListItem struct {
 	// creator-token counts (distinct mints created, and the subset that
 	// graduated). Inlined from the folded snapshot; nil when the snapshot
 	// wasn't inlined. Mirror the creator_tokens_* leaderboard filters.
-	TokensCreated     *int     `json:"tokens_created,omitempty"`
-	TokensGraduated   *int     `json:"tokens_graduated,omitempty"`
-	Topups1d          *float32 `json:"topups_1d,omitempty"`
-	Topups1dUsd       *float32 `json:"topups_1d_usd,omitempty"`
-	Topups30d         *float32 `json:"topups_30d,omitempty"`
-	Topups30dUsd      *float32 `json:"topups_30d_usd,omitempty"`
-	Topups7d          *float32 `json:"topups_7d,omitempty"`
-	Topups7dUsd       *float32 `json:"topups_7d_usd,omitempty"`
-	TotalCosts1d      *float32 `json:"total_costs_1d,omitempty"`
-	TotalCosts1dUsd   *float32 `json:"total_costs_1d_usd,omitempty"`
-	TotalCosts30d     *float32 `json:"total_costs_30d,omitempty"`
-	TotalCosts30dUsd  *float32 `json:"total_costs_30d_usd,omitempty"`
-	TotalCosts7d      *float32 `json:"total_costs_7d,omitempty"`
-	TotalCosts7dUsd   *float32 `json:"total_costs_7d_usd,omitempty"`
+	TokensCreated    *int     `json:"tokens_created,omitempty"`
+	TokensGraduated  *int     `json:"tokens_graduated,omitempty"`
+	Topups1d         *float32 `json:"topups_1d,omitempty"`
+	Topups1dUsd      *float32 `json:"topups_1d_usd,omitempty"`
+	Topups30d        *float32 `json:"topups_30d,omitempty"`
+	Topups30dUsd     *float32 `json:"topups_30d_usd,omitempty"`
+	Topups7d         *float32 `json:"topups_7d,omitempty"`
+	Topups7dUsd      *float32 `json:"topups_7d_usd,omitempty"`
+	TotalCosts1d     *float32 `json:"total_costs_1d,omitempty"`
+	TotalCosts1dUsd  *float32 `json:"total_costs_1d_usd,omitempty"`
+	TotalCosts30d    *float32 `json:"total_costs_30d,omitempty"`
+	TotalCosts30dUsd *float32 `json:"total_costs_30d_usd,omitempty"`
+	TotalCosts7d     *float32 `json:"total_costs_7d,omitempty"`
+	TotalCosts7dUsd  *float32 `json:"total_costs_7d_usd,omitempty"`
+
+	// TotalCostsAll Every fee, tip and other cost the wallet paid over its whole history.
+	// Null in a list of traders, which does not read it; set when the wallet
+	// is read on its own.
 	TotalCostsAll     *float32 `json:"total_costs_all,omitempty"`
 	TotalCostsAllUsd  *float32 `json:"total_costs_all_usd,omitempty"`
 	TotalProfit30d    *float32 `json:"total_profit_30d,omitempty"`
@@ -6053,7 +6087,11 @@ type PulsightInternalCoreUsecasesTraderTraderListResult struct {
 	// similarity block compares it with itself), on a page read with `ref`;
 	// absent when the board holds no row for it.
 	Reference *PulsightInternalCoreUsecasesTraderTraderListItem `json:"reference,omitempty"`
-	Total     *int                                              `json:"total,omitempty"`
+
+	// Total Total is how many traders the request matches in all, whatever `limit`
+	// and `offset`. Absent on a page continued by cursor, and when the count
+	// could not be read.
+	Total *int `json:"total,omitempty"`
 
 	// Unit Unit is the currency the page was ranked, filtered and cursored in
 	// (sol|usd); every row carries both currencies regardless.
@@ -6457,7 +6495,7 @@ type GetOhlcvParams struct {
 	// Market Market scope (lineage|pool). Unpinned: defaults to lineage, which merges a graduated token's bonding curve with the pool it migrated to so it charts as one continuous market; pool reads the single dominant pool. With `pool` set: defaults to pool (that pool verbatim); pass lineage to expand the pinned pool to its own migration lineage — the market a specific fill happened in.
 	Market *string `form:"market,omitempty" json:"market,omitempty"`
 
-	// Quote Price denomination (native|sol|usd; default native)
+	// Quote Currency of the prices, each the price of one whole token: native, the market's own quote token (SOL on a SOL market, USDC on a USDC one), sol or usd. Default native.
 	Quote *string `form:"quote,omitempty" json:"quote,omitempty"`
 
 	// From Start of window (RFC3339)
