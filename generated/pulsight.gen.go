@@ -389,6 +389,399 @@ func (e PulsightInternalCoreDomainCreditReason) Valid() bool {
 	}
 }
 
+// Defines values for PulsightInternalCoreDomainPerpsAction.
+const (
+	ActionAdjust   PulsightInternalCoreDomainPerpsAction = "adjust"
+	ActionClose    PulsightInternalCoreDomainPerpsAction = "close"
+	ActionDecrease PulsightInternalCoreDomainPerpsAction = "decrease"
+	ActionFlip     PulsightInternalCoreDomainPerpsAction = "flip"
+	ActionIncrease PulsightInternalCoreDomainPerpsAction = "increase"
+	ActionOpen     PulsightInternalCoreDomainPerpsAction = "open"
+)
+
+// Valid indicates whether the value is a known member of the PulsightInternalCoreDomainPerpsAction enum.
+func (e PulsightInternalCoreDomainPerpsAction) Valid() bool {
+	switch e {
+	case ActionAdjust:
+		return true
+	case ActionClose:
+		return true
+	case ActionDecrease:
+		return true
+	case ActionFlip:
+		return true
+	case ActionIncrease:
+		return true
+	case ActionOpen:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PulsightInternalCoreDomainPerpsCause.
+const (
+	CauseAutoDeleverage PulsightInternalCoreDomainPerpsCause = "auto_deleverage"
+	CauseLiquidation    PulsightInternalCoreDomainPerpsCause = "liquidation"
+	CauseMarketShutdown PulsightInternalCoreDomainPerpsCause = "market_shutdown"
+	CauseOrder          PulsightInternalCoreDomainPerpsCause = "order"
+	CauseStopLoss       PulsightInternalCoreDomainPerpsCause = "stop_loss"
+	CauseTakeProfit     PulsightInternalCoreDomainPerpsCause = "take_profit"
+	CauseTrigger        PulsightInternalCoreDomainPerpsCause = "trigger"
+)
+
+// Valid indicates whether the value is a known member of the PulsightInternalCoreDomainPerpsCause enum.
+func (e PulsightInternalCoreDomainPerpsCause) Valid() bool {
+	switch e {
+	case CauseAutoDeleverage:
+		return true
+	case CauseLiquidation:
+		return true
+	case CauseMarketShutdown:
+		return true
+	case CauseOrder:
+		return true
+	case CauseStopLoss:
+		return true
+	case CauseTakeProfit:
+		return true
+	case CauseTrigger:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PulsightInternalCoreDomainPerpsClass.
+const (
+	ClassCommodities PulsightInternalCoreDomainPerpsClass = "commodities"
+	ClassCrypto      PulsightInternalCoreDomainPerpsClass = "crypto"
+	ClassForex       PulsightInternalCoreDomainPerpsClass = "forex"
+	ClassIndices     PulsightInternalCoreDomainPerpsClass = "indices"
+	ClassOther       PulsightInternalCoreDomainPerpsClass = "other"
+	ClassStocks      PulsightInternalCoreDomainPerpsClass = "stocks"
+)
+
+// Valid indicates whether the value is a known member of the PulsightInternalCoreDomainPerpsClass enum.
+func (e PulsightInternalCoreDomainPerpsClass) Valid() bool {
+	switch e {
+	case ClassCommodities:
+		return true
+	case ClassCrypto:
+		return true
+	case ClassForex:
+		return true
+	case ClassIndices:
+		return true
+	case ClassOther:
+		return true
+	case ClassStocks:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PulsightInternalCoreDomainPerpsFeedTradeFilledAs.
+const (
+	PulsightInternalCoreDomainPerpsFeedTradeFilledAsMaker   PulsightInternalCoreDomainPerpsFeedTradeFilledAs = "maker"
+	PulsightInternalCoreDomainPerpsFeedTradeFilledAsMatched PulsightInternalCoreDomainPerpsFeedTradeFilledAs = "matched"
+	PulsightInternalCoreDomainPerpsFeedTradeFilledAsQuoter  PulsightInternalCoreDomainPerpsFeedTradeFilledAs = "quoter"
+	PulsightInternalCoreDomainPerpsFeedTradeFilledAsTaker   PulsightInternalCoreDomainPerpsFeedTradeFilledAs = "taker"
+)
+
+// Valid indicates whether the value is a known member of the PulsightInternalCoreDomainPerpsFeedTradeFilledAs enum.
+func (e PulsightInternalCoreDomainPerpsFeedTradeFilledAs) Valid() bool {
+	switch e {
+	case PulsightInternalCoreDomainPerpsFeedTradeFilledAsMaker:
+		return true
+	case PulsightInternalCoreDomainPerpsFeedTradeFilledAsMatched:
+		return true
+	case PulsightInternalCoreDomainPerpsFeedTradeFilledAsQuoter:
+		return true
+	case PulsightInternalCoreDomainPerpsFeedTradeFilledAsTaker:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PulsightInternalCoreDomainPerpsLiquidationGroup.
+const (
+	GroupAll     PulsightInternalCoreDomainPerpsLiquidationGroup = "all"
+	GroupTop     PulsightInternalCoreDomainPerpsLiquidationGroup = "top100"
+	GroupTracked PulsightInternalCoreDomainPerpsLiquidationGroup = "tracked"
+)
+
+// Valid indicates whether the value is a known member of the PulsightInternalCoreDomainPerpsLiquidationGroup enum.
+func (e PulsightInternalCoreDomainPerpsLiquidationGroup) Valid() bool {
+	switch e {
+	case GroupAll:
+		return true
+	case GroupTop:
+		return true
+	case GroupTracked:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PulsightInternalCoreDomainPerpsOrderState.
+const (
+	OrderCancelled    PulsightInternalCoreDomainPerpsOrderState = "cancelled"
+	OrderExpired      PulsightInternalCoreDomainPerpsOrderState = "expired"
+	OrderFilled       PulsightInternalCoreDomainPerpsOrderState = "filled"
+	OrderOpen         PulsightInternalCoreDomainPerpsOrderState = "open"
+	OrderPartlyFilled PulsightInternalCoreDomainPerpsOrderState = "partly_filled"
+	OrderRejected     PulsightInternalCoreDomainPerpsOrderState = "rejected"
+	OrderRemoved      PulsightInternalCoreDomainPerpsOrderState = "removed"
+)
+
+// Valid indicates whether the value is a known member of the PulsightInternalCoreDomainPerpsOrderState enum.
+func (e PulsightInternalCoreDomainPerpsOrderState) Valid() bool {
+	switch e {
+	case OrderCancelled:
+		return true
+	case OrderExpired:
+		return true
+	case OrderFilled:
+		return true
+	case OrderOpen:
+		return true
+	case OrderPartlyFilled:
+		return true
+	case OrderRejected:
+		return true
+	case OrderRemoved:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PulsightInternalCoreDomainPerpsPeriod.
+const (
+	Period1d  PulsightInternalCoreDomainPerpsPeriod = "1d"
+	Period30d PulsightInternalCoreDomainPerpsPeriod = "30d"
+	Period7d  PulsightInternalCoreDomainPerpsPeriod = "7d"
+	PeriodAll PulsightInternalCoreDomainPerpsPeriod = "all"
+)
+
+// Valid indicates whether the value is a known member of the PulsightInternalCoreDomainPerpsPeriod enum.
+func (e PulsightInternalCoreDomainPerpsPeriod) Valid() bool {
+	switch e {
+	case Period1d:
+		return true
+	case Period30d:
+		return true
+	case Period7d:
+		return true
+	case PeriodAll:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PulsightInternalCoreDomainPerpsPriceKind.
+const (
+	PriceIndex PulsightInternalCoreDomainPerpsPriceKind = "index"
+	PriceMark  PulsightInternalCoreDomainPerpsPriceKind = "mark"
+	PriceTrade PulsightInternalCoreDomainPerpsPriceKind = "trade"
+)
+
+// Valid indicates whether the value is a known member of the PulsightInternalCoreDomainPerpsPriceKind enum.
+func (e PulsightInternalCoreDomainPerpsPriceKind) Valid() bool {
+	switch e {
+	case PriceIndex:
+		return true
+	case PriceMark:
+		return true
+	case PriceTrade:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PulsightInternalCoreDomainPerpsScope.
+const (
+	ScopeAll   PulsightInternalCoreDomainPerpsScope = "all"
+	ScopeAuto  PulsightInternalCoreDomainPerpsScope = ""
+	ScopeKnown PulsightInternalCoreDomainPerpsScope = "known"
+)
+
+// Valid indicates whether the value is a known member of the PulsightInternalCoreDomainPerpsScope enum.
+func (e PulsightInternalCoreDomainPerpsScope) Valid() bool {
+	switch e {
+	case ScopeAll:
+		return true
+	case ScopeAuto:
+		return true
+	case ScopeKnown:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PulsightInternalCoreDomainPerpsSide.
+const (
+	PulsightInternalCoreDomainPerpsSideBothSide PulsightInternalCoreDomainPerpsSide = ""
+	PulsightInternalCoreDomainPerpsSideLong     PulsightInternalCoreDomainPerpsSide = "long"
+	PulsightInternalCoreDomainPerpsSideShort    PulsightInternalCoreDomainPerpsSide = "short"
+)
+
+// Valid indicates whether the value is a known member of the PulsightInternalCoreDomainPerpsSide enum.
+func (e PulsightInternalCoreDomainPerpsSide) Valid() bool {
+	switch e {
+	case PulsightInternalCoreDomainPerpsSideBothSide:
+		return true
+	case PulsightInternalCoreDomainPerpsSideLong:
+		return true
+	case PulsightInternalCoreDomainPerpsSideShort:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PulsightInternalCoreDomainPerpsTag.
+const (
+	TagFundingEarner PulsightInternalCoreDomainPerpsTag = "funding-earner"
+	TagHedged        PulsightInternalCoreDomainPerpsTag = "hedged"
+	TagHighLeverage  PulsightInternalCoreDomainPerpsTag = "high-leverage"
+	TagLiquidated    PulsightInternalCoreDomainPerpsTag = "liquidated"
+	TagLongBiased    PulsightInternalCoreDomainPerpsTag = "long-biased"
+	TagLowLeverage   PulsightInternalCoreDomainPerpsTag = "low-leverage"
+	TagMarketMaker   PulsightInternalCoreDomainPerpsTag = "market-maker"
+	TagScalper       PulsightInternalCoreDomainPerpsTag = "perp-scalper"
+	TagShortBiased   PulsightInternalCoreDomainPerpsTag = "short-biased"
+	TagSwing         PulsightInternalCoreDomainPerpsTag = "perp-swing"
+	TagWhale         PulsightInternalCoreDomainPerpsTag = "perp-whale"
+)
+
+// Valid indicates whether the value is a known member of the PulsightInternalCoreDomainPerpsTag enum.
+func (e PulsightInternalCoreDomainPerpsTag) Valid() bool {
+	switch e {
+	case TagFundingEarner:
+		return true
+	case TagHedged:
+		return true
+	case TagHighLeverage:
+		return true
+	case TagLiquidated:
+		return true
+	case TagLongBiased:
+		return true
+	case TagLowLeverage:
+		return true
+	case TagMarketMaker:
+		return true
+	case TagScalper:
+		return true
+	case TagShortBiased:
+		return true
+	case TagSwing:
+		return true
+	case TagWhale:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PulsightInternalCoreDomainPerpsTradeFilledAs.
+const (
+	PulsightInternalCoreDomainPerpsTradeFilledAsMaker   PulsightInternalCoreDomainPerpsTradeFilledAs = "maker"
+	PulsightInternalCoreDomainPerpsTradeFilledAsMatched PulsightInternalCoreDomainPerpsTradeFilledAs = "matched"
+	PulsightInternalCoreDomainPerpsTradeFilledAsQuoter  PulsightInternalCoreDomainPerpsTradeFilledAs = "quoter"
+	PulsightInternalCoreDomainPerpsTradeFilledAsTaker   PulsightInternalCoreDomainPerpsTradeFilledAs = "taker"
+)
+
+// Valid indicates whether the value is a known member of the PulsightInternalCoreDomainPerpsTradeFilledAs enum.
+func (e PulsightInternalCoreDomainPerpsTradeFilledAs) Valid() bool {
+	switch e {
+	case PulsightInternalCoreDomainPerpsTradeFilledAsMaker:
+		return true
+	case PulsightInternalCoreDomainPerpsTradeFilledAsMatched:
+		return true
+	case PulsightInternalCoreDomainPerpsTradeFilledAsQuoter:
+		return true
+	case PulsightInternalCoreDomainPerpsTradeFilledAsTaker:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PulsightInternalCoreDomainPerpsUnit.
+const (
+	UnitSol PulsightInternalCoreDomainPerpsUnit = "sol"
+	UnitUsd PulsightInternalCoreDomainPerpsUnit = "usd"
+)
+
+// Valid indicates whether the value is a known member of the PulsightInternalCoreDomainPerpsUnit enum.
+func (e PulsightInternalCoreDomainPerpsUnit) Valid() bool {
+	switch e {
+	case UnitSol:
+		return true
+	case UnitUsd:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PulsightInternalCoreDomainPerpsVenue.
+const (
+	EveryVenue   PulsightInternalCoreDomainPerpsVenue = ""
+	VenueGMTrade PulsightInternalCoreDomainPerpsVenue = "gmtrade"
+	VenueJupiter PulsightInternalCoreDomainPerpsVenue = "jupiter"
+	VenuePhoenix PulsightInternalCoreDomainPerpsVenue = "phoenix"
+)
+
+// Valid indicates whether the value is a known member of the PulsightInternalCoreDomainPerpsVenue enum.
+func (e PulsightInternalCoreDomainPerpsVenue) Valid() bool {
+	switch e {
+	case EveryVenue:
+		return true
+	case VenueGMTrade:
+		return true
+	case VenueJupiter:
+		return true
+	case VenuePhoenix:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PulsightInternalCoreDomainPerpsWindow.
+const (
+	Window1h  PulsightInternalCoreDomainPerpsWindow = "1h"
+	Window24h PulsightInternalCoreDomainPerpsWindow = "24h"
+	Window4h  PulsightInternalCoreDomainPerpsWindow = "4h"
+	Window5m  PulsightInternalCoreDomainPerpsWindow = "5m"
+)
+
+// Valid indicates whether the value is a known member of the PulsightInternalCoreDomainPerpsWindow enum.
+func (e PulsightInternalCoreDomainPerpsWindow) Valid() bool {
+	switch e {
+	case Window1h:
+		return true
+	case Window24h:
+		return true
+	case Window4h:
+		return true
+	case Window5m:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for PulsightInternalCoreDomainStrategyComparisonOp.
 const (
 	ComparisonEq  PulsightInternalCoreDomainStrategyComparisonOp = "eq"
@@ -913,25 +1306,25 @@ func (e GetMintsByPubkeyIdentitiesByCategoryParamsCategory) Valid() bool {
 
 // Defines values for GetMintsByPubkeyMarketsParamsSort.
 const (
-	Last   GetMintsByPubkeyMarketsParamsSort = "last"
-	Market GetMintsByPubkeyMarketsParamsSort = "market"
-	Swaps  GetMintsByPubkeyMarketsParamsSort = "swaps"
-	Tax    GetMintsByPubkeyMarketsParamsSort = "tax"
-	Volume GetMintsByPubkeyMarketsParamsSort = "volume"
+	GetMintsByPubkeyMarketsParamsSortLast   GetMintsByPubkeyMarketsParamsSort = "last"
+	GetMintsByPubkeyMarketsParamsSortMarket GetMintsByPubkeyMarketsParamsSort = "market"
+	GetMintsByPubkeyMarketsParamsSortSwaps  GetMintsByPubkeyMarketsParamsSort = "swaps"
+	GetMintsByPubkeyMarketsParamsSortTax    GetMintsByPubkeyMarketsParamsSort = "tax"
+	GetMintsByPubkeyMarketsParamsSortVolume GetMintsByPubkeyMarketsParamsSort = "volume"
 )
 
 // Valid indicates whether the value is a known member of the GetMintsByPubkeyMarketsParamsSort enum.
 func (e GetMintsByPubkeyMarketsParamsSort) Valid() bool {
 	switch e {
-	case Last:
+	case GetMintsByPubkeyMarketsParamsSortLast:
 		return true
-	case Market:
+	case GetMintsByPubkeyMarketsParamsSortMarket:
 		return true
-	case Swaps:
+	case GetMintsByPubkeyMarketsParamsSortSwaps:
 		return true
-	case Tax:
+	case GetMintsByPubkeyMarketsParamsSortTax:
 		return true
-	case Volume:
+	case GetMintsByPubkeyMarketsParamsSortVolume:
 		return true
 	default:
 		return false
@@ -940,16 +1333,1213 @@ func (e GetMintsByPubkeyMarketsParamsSort) Valid() bool {
 
 // Defines values for GetMintsByPubkeyMarketsParamsOrder.
 const (
-	Asc  GetMintsByPubkeyMarketsParamsOrder = "asc"
-	Desc GetMintsByPubkeyMarketsParamsOrder = "desc"
+	GetMintsByPubkeyMarketsParamsOrderAsc  GetMintsByPubkeyMarketsParamsOrder = "asc"
+	GetMintsByPubkeyMarketsParamsOrderDesc GetMintsByPubkeyMarketsParamsOrder = "desc"
 )
 
 // Valid indicates whether the value is a known member of the GetMintsByPubkeyMarketsParamsOrder enum.
 func (e GetMintsByPubkeyMarketsParamsOrder) Valid() bool {
 	switch e {
-	case Asc:
+	case GetMintsByPubkeyMarketsParamsOrderAsc:
 		return true
-	case Desc:
+	case GetMintsByPubkeyMarketsParamsOrderDesc:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetPerpsFeedParamsVenue.
+const (
+	GetPerpsFeedParamsVenueGmtrade GetPerpsFeedParamsVenue = "gmtrade"
+	GetPerpsFeedParamsVenueJupiter GetPerpsFeedParamsVenue = "jupiter"
+	GetPerpsFeedParamsVenuePhoenix GetPerpsFeedParamsVenue = "phoenix"
+)
+
+// Valid indicates whether the value is a known member of the GetPerpsFeedParamsVenue enum.
+func (e GetPerpsFeedParamsVenue) Valid() bool {
+	switch e {
+	case GetPerpsFeedParamsVenueGmtrade:
+		return true
+	case GetPerpsFeedParamsVenueJupiter:
+		return true
+	case GetPerpsFeedParamsVenuePhoenix:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetPerpsFeedParamsSide.
+const (
+	GetPerpsFeedParamsSideLong  GetPerpsFeedParamsSide = "long"
+	GetPerpsFeedParamsSideShort GetPerpsFeedParamsSide = "short"
+)
+
+// Valid indicates whether the value is a known member of the GetPerpsFeedParamsSide enum.
+func (e GetPerpsFeedParamsSide) Valid() bool {
+	switch e {
+	case GetPerpsFeedParamsSideLong:
+		return true
+	case GetPerpsFeedParamsSideShort:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetPerpsFeedParamsAction.
+const (
+	Close    GetPerpsFeedParamsAction = "close"
+	Decrease GetPerpsFeedParamsAction = "decrease"
+	Flip     GetPerpsFeedParamsAction = "flip"
+	Increase GetPerpsFeedParamsAction = "increase"
+	Open     GetPerpsFeedParamsAction = "open"
+)
+
+// Valid indicates whether the value is a known member of the GetPerpsFeedParamsAction enum.
+func (e GetPerpsFeedParamsAction) Valid() bool {
+	switch e {
+	case Close:
+		return true
+	case Decrease:
+		return true
+	case Flip:
+		return true
+	case Increase:
+		return true
+	case Open:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetPerpsFeedParamsScope.
+const (
+	GetPerpsFeedParamsScopeAll   GetPerpsFeedParamsScope = "all"
+	GetPerpsFeedParamsScopeKnown GetPerpsFeedParamsScope = "known"
+)
+
+// Valid indicates whether the value is a known member of the GetPerpsFeedParamsScope enum.
+func (e GetPerpsFeedParamsScope) Valid() bool {
+	switch e {
+	case GetPerpsFeedParamsScopeAll:
+		return true
+	case GetPerpsFeedParamsScopeKnown:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetPerpsMarketsParamsVenue.
+const (
+	GetPerpsMarketsParamsVenueGmtrade GetPerpsMarketsParamsVenue = "gmtrade"
+	GetPerpsMarketsParamsVenueJupiter GetPerpsMarketsParamsVenue = "jupiter"
+	GetPerpsMarketsParamsVenuePhoenix GetPerpsMarketsParamsVenue = "phoenix"
+)
+
+// Valid indicates whether the value is a known member of the GetPerpsMarketsParamsVenue enum.
+func (e GetPerpsMarketsParamsVenue) Valid() bool {
+	switch e {
+	case GetPerpsMarketsParamsVenueGmtrade:
+		return true
+	case GetPerpsMarketsParamsVenueJupiter:
+		return true
+	case GetPerpsMarketsParamsVenuePhoenix:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetPerpsMarketsBySymbolParamsVenue.
+const (
+	GetPerpsMarketsBySymbolParamsVenueGmtrade GetPerpsMarketsBySymbolParamsVenue = "gmtrade"
+	GetPerpsMarketsBySymbolParamsVenueJupiter GetPerpsMarketsBySymbolParamsVenue = "jupiter"
+	GetPerpsMarketsBySymbolParamsVenuePhoenix GetPerpsMarketsBySymbolParamsVenue = "phoenix"
+)
+
+// Valid indicates whether the value is a known member of the GetPerpsMarketsBySymbolParamsVenue enum.
+func (e GetPerpsMarketsBySymbolParamsVenue) Valid() bool {
+	switch e {
+	case GetPerpsMarketsBySymbolParamsVenueGmtrade:
+		return true
+	case GetPerpsMarketsBySymbolParamsVenueJupiter:
+		return true
+	case GetPerpsMarketsBySymbolParamsVenuePhoenix:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetPerpsMarketsBySymbolCandlesParamsInterval.
+const (
+	GetPerpsMarketsBySymbolCandlesParamsIntervalN15m GetPerpsMarketsBySymbolCandlesParamsInterval = "15m"
+	GetPerpsMarketsBySymbolCandlesParamsIntervalN1d  GetPerpsMarketsBySymbolCandlesParamsInterval = "1d"
+	GetPerpsMarketsBySymbolCandlesParamsIntervalN1h  GetPerpsMarketsBySymbolCandlesParamsInterval = "1h"
+	GetPerpsMarketsBySymbolCandlesParamsIntervalN1m  GetPerpsMarketsBySymbolCandlesParamsInterval = "1m"
+	GetPerpsMarketsBySymbolCandlesParamsIntervalN30m GetPerpsMarketsBySymbolCandlesParamsInterval = "30m"
+	GetPerpsMarketsBySymbolCandlesParamsIntervalN4h  GetPerpsMarketsBySymbolCandlesParamsInterval = "4h"
+	GetPerpsMarketsBySymbolCandlesParamsIntervalN5m  GetPerpsMarketsBySymbolCandlesParamsInterval = "5m"
+)
+
+// Valid indicates whether the value is a known member of the GetPerpsMarketsBySymbolCandlesParamsInterval enum.
+func (e GetPerpsMarketsBySymbolCandlesParamsInterval) Valid() bool {
+	switch e {
+	case GetPerpsMarketsBySymbolCandlesParamsIntervalN15m:
+		return true
+	case GetPerpsMarketsBySymbolCandlesParamsIntervalN1d:
+		return true
+	case GetPerpsMarketsBySymbolCandlesParamsIntervalN1h:
+		return true
+	case GetPerpsMarketsBySymbolCandlesParamsIntervalN1m:
+		return true
+	case GetPerpsMarketsBySymbolCandlesParamsIntervalN30m:
+		return true
+	case GetPerpsMarketsBySymbolCandlesParamsIntervalN4h:
+		return true
+	case GetPerpsMarketsBySymbolCandlesParamsIntervalN5m:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetPerpsMarketsBySymbolCandlesParamsVenue.
+const (
+	GetPerpsMarketsBySymbolCandlesParamsVenueGmtrade GetPerpsMarketsBySymbolCandlesParamsVenue = "gmtrade"
+	GetPerpsMarketsBySymbolCandlesParamsVenueJupiter GetPerpsMarketsBySymbolCandlesParamsVenue = "jupiter"
+	GetPerpsMarketsBySymbolCandlesParamsVenuePhoenix GetPerpsMarketsBySymbolCandlesParamsVenue = "phoenix"
+)
+
+// Valid indicates whether the value is a known member of the GetPerpsMarketsBySymbolCandlesParamsVenue enum.
+func (e GetPerpsMarketsBySymbolCandlesParamsVenue) Valid() bool {
+	switch e {
+	case GetPerpsMarketsBySymbolCandlesParamsVenueGmtrade:
+		return true
+	case GetPerpsMarketsBySymbolCandlesParamsVenueJupiter:
+		return true
+	case GetPerpsMarketsBySymbolCandlesParamsVenuePhoenix:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetPerpsMarketsBySymbolCandlesParamsPrice.
+const (
+	Index GetPerpsMarketsBySymbolCandlesParamsPrice = "index"
+	Mark  GetPerpsMarketsBySymbolCandlesParamsPrice = "mark"
+	Trade GetPerpsMarketsBySymbolCandlesParamsPrice = "trade"
+)
+
+// Valid indicates whether the value is a known member of the GetPerpsMarketsBySymbolCandlesParamsPrice enum.
+func (e GetPerpsMarketsBySymbolCandlesParamsPrice) Valid() bool {
+	switch e {
+	case Index:
+		return true
+	case Mark:
+		return true
+	case Trade:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetPerpsMarketsBySymbolCandlesParamsPriceVenue.
+const (
+	GetPerpsMarketsBySymbolCandlesParamsPriceVenueGmtrade GetPerpsMarketsBySymbolCandlesParamsPriceVenue = "gmtrade"
+	GetPerpsMarketsBySymbolCandlesParamsPriceVenueJupiter GetPerpsMarketsBySymbolCandlesParamsPriceVenue = "jupiter"
+	GetPerpsMarketsBySymbolCandlesParamsPriceVenuePhoenix GetPerpsMarketsBySymbolCandlesParamsPriceVenue = "phoenix"
+)
+
+// Valid indicates whether the value is a known member of the GetPerpsMarketsBySymbolCandlesParamsPriceVenue enum.
+func (e GetPerpsMarketsBySymbolCandlesParamsPriceVenue) Valid() bool {
+	switch e {
+	case GetPerpsMarketsBySymbolCandlesParamsPriceVenueGmtrade:
+		return true
+	case GetPerpsMarketsBySymbolCandlesParamsPriceVenueJupiter:
+		return true
+	case GetPerpsMarketsBySymbolCandlesParamsPriceVenuePhoenix:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetPerpsMarketsBySymbolFundingParamsVenue.
+const (
+	GetPerpsMarketsBySymbolFundingParamsVenueGmtrade GetPerpsMarketsBySymbolFundingParamsVenue = "gmtrade"
+	GetPerpsMarketsBySymbolFundingParamsVenueJupiter GetPerpsMarketsBySymbolFundingParamsVenue = "jupiter"
+	GetPerpsMarketsBySymbolFundingParamsVenuePhoenix GetPerpsMarketsBySymbolFundingParamsVenue = "phoenix"
+)
+
+// Valid indicates whether the value is a known member of the GetPerpsMarketsBySymbolFundingParamsVenue enum.
+func (e GetPerpsMarketsBySymbolFundingParamsVenue) Valid() bool {
+	switch e {
+	case GetPerpsMarketsBySymbolFundingParamsVenueGmtrade:
+		return true
+	case GetPerpsMarketsBySymbolFundingParamsVenueJupiter:
+		return true
+	case GetPerpsMarketsBySymbolFundingParamsVenuePhoenix:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetPerpsMarketsBySymbolLiquidationMapParamsVenue.
+const (
+	GetPerpsMarketsBySymbolLiquidationMapParamsVenueGmtrade GetPerpsMarketsBySymbolLiquidationMapParamsVenue = "gmtrade"
+	GetPerpsMarketsBySymbolLiquidationMapParamsVenueJupiter GetPerpsMarketsBySymbolLiquidationMapParamsVenue = "jupiter"
+	GetPerpsMarketsBySymbolLiquidationMapParamsVenuePhoenix GetPerpsMarketsBySymbolLiquidationMapParamsVenue = "phoenix"
+)
+
+// Valid indicates whether the value is a known member of the GetPerpsMarketsBySymbolLiquidationMapParamsVenue enum.
+func (e GetPerpsMarketsBySymbolLiquidationMapParamsVenue) Valid() bool {
+	switch e {
+	case GetPerpsMarketsBySymbolLiquidationMapParamsVenueGmtrade:
+		return true
+	case GetPerpsMarketsBySymbolLiquidationMapParamsVenueJupiter:
+		return true
+	case GetPerpsMarketsBySymbolLiquidationMapParamsVenuePhoenix:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetPerpsMarketsBySymbolLiquidationMapParamsGroup.
+const (
+	GetPerpsMarketsBySymbolLiquidationMapParamsGroupAll    GetPerpsMarketsBySymbolLiquidationMapParamsGroup = "all"
+	GetPerpsMarketsBySymbolLiquidationMapParamsGroupTop100 GetPerpsMarketsBySymbolLiquidationMapParamsGroup = "top100"
+)
+
+// Valid indicates whether the value is a known member of the GetPerpsMarketsBySymbolLiquidationMapParamsGroup enum.
+func (e GetPerpsMarketsBySymbolLiquidationMapParamsGroup) Valid() bool {
+	switch e {
+	case GetPerpsMarketsBySymbolLiquidationMapParamsGroupAll:
+		return true
+	case GetPerpsMarketsBySymbolLiquidationMapParamsGroupTop100:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetPerpsMarketsBySymbolLiquidationMapParamsPeriod.
+const (
+	GetPerpsMarketsBySymbolLiquidationMapParamsPeriodAll  GetPerpsMarketsBySymbolLiquidationMapParamsPeriod = "all"
+	GetPerpsMarketsBySymbolLiquidationMapParamsPeriodN1d  GetPerpsMarketsBySymbolLiquidationMapParamsPeriod = "1d"
+	GetPerpsMarketsBySymbolLiquidationMapParamsPeriodN30d GetPerpsMarketsBySymbolLiquidationMapParamsPeriod = "30d"
+	GetPerpsMarketsBySymbolLiquidationMapParamsPeriodN7d  GetPerpsMarketsBySymbolLiquidationMapParamsPeriod = "7d"
+)
+
+// Valid indicates whether the value is a known member of the GetPerpsMarketsBySymbolLiquidationMapParamsPeriod enum.
+func (e GetPerpsMarketsBySymbolLiquidationMapParamsPeriod) Valid() bool {
+	switch e {
+	case GetPerpsMarketsBySymbolLiquidationMapParamsPeriodAll:
+		return true
+	case GetPerpsMarketsBySymbolLiquidationMapParamsPeriodN1d:
+		return true
+	case GetPerpsMarketsBySymbolLiquidationMapParamsPeriodN30d:
+		return true
+	case GetPerpsMarketsBySymbolLiquidationMapParamsPeriodN7d:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetPerpsMarketsBySymbolLiquidationsParamsVenue.
+const (
+	GetPerpsMarketsBySymbolLiquidationsParamsVenueGmtrade GetPerpsMarketsBySymbolLiquidationsParamsVenue = "gmtrade"
+	GetPerpsMarketsBySymbolLiquidationsParamsVenueJupiter GetPerpsMarketsBySymbolLiquidationsParamsVenue = "jupiter"
+	GetPerpsMarketsBySymbolLiquidationsParamsVenuePhoenix GetPerpsMarketsBySymbolLiquidationsParamsVenue = "phoenix"
+)
+
+// Valid indicates whether the value is a known member of the GetPerpsMarketsBySymbolLiquidationsParamsVenue enum.
+func (e GetPerpsMarketsBySymbolLiquidationsParamsVenue) Valid() bool {
+	switch e {
+	case GetPerpsMarketsBySymbolLiquidationsParamsVenueGmtrade:
+		return true
+	case GetPerpsMarketsBySymbolLiquidationsParamsVenueJupiter:
+		return true
+	case GetPerpsMarketsBySymbolLiquidationsParamsVenuePhoenix:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetPerpsMarketsBySymbolLiquidationsParamsSide.
+const (
+	GetPerpsMarketsBySymbolLiquidationsParamsSideLong  GetPerpsMarketsBySymbolLiquidationsParamsSide = "long"
+	GetPerpsMarketsBySymbolLiquidationsParamsSideShort GetPerpsMarketsBySymbolLiquidationsParamsSide = "short"
+)
+
+// Valid indicates whether the value is a known member of the GetPerpsMarketsBySymbolLiquidationsParamsSide enum.
+func (e GetPerpsMarketsBySymbolLiquidationsParamsSide) Valid() bool {
+	switch e {
+	case GetPerpsMarketsBySymbolLiquidationsParamsSideLong:
+		return true
+	case GetPerpsMarketsBySymbolLiquidationsParamsSideShort:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetPerpsMarketsBySymbolLiquidationsParamsScope.
+const (
+	GetPerpsMarketsBySymbolLiquidationsParamsScopeAll   GetPerpsMarketsBySymbolLiquidationsParamsScope = "all"
+	GetPerpsMarketsBySymbolLiquidationsParamsScopeKnown GetPerpsMarketsBySymbolLiquidationsParamsScope = "known"
+)
+
+// Valid indicates whether the value is a known member of the GetPerpsMarketsBySymbolLiquidationsParamsScope enum.
+func (e GetPerpsMarketsBySymbolLiquidationsParamsScope) Valid() bool {
+	switch e {
+	case GetPerpsMarketsBySymbolLiquidationsParamsScopeAll:
+		return true
+	case GetPerpsMarketsBySymbolLiquidationsParamsScopeKnown:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetPerpsMarketsBySymbolOrdersParamsVenue.
+const (
+	GetPerpsMarketsBySymbolOrdersParamsVenueGmtrade GetPerpsMarketsBySymbolOrdersParamsVenue = "gmtrade"
+	GetPerpsMarketsBySymbolOrdersParamsVenueJupiter GetPerpsMarketsBySymbolOrdersParamsVenue = "jupiter"
+	GetPerpsMarketsBySymbolOrdersParamsVenuePhoenix GetPerpsMarketsBySymbolOrdersParamsVenue = "phoenix"
+)
+
+// Valid indicates whether the value is a known member of the GetPerpsMarketsBySymbolOrdersParamsVenue enum.
+func (e GetPerpsMarketsBySymbolOrdersParamsVenue) Valid() bool {
+	switch e {
+	case GetPerpsMarketsBySymbolOrdersParamsVenueGmtrade:
+		return true
+	case GetPerpsMarketsBySymbolOrdersParamsVenueJupiter:
+		return true
+	case GetPerpsMarketsBySymbolOrdersParamsVenuePhoenix:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetPerpsMarketsBySymbolOrdersParamsSide.
+const (
+	GetPerpsMarketsBySymbolOrdersParamsSideLong  GetPerpsMarketsBySymbolOrdersParamsSide = "long"
+	GetPerpsMarketsBySymbolOrdersParamsSideShort GetPerpsMarketsBySymbolOrdersParamsSide = "short"
+)
+
+// Valid indicates whether the value is a known member of the GetPerpsMarketsBySymbolOrdersParamsSide enum.
+func (e GetPerpsMarketsBySymbolOrdersParamsSide) Valid() bool {
+	switch e {
+	case GetPerpsMarketsBySymbolOrdersParamsSideLong:
+		return true
+	case GetPerpsMarketsBySymbolOrdersParamsSideShort:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetPerpsMarketsBySymbolPositionsParamsVenue.
+const (
+	GetPerpsMarketsBySymbolPositionsParamsVenueGmtrade GetPerpsMarketsBySymbolPositionsParamsVenue = "gmtrade"
+	GetPerpsMarketsBySymbolPositionsParamsVenueJupiter GetPerpsMarketsBySymbolPositionsParamsVenue = "jupiter"
+	GetPerpsMarketsBySymbolPositionsParamsVenuePhoenix GetPerpsMarketsBySymbolPositionsParamsVenue = "phoenix"
+)
+
+// Valid indicates whether the value is a known member of the GetPerpsMarketsBySymbolPositionsParamsVenue enum.
+func (e GetPerpsMarketsBySymbolPositionsParamsVenue) Valid() bool {
+	switch e {
+	case GetPerpsMarketsBySymbolPositionsParamsVenueGmtrade:
+		return true
+	case GetPerpsMarketsBySymbolPositionsParamsVenueJupiter:
+		return true
+	case GetPerpsMarketsBySymbolPositionsParamsVenuePhoenix:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetPerpsMarketsBySymbolPositionsParamsSide.
+const (
+	GetPerpsMarketsBySymbolPositionsParamsSideLong  GetPerpsMarketsBySymbolPositionsParamsSide = "long"
+	GetPerpsMarketsBySymbolPositionsParamsSideShort GetPerpsMarketsBySymbolPositionsParamsSide = "short"
+)
+
+// Valid indicates whether the value is a known member of the GetPerpsMarketsBySymbolPositionsParamsSide enum.
+func (e GetPerpsMarketsBySymbolPositionsParamsSide) Valid() bool {
+	switch e {
+	case GetPerpsMarketsBySymbolPositionsParamsSideLong:
+		return true
+	case GetPerpsMarketsBySymbolPositionsParamsSideShort:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetPerpsMarketsBySymbolPositionsParamsSort.
+const (
+	GetPerpsMarketsBySymbolPositionsParamsSortLeverage           GetPerpsMarketsBySymbolPositionsParamsSort = "leverage"
+	GetPerpsMarketsBySymbolPositionsParamsSortNearestLiquidation GetPerpsMarketsBySymbolPositionsParamsSort = "nearest_liquidation"
+	GetPerpsMarketsBySymbolPositionsParamsSortOpenPnl            GetPerpsMarketsBySymbolPositionsParamsSort = "open_pnl"
+	GetPerpsMarketsBySymbolPositionsParamsSortSize               GetPerpsMarketsBySymbolPositionsParamsSort = "size"
+)
+
+// Valid indicates whether the value is a known member of the GetPerpsMarketsBySymbolPositionsParamsSort enum.
+func (e GetPerpsMarketsBySymbolPositionsParamsSort) Valid() bool {
+	switch e {
+	case GetPerpsMarketsBySymbolPositionsParamsSortLeverage:
+		return true
+	case GetPerpsMarketsBySymbolPositionsParamsSortNearestLiquidation:
+		return true
+	case GetPerpsMarketsBySymbolPositionsParamsSortOpenPnl:
+		return true
+	case GetPerpsMarketsBySymbolPositionsParamsSortSize:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetPerpsMarketsBySymbolPositionsParamsOrder.
+const (
+	GetPerpsMarketsBySymbolPositionsParamsOrderAsc  GetPerpsMarketsBySymbolPositionsParamsOrder = "asc"
+	GetPerpsMarketsBySymbolPositionsParamsOrderDesc GetPerpsMarketsBySymbolPositionsParamsOrder = "desc"
+)
+
+// Valid indicates whether the value is a known member of the GetPerpsMarketsBySymbolPositionsParamsOrder enum.
+func (e GetPerpsMarketsBySymbolPositionsParamsOrder) Valid() bool {
+	switch e {
+	case GetPerpsMarketsBySymbolPositionsParamsOrderAsc:
+		return true
+	case GetPerpsMarketsBySymbolPositionsParamsOrderDesc:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetPerpsMarketsBySymbolTopTradersParamsPeriod.
+const (
+	GetPerpsMarketsBySymbolTopTradersParamsPeriodN1d  GetPerpsMarketsBySymbolTopTradersParamsPeriod = "1d"
+	GetPerpsMarketsBySymbolTopTradersParamsPeriodN30d GetPerpsMarketsBySymbolTopTradersParamsPeriod = "30d"
+	GetPerpsMarketsBySymbolTopTradersParamsPeriodN7d  GetPerpsMarketsBySymbolTopTradersParamsPeriod = "7d"
+)
+
+// Valid indicates whether the value is a known member of the GetPerpsMarketsBySymbolTopTradersParamsPeriod enum.
+func (e GetPerpsMarketsBySymbolTopTradersParamsPeriod) Valid() bool {
+	switch e {
+	case GetPerpsMarketsBySymbolTopTradersParamsPeriodN1d:
+		return true
+	case GetPerpsMarketsBySymbolTopTradersParamsPeriodN30d:
+		return true
+	case GetPerpsMarketsBySymbolTopTradersParamsPeriodN7d:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetPerpsMarketsBySymbolTopTradersParamsVenue.
+const (
+	GetPerpsMarketsBySymbolTopTradersParamsVenueGmtrade GetPerpsMarketsBySymbolTopTradersParamsVenue = "gmtrade"
+	GetPerpsMarketsBySymbolTopTradersParamsVenueJupiter GetPerpsMarketsBySymbolTopTradersParamsVenue = "jupiter"
+	GetPerpsMarketsBySymbolTopTradersParamsVenuePhoenix GetPerpsMarketsBySymbolTopTradersParamsVenue = "phoenix"
+)
+
+// Valid indicates whether the value is a known member of the GetPerpsMarketsBySymbolTopTradersParamsVenue enum.
+func (e GetPerpsMarketsBySymbolTopTradersParamsVenue) Valid() bool {
+	switch e {
+	case GetPerpsMarketsBySymbolTopTradersParamsVenueGmtrade:
+		return true
+	case GetPerpsMarketsBySymbolTopTradersParamsVenueJupiter:
+		return true
+	case GetPerpsMarketsBySymbolTopTradersParamsVenuePhoenix:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetPerpsMarketsBySymbolTopTradersParamsUnit.
+const (
+	GetPerpsMarketsBySymbolTopTradersParamsUnitSol GetPerpsMarketsBySymbolTopTradersParamsUnit = "sol"
+	GetPerpsMarketsBySymbolTopTradersParamsUnitUsd GetPerpsMarketsBySymbolTopTradersParamsUnit = "usd"
+)
+
+// Valid indicates whether the value is a known member of the GetPerpsMarketsBySymbolTopTradersParamsUnit enum.
+func (e GetPerpsMarketsBySymbolTopTradersParamsUnit) Valid() bool {
+	switch e {
+	case GetPerpsMarketsBySymbolTopTradersParamsUnitSol:
+		return true
+	case GetPerpsMarketsBySymbolTopTradersParamsUnitUsd:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetPerpsMarketsBySymbolTradesParamsVenue.
+const (
+	GetPerpsMarketsBySymbolTradesParamsVenueGmtrade GetPerpsMarketsBySymbolTradesParamsVenue = "gmtrade"
+	GetPerpsMarketsBySymbolTradesParamsVenueJupiter GetPerpsMarketsBySymbolTradesParamsVenue = "jupiter"
+	GetPerpsMarketsBySymbolTradesParamsVenuePhoenix GetPerpsMarketsBySymbolTradesParamsVenue = "phoenix"
+)
+
+// Valid indicates whether the value is a known member of the GetPerpsMarketsBySymbolTradesParamsVenue enum.
+func (e GetPerpsMarketsBySymbolTradesParamsVenue) Valid() bool {
+	switch e {
+	case GetPerpsMarketsBySymbolTradesParamsVenueGmtrade:
+		return true
+	case GetPerpsMarketsBySymbolTradesParamsVenueJupiter:
+		return true
+	case GetPerpsMarketsBySymbolTradesParamsVenuePhoenix:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetPerpsMarketsBySymbolTradesParamsSide.
+const (
+	GetPerpsMarketsBySymbolTradesParamsSideLong  GetPerpsMarketsBySymbolTradesParamsSide = "long"
+	GetPerpsMarketsBySymbolTradesParamsSideShort GetPerpsMarketsBySymbolTradesParamsSide = "short"
+)
+
+// Valid indicates whether the value is a known member of the GetPerpsMarketsBySymbolTradesParamsSide enum.
+func (e GetPerpsMarketsBySymbolTradesParamsSide) Valid() bool {
+	switch e {
+	case GetPerpsMarketsBySymbolTradesParamsSideLong:
+		return true
+	case GetPerpsMarketsBySymbolTradesParamsSideShort:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetPerpsMarketsBySymbolTradesParamsScope.
+const (
+	GetPerpsMarketsBySymbolTradesParamsScopeAll   GetPerpsMarketsBySymbolTradesParamsScope = "all"
+	GetPerpsMarketsBySymbolTradesParamsScopeKnown GetPerpsMarketsBySymbolTradesParamsScope = "known"
+)
+
+// Valid indicates whether the value is a known member of the GetPerpsMarketsBySymbolTradesParamsScope enum.
+func (e GetPerpsMarketsBySymbolTradesParamsScope) Valid() bool {
+	switch e {
+	case GetPerpsMarketsBySymbolTradesParamsScopeAll:
+		return true
+	case GetPerpsMarketsBySymbolTradesParamsScopeKnown:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetPerpsOverviewParamsPeriod.
+const (
+	GetPerpsOverviewParamsPeriodAll  GetPerpsOverviewParamsPeriod = "all"
+	GetPerpsOverviewParamsPeriodN1d  GetPerpsOverviewParamsPeriod = "1d"
+	GetPerpsOverviewParamsPeriodN30d GetPerpsOverviewParamsPeriod = "30d"
+	GetPerpsOverviewParamsPeriodN7d  GetPerpsOverviewParamsPeriod = "7d"
+)
+
+// Valid indicates whether the value is a known member of the GetPerpsOverviewParamsPeriod enum.
+func (e GetPerpsOverviewParamsPeriod) Valid() bool {
+	switch e {
+	case GetPerpsOverviewParamsPeriodAll:
+		return true
+	case GetPerpsOverviewParamsPeriodN1d:
+		return true
+	case GetPerpsOverviewParamsPeriodN30d:
+		return true
+	case GetPerpsOverviewParamsPeriodN7d:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetPerpsPositioningParamsPeriod.
+const (
+	GetPerpsPositioningParamsPeriodAll  GetPerpsPositioningParamsPeriod = "all"
+	GetPerpsPositioningParamsPeriodN1d  GetPerpsPositioningParamsPeriod = "1d"
+	GetPerpsPositioningParamsPeriodN30d GetPerpsPositioningParamsPeriod = "30d"
+	GetPerpsPositioningParamsPeriodN7d  GetPerpsPositioningParamsPeriod = "7d"
+)
+
+// Valid indicates whether the value is a known member of the GetPerpsPositioningParamsPeriod enum.
+func (e GetPerpsPositioningParamsPeriod) Valid() bool {
+	switch e {
+	case GetPerpsPositioningParamsPeriodAll:
+		return true
+	case GetPerpsPositioningParamsPeriodN1d:
+		return true
+	case GetPerpsPositioningParamsPeriodN30d:
+		return true
+	case GetPerpsPositioningParamsPeriodN7d:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetPerpsPositioningParamsVenue.
+const (
+	GetPerpsPositioningParamsVenueGmtrade GetPerpsPositioningParamsVenue = "gmtrade"
+	GetPerpsPositioningParamsVenueJupiter GetPerpsPositioningParamsVenue = "jupiter"
+	GetPerpsPositioningParamsVenuePhoenix GetPerpsPositioningParamsVenue = "phoenix"
+)
+
+// Valid indicates whether the value is a known member of the GetPerpsPositioningParamsVenue enum.
+func (e GetPerpsPositioningParamsVenue) Valid() bool {
+	switch e {
+	case GetPerpsPositioningParamsVenueGmtrade:
+		return true
+	case GetPerpsPositioningParamsVenueJupiter:
+		return true
+	case GetPerpsPositioningParamsVenuePhoenix:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetPerpsTradersParamsPeriod.
+const (
+	GetPerpsTradersParamsPeriodAll  GetPerpsTradersParamsPeriod = "all"
+	GetPerpsTradersParamsPeriodN1d  GetPerpsTradersParamsPeriod = "1d"
+	GetPerpsTradersParamsPeriodN30d GetPerpsTradersParamsPeriod = "30d"
+	GetPerpsTradersParamsPeriodN7d  GetPerpsTradersParamsPeriod = "7d"
+)
+
+// Valid indicates whether the value is a known member of the GetPerpsTradersParamsPeriod enum.
+func (e GetPerpsTradersParamsPeriod) Valid() bool {
+	switch e {
+	case GetPerpsTradersParamsPeriodAll:
+		return true
+	case GetPerpsTradersParamsPeriodN1d:
+		return true
+	case GetPerpsTradersParamsPeriodN30d:
+		return true
+	case GetPerpsTradersParamsPeriodN7d:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetPerpsTradersParamsVenue.
+const (
+	GetPerpsTradersParamsVenueGmtrade GetPerpsTradersParamsVenue = "gmtrade"
+	GetPerpsTradersParamsVenueJupiter GetPerpsTradersParamsVenue = "jupiter"
+	GetPerpsTradersParamsVenuePhoenix GetPerpsTradersParamsVenue = "phoenix"
+)
+
+// Valid indicates whether the value is a known member of the GetPerpsTradersParamsVenue enum.
+func (e GetPerpsTradersParamsVenue) Valid() bool {
+	switch e {
+	case GetPerpsTradersParamsVenueGmtrade:
+		return true
+	case GetPerpsTradersParamsVenueJupiter:
+		return true
+	case GetPerpsTradersParamsVenuePhoenix:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetPerpsTradersParamsUnit.
+const (
+	GetPerpsTradersParamsUnitSol GetPerpsTradersParamsUnit = "sol"
+	GetPerpsTradersParamsUnitUsd GetPerpsTradersParamsUnit = "usd"
+)
+
+// Valid indicates whether the value is a known member of the GetPerpsTradersParamsUnit enum.
+func (e GetPerpsTradersParamsUnit) Valid() bool {
+	switch e {
+	case GetPerpsTradersParamsUnitSol:
+		return true
+	case GetPerpsTradersParamsUnitUsd:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetPerpsTradersParamsScope.
+const (
+	GetPerpsTradersParamsScopeAll   GetPerpsTradersParamsScope = "all"
+	GetPerpsTradersParamsScopeKnown GetPerpsTradersParamsScope = "known"
+)
+
+// Valid indicates whether the value is a known member of the GetPerpsTradersParamsScope enum.
+func (e GetPerpsTradersParamsScope) Valid() bool {
+	switch e {
+	case GetPerpsTradersParamsScopeAll:
+		return true
+	case GetPerpsTradersParamsScopeKnown:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetPerpsTradersParamsSide.
+const (
+	GetPerpsTradersParamsSideLong  GetPerpsTradersParamsSide = "long"
+	GetPerpsTradersParamsSideShort GetPerpsTradersParamsSide = "short"
+)
+
+// Valid indicates whether the value is a known member of the GetPerpsTradersParamsSide enum.
+func (e GetPerpsTradersParamsSide) Valid() bool {
+	switch e {
+	case GetPerpsTradersParamsSideLong:
+		return true
+	case GetPerpsTradersParamsSideShort:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetPerpsTradersParamsTag.
+const (
+	FundingEarner GetPerpsTradersParamsTag = "funding-earner"
+	Hedged        GetPerpsTradersParamsTag = "hedged"
+	HighLeverage  GetPerpsTradersParamsTag = "high-leverage"
+	Liquidated    GetPerpsTradersParamsTag = "liquidated"
+	LongBiased    GetPerpsTradersParamsTag = "long-biased"
+	LowLeverage   GetPerpsTradersParamsTag = "low-leverage"
+	MarketMaker   GetPerpsTradersParamsTag = "market-maker"
+	PerpScalper   GetPerpsTradersParamsTag = "perp-scalper"
+	PerpSwing     GetPerpsTradersParamsTag = "perp-swing"
+	PerpWhale     GetPerpsTradersParamsTag = "perp-whale"
+	ShortBiased   GetPerpsTradersParamsTag = "short-biased"
+)
+
+// Valid indicates whether the value is a known member of the GetPerpsTradersParamsTag enum.
+func (e GetPerpsTradersParamsTag) Valid() bool {
+	switch e {
+	case FundingEarner:
+		return true
+	case Hedged:
+		return true
+	case HighLeverage:
+		return true
+	case Liquidated:
+		return true
+	case LongBiased:
+		return true
+	case LowLeverage:
+		return true
+	case MarketMaker:
+		return true
+	case PerpScalper:
+		return true
+	case PerpSwing:
+		return true
+	case PerpWhale:
+		return true
+	case ShortBiased:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetPerpsTradersParamsSort.
+const (
+	GetPerpsTradersParamsSortActiveDays         GetPerpsTradersParamsSort = "active_days"
+	GetPerpsTradersParamsSortClosed             GetPerpsTradersParamsSort = "closed"
+	GetPerpsTradersParamsSortDrawdown           GetPerpsTradersParamsSort = "drawdown"
+	GetPerpsTradersParamsSortFunding            GetPerpsTradersParamsSort = "funding"
+	GetPerpsTradersParamsSortLastActive         GetPerpsTradersParamsSort = "last_active"
+	GetPerpsTradersParamsSortLiquidations       GetPerpsTradersParamsSort = "liquidations"
+	GetPerpsTradersParamsSortMedianHold         GetPerpsTradersParamsSort = "median_hold"
+	GetPerpsTradersParamsSortMedianLeverage     GetPerpsTradersParamsSort = "median_leverage"
+	GetPerpsTradersParamsSortNearestLiquidation GetPerpsTradersParamsSort = "nearest_liquidation"
+	GetPerpsTradersParamsSortNetPnl             GetPerpsTradersParamsSort = "net_pnl"
+	GetPerpsTradersParamsSortOpenPnl            GetPerpsTradersParamsSort = "open_pnl"
+	GetPerpsTradersParamsSortProfitFactor       GetPerpsTradersParamsSort = "profit_factor"
+	GetPerpsTradersParamsSortReturn             GetPerpsTradersParamsSort = "return"
+	GetPerpsTradersParamsSortSizeHeld           GetPerpsTradersParamsSort = "size_held"
+	GetPerpsTradersParamsSortVolume             GetPerpsTradersParamsSort = "volume"
+	GetPerpsTradersParamsSortWinRate            GetPerpsTradersParamsSort = "win_rate"
+)
+
+// Valid indicates whether the value is a known member of the GetPerpsTradersParamsSort enum.
+func (e GetPerpsTradersParamsSort) Valid() bool {
+	switch e {
+	case GetPerpsTradersParamsSortActiveDays:
+		return true
+	case GetPerpsTradersParamsSortClosed:
+		return true
+	case GetPerpsTradersParamsSortDrawdown:
+		return true
+	case GetPerpsTradersParamsSortFunding:
+		return true
+	case GetPerpsTradersParamsSortLastActive:
+		return true
+	case GetPerpsTradersParamsSortLiquidations:
+		return true
+	case GetPerpsTradersParamsSortMedianHold:
+		return true
+	case GetPerpsTradersParamsSortMedianLeverage:
+		return true
+	case GetPerpsTradersParamsSortNearestLiquidation:
+		return true
+	case GetPerpsTradersParamsSortNetPnl:
+		return true
+	case GetPerpsTradersParamsSortOpenPnl:
+		return true
+	case GetPerpsTradersParamsSortProfitFactor:
+		return true
+	case GetPerpsTradersParamsSortReturn:
+		return true
+	case GetPerpsTradersParamsSortSizeHeld:
+		return true
+	case GetPerpsTradersParamsSortVolume:
+		return true
+	case GetPerpsTradersParamsSortWinRate:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetPerpsTradersParamsOrder.
+const (
+	GetPerpsTradersParamsOrderAsc  GetPerpsTradersParamsOrder = "asc"
+	GetPerpsTradersParamsOrderDesc GetPerpsTradersParamsOrder = "desc"
+)
+
+// Valid indicates whether the value is a known member of the GetPerpsTradersParamsOrder enum.
+func (e GetPerpsTradersParamsOrder) Valid() bool {
+	switch e {
+	case GetPerpsTradersParamsOrderAsc:
+		return true
+	case GetPerpsTradersParamsOrderDesc:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetPerpsTradersByWalletClosedParamsVenue.
+const (
+	GetPerpsTradersByWalletClosedParamsVenueGmtrade GetPerpsTradersByWalletClosedParamsVenue = "gmtrade"
+	GetPerpsTradersByWalletClosedParamsVenueJupiter GetPerpsTradersByWalletClosedParamsVenue = "jupiter"
+	GetPerpsTradersByWalletClosedParamsVenuePhoenix GetPerpsTradersByWalletClosedParamsVenue = "phoenix"
+)
+
+// Valid indicates whether the value is a known member of the GetPerpsTradersByWalletClosedParamsVenue enum.
+func (e GetPerpsTradersByWalletClosedParamsVenue) Valid() bool {
+	switch e {
+	case GetPerpsTradersByWalletClosedParamsVenueGmtrade:
+		return true
+	case GetPerpsTradersByWalletClosedParamsVenueJupiter:
+		return true
+	case GetPerpsTradersByWalletClosedParamsVenuePhoenix:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetPerpsTradersByWalletClosedParamsSide.
+const (
+	GetPerpsTradersByWalletClosedParamsSideLong  GetPerpsTradersByWalletClosedParamsSide = "long"
+	GetPerpsTradersByWalletClosedParamsSideShort GetPerpsTradersByWalletClosedParamsSide = "short"
+)
+
+// Valid indicates whether the value is a known member of the GetPerpsTradersByWalletClosedParamsSide enum.
+func (e GetPerpsTradersByWalletClosedParamsSide) Valid() bool {
+	switch e {
+	case GetPerpsTradersByWalletClosedParamsSideLong:
+		return true
+	case GetPerpsTradersByWalletClosedParamsSideShort:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetPerpsTradersByWalletFillsParamsVenue.
+const (
+	GetPerpsTradersByWalletFillsParamsVenueGmtrade GetPerpsTradersByWalletFillsParamsVenue = "gmtrade"
+	GetPerpsTradersByWalletFillsParamsVenueJupiter GetPerpsTradersByWalletFillsParamsVenue = "jupiter"
+	GetPerpsTradersByWalletFillsParamsVenuePhoenix GetPerpsTradersByWalletFillsParamsVenue = "phoenix"
+)
+
+// Valid indicates whether the value is a known member of the GetPerpsTradersByWalletFillsParamsVenue enum.
+func (e GetPerpsTradersByWalletFillsParamsVenue) Valid() bool {
+	switch e {
+	case GetPerpsTradersByWalletFillsParamsVenueGmtrade:
+		return true
+	case GetPerpsTradersByWalletFillsParamsVenueJupiter:
+		return true
+	case GetPerpsTradersByWalletFillsParamsVenuePhoenix:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetPerpsTradersByWalletFillsParamsSide.
+const (
+	GetPerpsTradersByWalletFillsParamsSideLong  GetPerpsTradersByWalletFillsParamsSide = "long"
+	GetPerpsTradersByWalletFillsParamsSideShort GetPerpsTradersByWalletFillsParamsSide = "short"
+)
+
+// Valid indicates whether the value is a known member of the GetPerpsTradersByWalletFillsParamsSide enum.
+func (e GetPerpsTradersByWalletFillsParamsSide) Valid() bool {
+	switch e {
+	case GetPerpsTradersByWalletFillsParamsSideLong:
+		return true
+	case GetPerpsTradersByWalletFillsParamsSideShort:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetPerpsTradersByWalletFundingParamsVenue.
+const (
+	GetPerpsTradersByWalletFundingParamsVenueGmtrade GetPerpsTradersByWalletFundingParamsVenue = "gmtrade"
+	GetPerpsTradersByWalletFundingParamsVenueJupiter GetPerpsTradersByWalletFundingParamsVenue = "jupiter"
+	GetPerpsTradersByWalletFundingParamsVenuePhoenix GetPerpsTradersByWalletFundingParamsVenue = "phoenix"
+)
+
+// Valid indicates whether the value is a known member of the GetPerpsTradersByWalletFundingParamsVenue enum.
+func (e GetPerpsTradersByWalletFundingParamsVenue) Valid() bool {
+	switch e {
+	case GetPerpsTradersByWalletFundingParamsVenueGmtrade:
+		return true
+	case GetPerpsTradersByWalletFundingParamsVenueJupiter:
+		return true
+	case GetPerpsTradersByWalletFundingParamsVenuePhoenix:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetPerpsTradersByWalletFundingParamsSide.
+const (
+	GetPerpsTradersByWalletFundingParamsSideLong  GetPerpsTradersByWalletFundingParamsSide = "long"
+	GetPerpsTradersByWalletFundingParamsSideShort GetPerpsTradersByWalletFundingParamsSide = "short"
+)
+
+// Valid indicates whether the value is a known member of the GetPerpsTradersByWalletFundingParamsSide enum.
+func (e GetPerpsTradersByWalletFundingParamsSide) Valid() bool {
+	switch e {
+	case GetPerpsTradersByWalletFundingParamsSideLong:
+		return true
+	case GetPerpsTradersByWalletFundingParamsSideShort:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetPerpsTradersByWalletLiquidationsParamsVenue.
+const (
+	GetPerpsTradersByWalletLiquidationsParamsVenueGmtrade GetPerpsTradersByWalletLiquidationsParamsVenue = "gmtrade"
+	GetPerpsTradersByWalletLiquidationsParamsVenueJupiter GetPerpsTradersByWalletLiquidationsParamsVenue = "jupiter"
+	GetPerpsTradersByWalletLiquidationsParamsVenuePhoenix GetPerpsTradersByWalletLiquidationsParamsVenue = "phoenix"
+)
+
+// Valid indicates whether the value is a known member of the GetPerpsTradersByWalletLiquidationsParamsVenue enum.
+func (e GetPerpsTradersByWalletLiquidationsParamsVenue) Valid() bool {
+	switch e {
+	case GetPerpsTradersByWalletLiquidationsParamsVenueGmtrade:
+		return true
+	case GetPerpsTradersByWalletLiquidationsParamsVenueJupiter:
+		return true
+	case GetPerpsTradersByWalletLiquidationsParamsVenuePhoenix:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetPerpsTradersByWalletLiquidationsParamsSide.
+const (
+	GetPerpsTradersByWalletLiquidationsParamsSideLong  GetPerpsTradersByWalletLiquidationsParamsSide = "long"
+	GetPerpsTradersByWalletLiquidationsParamsSideShort GetPerpsTradersByWalletLiquidationsParamsSide = "short"
+)
+
+// Valid indicates whether the value is a known member of the GetPerpsTradersByWalletLiquidationsParamsSide enum.
+func (e GetPerpsTradersByWalletLiquidationsParamsSide) Valid() bool {
+	switch e {
+	case GetPerpsTradersByWalletLiquidationsParamsSideLong:
+		return true
+	case GetPerpsTradersByWalletLiquidationsParamsSideShort:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetPerpsTradersByWalletMarketsParamsPeriod.
+const (
+	GetPerpsTradersByWalletMarketsParamsPeriodAll  GetPerpsTradersByWalletMarketsParamsPeriod = "all"
+	GetPerpsTradersByWalletMarketsParamsPeriodN1d  GetPerpsTradersByWalletMarketsParamsPeriod = "1d"
+	GetPerpsTradersByWalletMarketsParamsPeriodN30d GetPerpsTradersByWalletMarketsParamsPeriod = "30d"
+	GetPerpsTradersByWalletMarketsParamsPeriodN7d  GetPerpsTradersByWalletMarketsParamsPeriod = "7d"
+)
+
+// Valid indicates whether the value is a known member of the GetPerpsTradersByWalletMarketsParamsPeriod enum.
+func (e GetPerpsTradersByWalletMarketsParamsPeriod) Valid() bool {
+	switch e {
+	case GetPerpsTradersByWalletMarketsParamsPeriodAll:
+		return true
+	case GetPerpsTradersByWalletMarketsParamsPeriodN1d:
+		return true
+	case GetPerpsTradersByWalletMarketsParamsPeriodN30d:
+		return true
+	case GetPerpsTradersByWalletMarketsParamsPeriodN7d:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetPerpsTradersByWalletMarketsParamsVenue.
+const (
+	GetPerpsTradersByWalletMarketsParamsVenueGmtrade GetPerpsTradersByWalletMarketsParamsVenue = "gmtrade"
+	GetPerpsTradersByWalletMarketsParamsVenueJupiter GetPerpsTradersByWalletMarketsParamsVenue = "jupiter"
+	GetPerpsTradersByWalletMarketsParamsVenuePhoenix GetPerpsTradersByWalletMarketsParamsVenue = "phoenix"
+)
+
+// Valid indicates whether the value is a known member of the GetPerpsTradersByWalletMarketsParamsVenue enum.
+func (e GetPerpsTradersByWalletMarketsParamsVenue) Valid() bool {
+	switch e {
+	case GetPerpsTradersByWalletMarketsParamsVenueGmtrade:
+		return true
+	case GetPerpsTradersByWalletMarketsParamsVenueJupiter:
+		return true
+	case GetPerpsTradersByWalletMarketsParamsVenuePhoenix:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetPerpsTradersByWalletOrdersParamsVenue.
+const (
+	GetPerpsTradersByWalletOrdersParamsVenueGmtrade GetPerpsTradersByWalletOrdersParamsVenue = "gmtrade"
+	GetPerpsTradersByWalletOrdersParamsVenueJupiter GetPerpsTradersByWalletOrdersParamsVenue = "jupiter"
+	GetPerpsTradersByWalletOrdersParamsVenuePhoenix GetPerpsTradersByWalletOrdersParamsVenue = "phoenix"
+)
+
+// Valid indicates whether the value is a known member of the GetPerpsTradersByWalletOrdersParamsVenue enum.
+func (e GetPerpsTradersByWalletOrdersParamsVenue) Valid() bool {
+	switch e {
+	case GetPerpsTradersByWalletOrdersParamsVenueGmtrade:
+		return true
+	case GetPerpsTradersByWalletOrdersParamsVenueJupiter:
+		return true
+	case GetPerpsTradersByWalletOrdersParamsVenuePhoenix:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetPerpsTradersByWalletOrdersParamsSide.
+const (
+	GetPerpsTradersByWalletOrdersParamsSideLong  GetPerpsTradersByWalletOrdersParamsSide = "long"
+	GetPerpsTradersByWalletOrdersParamsSideShort GetPerpsTradersByWalletOrdersParamsSide = "short"
+)
+
+// Valid indicates whether the value is a known member of the GetPerpsTradersByWalletOrdersParamsSide enum.
+func (e GetPerpsTradersByWalletOrdersParamsSide) Valid() bool {
+	switch e {
+	case GetPerpsTradersByWalletOrdersParamsSideLong:
+		return true
+	case GetPerpsTradersByWalletOrdersParamsSideShort:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetPerpsTradersByWalletPnlParamsPeriod.
+const (
+	GetPerpsTradersByWalletPnlParamsPeriodAll  GetPerpsTradersByWalletPnlParamsPeriod = "all"
+	GetPerpsTradersByWalletPnlParamsPeriodN1d  GetPerpsTradersByWalletPnlParamsPeriod = "1d"
+	GetPerpsTradersByWalletPnlParamsPeriodN30d GetPerpsTradersByWalletPnlParamsPeriod = "30d"
+	GetPerpsTradersByWalletPnlParamsPeriodN7d  GetPerpsTradersByWalletPnlParamsPeriod = "7d"
+)
+
+// Valid indicates whether the value is a known member of the GetPerpsTradersByWalletPnlParamsPeriod enum.
+func (e GetPerpsTradersByWalletPnlParamsPeriod) Valid() bool {
+	switch e {
+	case GetPerpsTradersByWalletPnlParamsPeriodAll:
+		return true
+	case GetPerpsTradersByWalletPnlParamsPeriodN1d:
+		return true
+	case GetPerpsTradersByWalletPnlParamsPeriodN30d:
+		return true
+	case GetPerpsTradersByWalletPnlParamsPeriodN7d:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetPerpsTradersByWalletPnlParamsVenue.
+const (
+	GetPerpsTradersByWalletPnlParamsVenueGmtrade GetPerpsTradersByWalletPnlParamsVenue = "gmtrade"
+	GetPerpsTradersByWalletPnlParamsVenueJupiter GetPerpsTradersByWalletPnlParamsVenue = "jupiter"
+	GetPerpsTradersByWalletPnlParamsVenuePhoenix GetPerpsTradersByWalletPnlParamsVenue = "phoenix"
+)
+
+// Valid indicates whether the value is a known member of the GetPerpsTradersByWalletPnlParamsVenue enum.
+func (e GetPerpsTradersByWalletPnlParamsVenue) Valid() bool {
+	switch e {
+	case GetPerpsTradersByWalletPnlParamsVenueGmtrade:
+		return true
+	case GetPerpsTradersByWalletPnlParamsVenueJupiter:
+		return true
+	case GetPerpsTradersByWalletPnlParamsVenuePhoenix:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetPerpsTradersByWalletPositionsParamsVenue.
+const (
+	GetPerpsTradersByWalletPositionsParamsVenueGmtrade GetPerpsTradersByWalletPositionsParamsVenue = "gmtrade"
+	GetPerpsTradersByWalletPositionsParamsVenueJupiter GetPerpsTradersByWalletPositionsParamsVenue = "jupiter"
+	GetPerpsTradersByWalletPositionsParamsVenuePhoenix GetPerpsTradersByWalletPositionsParamsVenue = "phoenix"
+)
+
+// Valid indicates whether the value is a known member of the GetPerpsTradersByWalletPositionsParamsVenue enum.
+func (e GetPerpsTradersByWalletPositionsParamsVenue) Valid() bool {
+	switch e {
+	case GetPerpsTradersByWalletPositionsParamsVenueGmtrade:
+		return true
+	case GetPerpsTradersByWalletPositionsParamsVenueJupiter:
+		return true
+	case GetPerpsTradersByWalletPositionsParamsVenuePhoenix:
 		return true
 	default:
 		return false
@@ -3646,6 +5236,1096 @@ type PulsightInternalCoreDomainCreditTransaction struct {
 	UserId    *string                                 `json:"user_id,omitempty"`
 }
 
+// PulsightInternalCoreDomainPerpsAction defines model for pulsight_internal_core_domain_perps.Action.
+type PulsightInternalCoreDomainPerpsAction string
+
+// PulsightInternalCoreDomainPerpsActivity defines model for pulsight_internal_core_domain_perps.Activity.
+type PulsightInternalCoreDomainPerpsActivity struct {
+	BoughtUsd *int `json:"bought_usd,omitempty"`
+
+	// Change The move of the mark price. Null when the price at the start of the window is not
+	// known.
+	Change             *float32                               `json:"change"`
+	LiquidatedLongUsd  *int                                   `json:"liquidated_long_usd,omitempty"`
+	LiquidatedShortUsd *int                                   `json:"liquidated_short_usd,omitempty"`
+	SoldUsd            *int                                   `json:"sold_usd,omitempty"`
+	Traders            *int                                   `json:"traders,omitempty"`
+	Trades             *int                                   `json:"trades,omitempty"`
+	Volume             *PulsightInternalCoreDomainPerpsMoney  `json:"volume,omitempty"`
+	Window             *PulsightInternalCoreDomainPerpsWindow `json:"window,omitempty"`
+}
+
+// PulsightInternalCoreDomainPerpsBoardPage defines model for pulsight_internal_core_domain_perps.BoardPage.
+type PulsightInternalCoreDomainPerpsBoardPage struct {
+	// ComputedAt When the period's figures were last computed.
+	ComputedAt *string                                    `json:"computed_at"`
+	Items      *[]PulsightInternalCoreDomainPerpsBoardRow `json:"items,omitempty"`
+
+	// MinClosed How many closed positions a trader needs to rank on win rate, return, profit
+	// factor, hold time or leverage.
+	MinClosed *int                                   `json:"min_closed,omitempty"`
+	Period    *PulsightInternalCoreDomainPerpsPeriod `json:"period,omitempty"`
+
+	// Scope Which traders are ranked. When the request names none: the known ones once enough
+	// of them trade, else all.
+	Scope *PulsightInternalCoreDomainPerpsScope `json:"scope,omitempty"`
+	Total *int                                  `json:"total,omitempty"`
+	Unit  *PulsightInternalCoreDomainPerpsUnit  `json:"unit,omitempty"`
+	Venue *PulsightInternalCoreDomainPerpsVenue `json:"venue,omitempty"`
+}
+
+// PulsightInternalCoreDomainPerpsBoardRow defines model for pulsight_internal_core_domain_perps.BoardRow.
+type PulsightInternalCoreDomainPerpsBoardRow struct {
+	// ActiveDays How many days had a trade.
+	ActiveDays *int                                  `json:"active_days,omitempty"`
+	Best       *PulsightInternalCoreDomainPerpsMoney `json:"best"`
+	Cancels    *int                                  `json:"cancels,omitempty"`
+	Closed     *int                                  `json:"closed,omitempty"`
+
+	// Drawdown The deepest fall of the realized result from its highest point.
+	Drawdown      *PulsightInternalCoreDomainPerpsMoney `json:"drawdown,omitempty"`
+	DrawdownShare *float32                              `json:"drawdown_share"`
+	Expiries      *int                                  `json:"expiries,omitempty"`
+	Fees          *PulsightInternalCoreDomainPerpsMoney `json:"fees,omitempty"`
+	Fills         *int                                  `json:"fills,omitempty"`
+
+	// Funding What funding payments brought in. Negative when the trader paid.
+	Funding            *PulsightInternalCoreDomainPerpsMoney `json:"funding,omitempty"`
+	Held               *PulsightInternalCoreDomainPerpsHeld  `json:"held,omitempty"`
+	Label              *string                               `json:"label,omitempty"`
+	LabelType          *string                               `json:"label_type,omitempty"`
+	LargestPositionUsd *int                                  `json:"largest_position_usd,omitempty"`
+	LastActiveAt       *string                               `json:"last_active_at"`
+	LiquidatedUsd      *int                                  `json:"liquidated_usd,omitempty"`
+
+	// LiquidationResult What the liquidations left the trader, fees included.
+	LiquidationResult *PulsightInternalCoreDomainPerpsMoney `json:"liquidation_result,omitempty"`
+	Liquidations      *int                                  `json:"liquidations,omitempty"`
+	LongNet           *PulsightInternalCoreDomainPerpsMoney `json:"long_net,omitempty"`
+	LongVolumeUsd     *int                                  `json:"long_volume_usd,omitempty"`
+	Loss              *PulsightInternalCoreDomainPerpsMoney `json:"loss,omitempty"`
+	MakerVolumeUsd    *int                                  `json:"maker_volume_usd,omitempty"`
+
+	// MarginUsd The most margin each account held while its positions were open, added up.
+	MarginUsd *int `json:"margin_usd,omitempty"`
+	Markets   *int `json:"markets,omitempty"`
+
+	// MedianHoldSeconds How long the median closed position was held.
+	MedianHoldSeconds *float32 `json:"median_hold_seconds"`
+
+	// MedianLeverage The median of the highest leverage of each closed position.
+	MedianLeverage *float32 `json:"median_leverage"`
+
+	// Net What was realized, less the fees, plus the funding.
+	Net          *PulsightInternalCoreDomainPerpsMoney  `json:"net,omitempty"`
+	Opened       *int                                   `json:"opened,omitempty"`
+	Orders       *int                                   `json:"orders,omitempty"`
+	PeakLeverage *float32                               `json:"peak_leverage"`
+	Period       *PulsightInternalCoreDomainPerpsPeriod `json:"period,omitempty"`
+
+	// Positions The largest positions open now, up to four.
+	Positions *[]PulsightInternalCoreDomainPerpsHeldPosition `json:"positions,omitempty"`
+
+	// Profit The results of the winning positions, added up. `loss` adds up those of the losing
+	// ones.
+	Profit          *PulsightInternalCoreDomainPerpsMoney `json:"profit,omitempty"`
+	ProfitFactor    *float32                              `json:"profit_factor"`
+	ProfitFactorSol *float32                              `json:"profit_factor_sol"`
+
+	// Quotes How a market maker quotes. Null for everyone else.
+	Quotes   *PulsightInternalCoreDomainPerpsQuotes `json:"quotes"`
+	Rank     *int                                   `json:"rank,omitempty"`
+	Realized *PulsightInternalCoreDomainPerpsMoney  `json:"realized,omitempty"`
+
+	// Return `net` over `margin_usd`, in dollars. Null when the margin of an account is not
+	// known.
+	Return         *float32                              `json:"return"`
+	ShortNet       *PulsightInternalCoreDomainPerpsMoney `json:"short_net,omitempty"`
+	ShortVolumeUsd *int                                  `json:"short_volume_usd,omitempty"`
+	Stops          *int                                  `json:"stops,omitempty"`
+	Tags           *[]PulsightInternalCoreDomainPerpsTag `json:"tags,omitempty"`
+	TakeProfits    *int                                  `json:"take_profits,omitempty"`
+
+	// Venue Empty for all venues together.
+	Venue         *PulsightInternalCoreDomainPerpsVenue `json:"venue,omitempty"`
+	Volume        *PulsightInternalCoreDomainPerpsMoney `json:"volume,omitempty"`
+	WalletAddress *string                               `json:"wallet_address,omitempty"`
+	WinRate       *float32                              `json:"win_rate"`
+	WinRateSol    *float32                              `json:"win_rate_sol"`
+
+	// Won Closed positions with a result above zero in dollars.
+	Won *int `json:"won,omitempty"`
+
+	// WonSol The same count, judged in SOL.
+	WonSol *int                                  `json:"won_sol,omitempty"`
+	Worst  *PulsightInternalCoreDomainPerpsMoney `json:"worst"`
+}
+
+// PulsightInternalCoreDomainPerpsCandle defines model for pulsight_internal_core_domain_perps.Candle.
+type PulsightInternalCoreDomainPerpsCandle struct {
+	BoughtUsd          *int     `json:"bought_usd,omitempty"`
+	Close              *float32 `json:"close,omitempty"`
+	High               *float32 `json:"high,omitempty"`
+	LiquidatedLongUsd  *int     `json:"liquidated_long_usd,omitempty"`
+	LiquidatedShortUsd *int     `json:"liquidated_short_usd,omitempty"`
+	Low                *float32 `json:"low,omitempty"`
+	Open               *float32 `json:"open,omitempty"`
+
+	// OpenInterestUsd What is open at the end of the candle. Null until a venue states it.
+	OpenInterestUsd *int `json:"open_interest_usd"`
+
+	// Time When the candle starts, in Unix seconds.
+	Time   *int                                  `json:"time,omitempty"`
+	Trades *int                                  `json:"trades,omitempty"`
+	Volume *PulsightInternalCoreDomainPerpsMoney `json:"volume,omitempty"`
+}
+
+// PulsightInternalCoreDomainPerpsCandlePage defines model for pulsight_internal_core_domain_perps.CandlePage.
+type PulsightInternalCoreDomainPerpsCandlePage struct {
+	// AtStart True when nothing older is stored.
+	AtStart    *bool                                     `json:"at_start,omitempty"`
+	Interval   *string                                   `json:"interval,omitempty"`
+	Items      *[]PulsightInternalCoreDomainPerpsCandle  `json:"items,omitempty"`
+	Market     *string                                   `json:"market,omitempty"`
+	Price      *PulsightInternalCoreDomainPerpsPriceKind `json:"price,omitempty"`
+	PriceVenue *PulsightInternalCoreDomainPerpsVenue     `json:"price_venue,omitempty"`
+	Venue      *PulsightInternalCoreDomainPerpsVenue     `json:"venue,omitempty"`
+}
+
+// PulsightInternalCoreDomainPerpsCause defines model for pulsight_internal_core_domain_perps.Cause.
+type PulsightInternalCoreDomainPerpsCause string
+
+// PulsightInternalCoreDomainPerpsClass defines model for pulsight_internal_core_domain_perps.Class.
+type PulsightInternalCoreDomainPerpsClass string
+
+// PulsightInternalCoreDomainPerpsClosedPage defines model for pulsight_internal_core_domain_perps.ClosedPage.
+type PulsightInternalCoreDomainPerpsClosedPage struct {
+	Items      *[]PulsightInternalCoreDomainPerpsClosedPosition `json:"items,omitempty"`
+	NextBefore *int                                             `json:"next_before"`
+}
+
+// PulsightInternalCoreDomainPerpsClosedPosition defines model for pulsight_internal_core_domain_perps.ClosedPosition.
+type PulsightInternalCoreDomainPerpsClosedPosition struct {
+	ClosedAt *string `json:"closed_at,omitempty"`
+
+	// ClosedBy `order`, `stop_loss`, `take_profit`, `liquidation`, `auto_deleverage` or
+	// `market_shutdown`.
+	ClosedBy    *PulsightInternalCoreDomainPerpsCause `json:"closed_by,omitempty"`
+	EntryPrice  *float32                              `json:"entry_price"`
+	ExitPrice   *float32                              `json:"exit_price"`
+	Fees        *PulsightInternalCoreDomainPerpsMoney `json:"fees,omitempty"`
+	Fills       *int                                  `json:"fills,omitempty"`
+	Funding     *PulsightInternalCoreDomainPerpsMoney `json:"funding,omitempty"`
+	HoldSeconds *float32                              `json:"hold_seconds,omitempty"`
+	Id          *string                               `json:"id,omitempty"`
+	Leverage    *float32                              `json:"leverage"`
+	Liquidated  *bool                                 `json:"liquidated,omitempty"`
+	MarginUsd   *int                                  `json:"margin_usd"`
+	Market      *string                               `json:"market,omitempty"`
+
+	// Net What was realized, less the fees, plus the funding.
+	Net      *PulsightInternalCoreDomainPerpsMoney `json:"net,omitempty"`
+	OpenedAt *string                               `json:"opened_at,omitempty"`
+
+	// Partial True when part of its cost or of its result is not known.
+	Partial  *bool                                 `json:"partial,omitempty"`
+	Realized *PulsightInternalCoreDomainPerpsMoney `json:"realized,omitempty"`
+
+	// Return `net` over the most margin it held, in dollars.
+	Return *float32                             `json:"return"`
+	Side   *PulsightInternalCoreDomainPerpsSide `json:"side,omitempty"`
+
+	// Size The most the position reached, like `value_usd`.
+	Size     *float32                              `json:"size,omitempty"`
+	ValueUsd *int                                  `json:"value_usd,omitempty"`
+	Venue    *PulsightInternalCoreDomainPerpsVenue `json:"venue,omitempty"`
+	Volume   *PulsightInternalCoreDomainPerpsMoney `json:"volume,omitempty"`
+}
+
+// PulsightInternalCoreDomainPerpsExtreme defines model for pulsight_internal_core_domain_perps.Extreme.
+type PulsightInternalCoreDomainPerpsExtreme struct {
+	ClosedAt *string                               `json:"closed_at,omitempty"`
+	Market   *string                               `json:"market,omitempty"`
+	Net      *PulsightInternalCoreDomainPerpsMoney `json:"net,omitempty"`
+	Side     *PulsightInternalCoreDomainPerpsSide  `json:"side,omitempty"`
+	Venue    *PulsightInternalCoreDomainPerpsVenue `json:"venue,omitempty"`
+}
+
+// PulsightInternalCoreDomainPerpsFeed defines model for pulsight_internal_core_domain_perps.Feed.
+type PulsightInternalCoreDomainPerpsFeed struct {
+	At       *string                                     `json:"at,omitempty"`
+	Closed   *[]PulsightInternalCoreDomainPerpsFeedTrade `json:"closed,omitempty"`
+	LastHour *struct {
+		Closed     *PulsightInternalCoreDomainPerpsFeedCount `json:"closed,omitempty"`
+		Liquidated *PulsightInternalCoreDomainPerpsFeedCount `json:"liquidated,omitempty"`
+		Opened     *PulsightInternalCoreDomainPerpsFeedCount `json:"opened,omitempty"`
+	} `json:"last_hour,omitempty"`
+	Liquidated *[]PulsightInternalCoreDomainPerpsFeedTrade `json:"liquidated,omitempty"`
+	Opened     *[]PulsightInternalCoreDomainPerpsFeedTrade `json:"opened,omitempty"`
+
+	// ThroughSlot The last slot read. The live stream follows from there.
+	ThroughSlot *int `json:"through_slot,omitempty"`
+}
+
+// PulsightInternalCoreDomainPerpsFeedCount defines model for pulsight_internal_core_domain_perps.FeedCount.
+type PulsightInternalCoreDomainPerpsFeedCount struct {
+	Count    *int `json:"count,omitempty"`
+	ValueUsd *int `json:"value_usd,omitempty"`
+}
+
+// PulsightInternalCoreDomainPerpsFeedTrade defines model for pulsight_internal_core_domain_perps.FeedTrade.
+type PulsightInternalCoreDomainPerpsFeedTrade struct {
+	Action *PulsightInternalCoreDomainPerpsAction `json:"action,omitempty"`
+	At     *string                                `json:"at,omitempty"`
+	Cause  *PulsightInternalCoreDomainPerpsCause  `json:"cause,omitempty"`
+	Fees   *PulsightInternalCoreDomainPerpsMoney  `json:"fees,omitempty"`
+
+	// FilledAs The trader's part in the trade: `taker`, `maker`, `quoter` (a market maker's
+	// quote) or `matched` (the venue moved the position itself).
+	FilledAs  *PulsightInternalCoreDomainPerpsFeedTradeFilledAs `json:"filled_as,omitempty"`
+	Id        *string                                           `json:"id,omitempty"`
+	Label     *string                                           `json:"label,omitempty"`
+	LabelType *string                                           `json:"label_type,omitempty"`
+
+	// Leverage What the position uses after the trade or, once closed, what it used until then.
+	Leverage  *float32 `json:"leverage"`
+	MarginUsd *int     `json:"margin_usd"`
+	Market    *string  `json:"market,omitempty"`
+	Price     *float32 `json:"price"`
+
+	// Realized The result before fees and funding. Null when nothing was closed, or when the cost
+	// of what was closed is not known.
+	Realized *PulsightInternalCoreDomainPerpsMoney `json:"realized"`
+
+	// Return What was realized, less the fees, over the margin behind the part closed. Null
+	// when its cost or its leverage is not known.
+	Return *float32 `json:"return"`
+
+	// Side The side of the position the trade moved.
+	Side *PulsightInternalCoreDomainPerpsSide `json:"side,omitempty"`
+
+	// Signature Empty when the transaction is not on record.
+	Signature *string  `json:"signature,omitempty"`
+	Size      *float32 `json:"size,omitempty"`
+
+	// Tags The trader's tags, from the last 30 days and from what they hold now.
+	Tags *[]PulsightInternalCoreDomainPerpsTag `json:"tags,omitempty"`
+
+	// Value The size at the price traded.
+	Value         *PulsightInternalCoreDomainPerpsMoney `json:"value,omitempty"`
+	Venue         *PulsightInternalCoreDomainPerpsVenue `json:"venue,omitempty"`
+	WalletAddress *string                               `json:"wallet_address,omitempty"`
+}
+
+// PulsightInternalCoreDomainPerpsFeedTradeFilledAs The trader's part in the trade: `taker`, `maker`, `quoter` (a market maker's
+// quote) or `matched` (the venue moved the position itself).
+type PulsightInternalCoreDomainPerpsFeedTradeFilledAs string
+
+// PulsightInternalCoreDomainPerpsFigures defines model for pulsight_internal_core_domain_perps.Figures.
+type PulsightInternalCoreDomainPerpsFigures struct {
+	// ActiveDays How many days had a trade.
+	ActiveDays *int                                  `json:"active_days,omitempty"`
+	Best       *PulsightInternalCoreDomainPerpsMoney `json:"best"`
+	Cancels    *int                                  `json:"cancels,omitempty"`
+	Closed     *int                                  `json:"closed,omitempty"`
+
+	// Drawdown The deepest fall of the realized result from its highest point.
+	Drawdown      *PulsightInternalCoreDomainPerpsMoney `json:"drawdown,omitempty"`
+	DrawdownShare *float32                              `json:"drawdown_share"`
+	Expiries      *int                                  `json:"expiries,omitempty"`
+	Fees          *PulsightInternalCoreDomainPerpsMoney `json:"fees,omitempty"`
+	Fills         *int                                  `json:"fills,omitempty"`
+
+	// Funding What funding payments brought in. Negative when the trader paid.
+	Funding            *PulsightInternalCoreDomainPerpsMoney `json:"funding,omitempty"`
+	LargestPositionUsd *int                                  `json:"largest_position_usd,omitempty"`
+	LastActiveAt       *string                               `json:"last_active_at"`
+	LiquidatedUsd      *int                                  `json:"liquidated_usd,omitempty"`
+
+	// LiquidationResult What the liquidations left the trader, fees included.
+	LiquidationResult *PulsightInternalCoreDomainPerpsMoney `json:"liquidation_result,omitempty"`
+	Liquidations      *int                                  `json:"liquidations,omitempty"`
+	LongNet           *PulsightInternalCoreDomainPerpsMoney `json:"long_net,omitempty"`
+	LongVolumeUsd     *int                                  `json:"long_volume_usd,omitempty"`
+	Loss              *PulsightInternalCoreDomainPerpsMoney `json:"loss,omitempty"`
+	MakerVolumeUsd    *int                                  `json:"maker_volume_usd,omitempty"`
+
+	// MarginUsd The most margin each account held while its positions were open, added up.
+	MarginUsd *int `json:"margin_usd,omitempty"`
+	Markets   *int `json:"markets,omitempty"`
+
+	// MedianHoldSeconds How long the median closed position was held.
+	MedianHoldSeconds *float32 `json:"median_hold_seconds"`
+
+	// MedianLeverage The median of the highest leverage of each closed position.
+	MedianLeverage *float32 `json:"median_leverage"`
+
+	// Net What was realized, less the fees, plus the funding.
+	Net          *PulsightInternalCoreDomainPerpsMoney  `json:"net,omitempty"`
+	Opened       *int                                   `json:"opened,omitempty"`
+	Orders       *int                                   `json:"orders,omitempty"`
+	PeakLeverage *float32                               `json:"peak_leverage"`
+	Period       *PulsightInternalCoreDomainPerpsPeriod `json:"period,omitempty"`
+
+	// Profit The results of the winning positions, added up. `loss` adds up those of the losing
+	// ones.
+	Profit          *PulsightInternalCoreDomainPerpsMoney `json:"profit,omitempty"`
+	ProfitFactor    *float32                              `json:"profit_factor"`
+	ProfitFactorSol *float32                              `json:"profit_factor_sol"`
+
+	// Quotes How a market maker quotes. Null for everyone else.
+	Quotes   *PulsightInternalCoreDomainPerpsQuotes `json:"quotes"`
+	Realized *PulsightInternalCoreDomainPerpsMoney  `json:"realized,omitempty"`
+
+	// Return `net` over `margin_usd`, in dollars. Null when the margin of an account is not
+	// known.
+	Return         *float32                              `json:"return"`
+	ShortNet       *PulsightInternalCoreDomainPerpsMoney `json:"short_net,omitempty"`
+	ShortVolumeUsd *int                                  `json:"short_volume_usd,omitempty"`
+	Stops          *int                                  `json:"stops,omitempty"`
+	Tags           *[]PulsightInternalCoreDomainPerpsTag `json:"tags,omitempty"`
+	TakeProfits    *int                                  `json:"take_profits,omitempty"`
+
+	// Venue Empty for all venues together.
+	Venue      *PulsightInternalCoreDomainPerpsVenue `json:"venue,omitempty"`
+	Volume     *PulsightInternalCoreDomainPerpsMoney `json:"volume,omitempty"`
+	WinRate    *float32                              `json:"win_rate"`
+	WinRateSol *float32                              `json:"win_rate_sol"`
+
+	// Won Closed positions with a result above zero in dollars.
+	Won *int `json:"won,omitempty"`
+
+	// WonSol The same count, judged in SOL.
+	WonSol *int                                  `json:"won_sol,omitempty"`
+	Worst  *PulsightInternalCoreDomainPerpsMoney `json:"worst"`
+}
+
+// PulsightInternalCoreDomainPerpsFundingExtreme defines model for pulsight_internal_core_domain_perps.FundingExtreme.
+type PulsightInternalCoreDomainPerpsFundingExtreme struct {
+	Hourly *float32                              `json:"hourly,omitempty"`
+	Market *string                               `json:"market,omitempty"`
+	Venue  *PulsightInternalCoreDomainPerpsVenue `json:"venue,omitempty"`
+}
+
+// PulsightInternalCoreDomainPerpsFundingHistory defines model for pulsight_internal_core_domain_perps.FundingHistory.
+type PulsightInternalCoreDomainPerpsFundingHistory struct {
+	Items  *[]PulsightInternalCoreDomainPerpsFundingHour `json:"items,omitempty"`
+	Market *string                                       `json:"market,omitempty"`
+	Venue  *PulsightInternalCoreDomainPerpsVenue         `json:"venue,omitempty"`
+}
+
+// PulsightInternalCoreDomainPerpsFundingHour defines model for pulsight_internal_core_domain_perps.FundingHour.
+type PulsightInternalCoreDomainPerpsFundingHour struct {
+	Hour            *string                               `json:"hour,omitempty"`
+	MarkPrice       *float32                              `json:"mark_price"`
+	OpenInterestUsd *int                                  `json:"open_interest_usd"`
+	Rates           *PulsightInternalCoreDomainPerpsRates `json:"rates,omitempty"`
+	Venue           *PulsightInternalCoreDomainPerpsVenue `json:"venue,omitempty"`
+}
+
+// PulsightInternalCoreDomainPerpsFundingPage defines model for pulsight_internal_core_domain_perps.FundingPage.
+type PulsightInternalCoreDomainPerpsFundingPage struct {
+	Items      *[]PulsightInternalCoreDomainPerpsFundingPayment `json:"items,omitempty"`
+	NextBefore *int                                             `json:"next_before"`
+}
+
+// PulsightInternalCoreDomainPerpsFundingPayment defines model for pulsight_internal_core_domain_perps.FundingPayment.
+type PulsightInternalCoreDomainPerpsFundingPayment struct {
+	// Amount Negative when the trader paid.
+	Amount *PulsightInternalCoreDomainPerpsMoney `json:"amount,omitempty"`
+	At     *string                               `json:"at,omitempty"`
+	Id     *string                               `json:"id,omitempty"`
+	Market *string                               `json:"market,omitempty"`
+	Side   *PulsightInternalCoreDomainPerpsSide  `json:"side,omitempty"`
+	Size   *float32                              `json:"size,omitempty"`
+	Venue  *PulsightInternalCoreDomainPerpsVenue `json:"venue,omitempty"`
+}
+
+// PulsightInternalCoreDomainPerpsHeld defines model for pulsight_internal_core_domain_perps.Held.
+type PulsightInternalCoreDomainPerpsHeld struct {
+	LongUsd *int `json:"long_usd,omitempty"`
+
+	// NearestLiquidation The smallest distance to a liquidation price, as a share of the mark price.
+	NearestLiquidation *float32 `json:"nearest_liquidation"`
+
+	// NearestMarket The market of that liquidation price. Empty when there is none.
+	NearestMarket *string `json:"nearest_market,omitempty"`
+	Positions     *int    `json:"positions,omitempty"`
+	ShortUsd      *int    `json:"short_usd,omitempty"`
+	Unpriced      *int    `json:"unpriced,omitempty"`
+
+	// UnrealizedUsd Leaves out the positions counted in `unpriced`.
+	UnrealizedUsd *int `json:"unrealized_usd,omitempty"`
+}
+
+// PulsightInternalCoreDomainPerpsHeldPosition defines model for pulsight_internal_core_domain_perps.HeldPosition.
+type PulsightInternalCoreDomainPerpsHeldPosition struct {
+	Leverage            *float32                              `json:"leverage"`
+	LiquidationDistance *float32                              `json:"liquidation_distance"`
+	Market              *string                               `json:"market,omitempty"`
+	Side                *PulsightInternalCoreDomainPerpsSide  `json:"side,omitempty"`
+	UnrealizedUsd       *int                                  `json:"unrealized_usd"`
+	ValueUsd            *int                                  `json:"value_usd,omitempty"`
+	Venue               *PulsightInternalCoreDomainPerpsVenue `json:"venue,omitempty"`
+}
+
+// PulsightInternalCoreDomainPerpsLadder defines model for pulsight_internal_core_domain_perps.Ladder.
+type PulsightInternalCoreDomainPerpsLadder struct {
+	Asks   *[]PulsightInternalCoreDomainPerpsLevel `json:"asks,omitempty"`
+	At     *string                                 `json:"at,omitempty"`
+	Bids   *[]PulsightInternalCoreDomainPerpsLevel `json:"bids,omitempty"`
+	Market *string                                 `json:"market,omitempty"`
+	Mid    *float32                                `json:"mid"`
+
+	// SpreadBps The distance between the best prices, in hundredths of a percent.
+	SpreadBps *float32                              `json:"spread_bps"`
+	Venue     *PulsightInternalCoreDomainPerpsVenue `json:"venue,omitempty"`
+}
+
+// PulsightInternalCoreDomainPerpsLevel defines model for pulsight_internal_core_domain_perps.Level.
+type PulsightInternalCoreDomainPerpsLevel struct {
+	// OrderSize The part of `size` that is orders left in the book. The rest is what market makers
+	// quote.
+	OrderSize *float32 `json:"order_size,omitempty"`
+	Price     *float32 `json:"price,omitempty"`
+	Size      *float32 `json:"size,omitempty"`
+
+	// TotalUsd The value of every level from the best price to this one.
+	TotalUsd *int `json:"total_usd,omitempty"`
+}
+
+// PulsightInternalCoreDomainPerpsLiquidationBucket defines model for pulsight_internal_core_domain_perps.LiquidationBucket.
+type PulsightInternalCoreDomainPerpsLiquidationBucket struct {
+	// Distance The far edge of the step, as a share of the mark price. Negative below it.
+	Distance  *float32 `json:"distance,omitempty"`
+	LongUsd   *int     `json:"long_usd,omitempty"`
+	Positions *int     `json:"positions,omitempty"`
+	Price     *float32 `json:"price"`
+	ShortUsd  *int     `json:"short_usd,omitempty"`
+}
+
+// PulsightInternalCoreDomainPerpsLiquidationGroup defines model for pulsight_internal_core_domain_perps.LiquidationGroup.
+type PulsightInternalCoreDomainPerpsLiquidationGroup string
+
+// PulsightInternalCoreDomainPerpsLiquidationMap defines model for pulsight_internal_core_domain_perps.LiquidationMap.
+type PulsightInternalCoreDomainPerpsLiquidationMap struct {
+	At      *string                                             `json:"at,omitempty"`
+	Buckets *[]PulsightInternalCoreDomainPerpsLiquidationBucket `json:"buckets,omitempty"`
+
+	// Group Whose positions are counted: `all`, `top100` or `tracked`.
+	Group     *PulsightInternalCoreDomainPerpsLiquidationGroup  `json:"group,omitempty"`
+	MarkPrice *float32                                          `json:"mark_price"`
+	Market    *string                                           `json:"market,omitempty"`
+	Moves     *[]PulsightInternalCoreDomainPerpsLiquidationMove `json:"moves,omitempty"`
+	Positions *int                                              `json:"positions,omitempty"`
+
+	// Side What the group holds on each side of this market.
+	Side *PulsightInternalCoreDomainPerpsSideShare `json:"side,omitempty"`
+
+	// Step The width of a bucket, as a share of the mark price.
+	Step  *float32                              `json:"step,omitempty"`
+	Venue *PulsightInternalCoreDomainPerpsVenue `json:"venue,omitempty"`
+
+	// WithoutPriceUsd The value of the positions whose liquidation price is not known, or that this
+	// market alone cannot close.
+	WithoutPriceUsd *int `json:"without_price_usd,omitempty"`
+}
+
+// PulsightInternalCoreDomainPerpsLiquidationMove defines model for pulsight_internal_core_domain_perps.LiquidationMove.
+type PulsightInternalCoreDomainPerpsLiquidationMove struct {
+	Move      *float32 `json:"move,omitempty"`
+	Positions *int     `json:"positions,omitempty"`
+	Price     *float32 `json:"price"`
+	ValueUsd  *int     `json:"value_usd,omitempty"`
+}
+
+// PulsightInternalCoreDomainPerpsMarket defines model for pulsight_internal_core_domain_perps.Market.
+type PulsightInternalCoreDomainPerpsMarket struct {
+	Change24h *float32                              `json:"change_24h"`
+	Class     *PulsightInternalCoreDomainPerpsClass `json:"class,omitempty"`
+
+	// FundingHourly The last hour's funding on `funding_venue`, the venue with the most open interest
+	// among those that have one.
+	FundingHourly         *float32                              `json:"funding_hourly"`
+	FundingVenue          *PulsightInternalCoreDomainPerpsVenue `json:"funding_venue,omitempty"`
+	Liquidated24hLongUsd  *int                                  `json:"liquidated_24h_long_usd,omitempty"`
+	Liquidated24hShortUsd *int                                  `json:"liquidated_24h_short_usd,omitempty"`
+	Liquidated24hUsd      *int                                  `json:"liquidated_24h_usd,omitempty"`
+	MarkPrice             *float32                              `json:"mark_price"`
+	MaxLeverage           *float32                              `json:"max_leverage"`
+	Name                  *string                               `json:"name,omitempty"`
+	OpenInterestUsd       *int                                  `json:"open_interest_usd"`
+
+	// PriceVenue The venue the price comes from: the one with an order book, else the one that
+	// trades the market most.
+	PriceVenue *PulsightInternalCoreDomainPerpsVenue     `json:"price_venue,omitempty"`
+	Side       *PulsightInternalCoreDomainPerpsSideShare `json:"side,omitempty"`
+	Symbol     *string                                   `json:"symbol,omitempty"`
+	Traders24h *int                                      `json:"traders_24h,omitempty"`
+
+	// Trend The mark price at the end of each of the last hours, oldest first.
+	Trend     *[]float32                              `json:"trend,omitempty"`
+	Venues    *[]PulsightInternalCoreDomainPerpsVenue `json:"venues,omitempty"`
+	Volume24h *PulsightInternalCoreDomainPerpsMoney   `json:"volume_24h,omitempty"`
+}
+
+// PulsightInternalCoreDomainPerpsMarketDetail defines model for pulsight_internal_core_domain_perps.MarketDetail.
+type PulsightInternalCoreDomainPerpsMarketDetail struct {
+	Activity *[]PulsightInternalCoreDomainPerpsActivity `json:"activity,omitempty"`
+	At       *string                                    `json:"at,omitempty"`
+
+	// ByVenue Every venue that lists the market, whichever one the request names.
+	ByVenue   *[]PulsightInternalCoreDomainPerpsVenueState `json:"by_venue,omitempty"`
+	Change24h *float32                                     `json:"change_24h"`
+	Class     *PulsightInternalCoreDomainPerpsClass        `json:"class,omitempty"`
+
+	// FundingHourly The last hour's funding on `funding_venue`, the venue with the most open interest
+	// among those that have one.
+	FundingHourly         *float32                              `json:"funding_hourly"`
+	FundingVenue          *PulsightInternalCoreDomainPerpsVenue `json:"funding_venue,omitempty"`
+	Liquidated24hLongUsd  *int                                  `json:"liquidated_24h_long_usd,omitempty"`
+	Liquidated24hShortUsd *int                                  `json:"liquidated_24h_short_usd,omitempty"`
+	Liquidated24hUsd      *int                                  `json:"liquidated_24h_usd,omitempty"`
+	MarkPrice             *float32                              `json:"mark_price"`
+	MaxLeverage           *float32                              `json:"max_leverage"`
+	Name                  *string                               `json:"name,omitempty"`
+	OpenInterestUsd       *int                                  `json:"open_interest_usd"`
+
+	// PriceVenue The venue the price comes from: the one with an order book, else the one that
+	// trades the market most.
+	PriceVenue *PulsightInternalCoreDomainPerpsVenue     `json:"price_venue,omitempty"`
+	Side       *PulsightInternalCoreDomainPerpsSideShare `json:"side,omitempty"`
+	Symbol     *string                                   `json:"symbol,omitempty"`
+	Traders24h *int                                      `json:"traders_24h,omitempty"`
+
+	// Trend The mark price at the end of each of the last hours, oldest first.
+	Trend     *[]float32                              `json:"trend,omitempty"`
+	Venue     *PulsightInternalCoreDomainPerpsVenue   `json:"venue,omitempty"`
+	Venues    *[]PulsightInternalCoreDomainPerpsVenue `json:"venues,omitempty"`
+	Volume24h *PulsightInternalCoreDomainPerpsMoney   `json:"volume_24h,omitempty"`
+}
+
+// PulsightInternalCoreDomainPerpsMarketPositioning defines model for pulsight_internal_core_domain_perps.MarketPositioning.
+type PulsightInternalCoreDomainPerpsMarketPositioning struct {
+	Class    *PulsightInternalCoreDomainPerpsClass     `json:"class,omitempty"`
+	Everyone *PulsightInternalCoreDomainPerpsSideShare `json:"everyone,omitempty"`
+	Market   *string                                   `json:"market,omitempty"`
+	Name     *string                                   `json:"name,omitempty"`
+	Top      *PulsightInternalCoreDomainPerpsSideShare `json:"top,omitempty"`
+
+	// Traders How many of the best traders hold it.
+	Traders *int `json:"traders,omitempty"`
+}
+
+// PulsightInternalCoreDomainPerpsMarketResult defines model for pulsight_internal_core_domain_perps.MarketResult.
+type PulsightInternalCoreDomainPerpsMarketResult struct {
+	Closed       *int                                    `json:"closed,omitempty"`
+	Liquidations *int                                    `json:"liquidations,omitempty"`
+	LongNet      *PulsightInternalCoreDomainPerpsMoney   `json:"long_net,omitempty"`
+	Market       *string                                 `json:"market,omitempty"`
+	Name         *string                                 `json:"name,omitempty"`
+	Net          *PulsightInternalCoreDomainPerpsMoney   `json:"net,omitempty"`
+	PeakLeverage *float32                                `json:"peak_leverage"`
+	ShortNet     *PulsightInternalCoreDomainPerpsMoney   `json:"short_net,omitempty"`
+	Venues       *[]PulsightInternalCoreDomainPerpsVenue `json:"venues,omitempty"`
+	Volume       *PulsightInternalCoreDomainPerpsMoney   `json:"volume,omitempty"`
+	WinRate      *float32                                `json:"win_rate"`
+	WinRateSol   *float32                                `json:"win_rate_sol"`
+	Won          *int                                    `json:"won,omitempty"`
+	WonSol       *int                                    `json:"won_sol,omitempty"`
+}
+
+// PulsightInternalCoreDomainPerpsMarketTrader defines model for pulsight_internal_core_domain_perps.MarketTrader.
+type PulsightInternalCoreDomainPerpsMarketTrader struct {
+	Closed *int `json:"closed,omitempty"`
+
+	// Held What the trader has open on this market now.
+	Held          *[]PulsightInternalCoreDomainPerpsHeldPosition `json:"held,omitempty"`
+	Label         *string                                        `json:"label,omitempty"`
+	LabelType     *string                                        `json:"label_type,omitempty"`
+	Liquidations  *int                                           `json:"liquidations,omitempty"`
+	LongNet       *PulsightInternalCoreDomainPerpsMoney          `json:"long_net,omitempty"`
+	Market        *string                                        `json:"market,omitempty"`
+	Name          *string                                        `json:"name,omitempty"`
+	Net           *PulsightInternalCoreDomainPerpsMoney          `json:"net,omitempty"`
+	PeakLeverage  *float32                                       `json:"peak_leverage"`
+	Rank          *int                                           `json:"rank,omitempty"`
+	ShortNet      *PulsightInternalCoreDomainPerpsMoney          `json:"short_net,omitempty"`
+	Venues        *[]PulsightInternalCoreDomainPerpsVenue        `json:"venues,omitempty"`
+	Volume        *PulsightInternalCoreDomainPerpsMoney          `json:"volume,omitempty"`
+	WalletAddress *string                                        `json:"wallet_address,omitempty"`
+	WinRate       *float32                                       `json:"win_rate"`
+	WinRateSol    *float32                                       `json:"win_rate_sol"`
+	Won           *int                                           `json:"won,omitempty"`
+	WonSol        *int                                           `json:"won_sol,omitempty"`
+}
+
+// PulsightInternalCoreDomainPerpsMarketTraders defines model for pulsight_internal_core_domain_perps.MarketTraders.
+type PulsightInternalCoreDomainPerpsMarketTraders struct {
+	Items  *[]PulsightInternalCoreDomainPerpsMarketTrader `json:"items,omitempty"`
+	Market *string                                        `json:"market,omitempty"`
+	Period *PulsightInternalCoreDomainPerpsPeriod         `json:"period,omitempty"`
+	Venue  *PulsightInternalCoreDomainPerpsVenue          `json:"venue,omitempty"`
+}
+
+// PulsightInternalCoreDomainPerpsMarketsPage defines model for pulsight_internal_core_domain_perps.MarketsPage.
+type PulsightInternalCoreDomainPerpsMarketsPage struct {
+	At      *string                                        `json:"at,omitempty"`
+	Items   *[]PulsightInternalCoreDomainPerpsMarket       `json:"items,omitempty"`
+	Summary *PulsightInternalCoreDomainPerpsMarketsSummary `json:"summary,omitempty"`
+	Venue   *PulsightInternalCoreDomainPerpsVenue          `json:"venue,omitempty"`
+}
+
+// PulsightInternalCoreDomainPerpsMarketsSummary defines model for pulsight_internal_core_domain_perps.MarketsSummary.
+type PulsightInternalCoreDomainPerpsMarketsSummary struct {
+	// ByVenue The volume of the last day by venue, largest first.
+	ByVenue               *[]PulsightInternalCoreDomainPerpsVenueVolume  `json:"by_venue,omitempty"`
+	HighestFunding        *PulsightInternalCoreDomainPerpsFundingExtreme `json:"highest_funding"`
+	Liquidated24hLongUsd  *int                                           `json:"liquidated_24h_long_usd,omitempty"`
+	Liquidated24hShortUsd *int                                           `json:"liquidated_24h_short_usd,omitempty"`
+	LowestFunding         *PulsightInternalCoreDomainPerpsFundingExtreme `json:"lowest_funding"`
+	Markets               *int                                           `json:"markets,omitempty"`
+	OpenInterestUsd       *int                                           `json:"open_interest_usd,omitempty"`
+	Side                  *PulsightInternalCoreDomainPerpsSideShare      `json:"side,omitempty"`
+	Traders24h            *int                                           `json:"traders_24h,omitempty"`
+	Venues                *int                                           `json:"venues,omitempty"`
+	Volume24h             *PulsightInternalCoreDomainPerpsMoney          `json:"volume_24h,omitempty"`
+}
+
+// PulsightInternalCoreDomainPerpsMoney defines model for pulsight_internal_core_domain_perps.Money.
+type PulsightInternalCoreDomainPerpsMoney struct {
+	Sol *int `json:"sol,omitempty"`
+	Usd *int `json:"usd,omitempty"`
+}
+
+// PulsightInternalCoreDomainPerpsOrder defines model for pulsight_internal_core_domain_perps.Order.
+type PulsightInternalCoreDomainPerpsOrder struct {
+	EntirePosition *bool `json:"entire_position,omitempty"`
+
+	// FilledSize How much of an order book's order traded. Null on the other venues.
+	FilledSize *float32 `json:"filled_size"`
+	Id         *string  `json:"id,omitempty"`
+
+	// Kind `market`, `limit`, `post_only`, `immediate_or_cancel`, `stop_loss` or
+	// `take_profit`.
+	Kind       *string  `json:"kind,omitempty"`
+	Label      *string  `json:"label,omitempty"`
+	LabelType  *string  `json:"label_type,omitempty"`
+	LimitPrice *float32 `json:"limit_price"`
+	Market     *string  `json:"market,omitempty"`
+	PlacedAt   *string  `json:"placed_at,omitempty"`
+
+	// Reason The venue's own word for the last change. Empty when it gives none.
+	Reason     *string `json:"reason,omitempty"`
+	ReduceOnly *bool   `json:"reduce_only,omitempty"`
+
+	// Side `buy` or `sell`. Empty when the venue does not say.
+	Side      *string  `json:"side,omitempty"`
+	Signature *string  `json:"signature,omitempty"`
+	Size      *float32 `json:"size"`
+
+	// SizePercent The share of the position it closes, for an order sized that way.
+	SizePercent  *int                                       `json:"size_percent"`
+	State        *PulsightInternalCoreDomainPerpsOrderState `json:"state,omitempty"`
+	TriggerPrice *float32                                   `json:"trigger_price"`
+
+	// UpdatedAt When it last changed or traded.
+	UpdatedAt *string `json:"updated_at,omitempty"`
+
+	// ValueUsd The size at the order's own price. Null when it has none.
+	ValueUsd      *int                                  `json:"value_usd"`
+	Venue         *PulsightInternalCoreDomainPerpsVenue `json:"venue,omitempty"`
+	WalletAddress *string                               `json:"wallet_address,omitempty"`
+}
+
+// PulsightInternalCoreDomainPerpsOrderPage defines model for pulsight_internal_core_domain_perps.OrderPage.
+type PulsightInternalCoreDomainPerpsOrderPage struct {
+	Items *[]PulsightInternalCoreDomainPerpsOrder `json:"items,omitempty"`
+
+	// NextBefore The `before` of the next page. Null on the last one.
+	NextBefore *int `json:"next_before"`
+}
+
+// PulsightInternalCoreDomainPerpsOrderState defines model for pulsight_internal_core_domain_perps.OrderState.
+type PulsightInternalCoreDomainPerpsOrderState string
+
+// PulsightInternalCoreDomainPerpsOverview defines model for pulsight_internal_core_domain_perps.Overview.
+type PulsightInternalCoreDomainPerpsOverview struct {
+	FeesUsd *int `json:"fees_usd,omitempty"`
+
+	// From The start of the first point, in Unix seconds. `to` is the end of the last one.
+	From               *int `json:"from,omitempty"`
+	LiquidatedLongUsd  *int `json:"liquidated_long_usd,omitempty"`
+	LiquidatedShortUsd *int `json:"liquidated_short_usd,omitempty"`
+
+	// Markets How many markets are listed. One listed on several venues counts once.
+	Markets *int `json:"markets,omitempty"`
+
+	// OpenInterestUsd What was open at the end of the period.
+	OpenInterestUsd *int                                   `json:"open_interest_usd,omitempty"`
+	Period          *PulsightInternalCoreDomainPerpsPeriod `json:"period,omitempty"`
+
+	// Previous The same length of time just before. Null for all time, and while the data does
+	// not reach back that far.
+	Previous *PulsightInternalCoreDomainPerpsOverviewFigures `json:"previous"`
+
+	// Side Which side the traders are on now.
+	Side *PulsightInternalCoreDomainPerpsSideShare `json:"side,omitempty"`
+
+	// StepSeconds The length of a point.
+	StepSeconds *int `json:"step_seconds,omitempty"`
+	To          *int `json:"to,omitempty"`
+
+	// Traders Wallets with a trade over the period.
+	Traders *int                                            `json:"traders,omitempty"`
+	Venues  *[]PulsightInternalCoreDomainPerpsVenueOverview `json:"venues,omitempty"`
+	Volume  *PulsightInternalCoreDomainPerpsMoney           `json:"volume,omitempty"`
+}
+
+// PulsightInternalCoreDomainPerpsOverviewFigures defines model for pulsight_internal_core_domain_perps.OverviewFigures.
+type PulsightInternalCoreDomainPerpsOverviewFigures struct {
+	FeesUsd            *int `json:"fees_usd,omitempty"`
+	LiquidatedLongUsd  *int `json:"liquidated_long_usd,omitempty"`
+	LiquidatedShortUsd *int `json:"liquidated_short_usd,omitempty"`
+
+	// OpenInterestUsd What was open at the end of the period.
+	OpenInterestUsd *int `json:"open_interest_usd,omitempty"`
+
+	// Traders Wallets with a trade over the period.
+	Traders *int                                  `json:"traders,omitempty"`
+	Volume  *PulsightInternalCoreDomainPerpsMoney `json:"volume,omitempty"`
+}
+
+// PulsightInternalCoreDomainPerpsOverviewPoint defines model for pulsight_internal_core_domain_perps.OverviewPoint.
+type PulsightInternalCoreDomainPerpsOverviewPoint struct {
+	LiquidatedLongUsd  *int `json:"liquidated_long_usd,omitempty"`
+	LiquidatedShortUsd *int `json:"liquidated_short_usd,omitempty"`
+
+	// OpenInterestUsd What is open at the end of the step. Null before the first one on record.
+	OpenInterestUsd *int `json:"open_interest_usd"`
+
+	// Time When the step starts, in Unix seconds.
+	Time      *int `json:"time,omitempty"`
+	VolumeUsd *int `json:"volume_usd,omitempty"`
+}
+
+// PulsightInternalCoreDomainPerpsPeriod defines model for pulsight_internal_core_domain_perps.Period.
+type PulsightInternalCoreDomainPerpsPeriod string
+
+// PulsightInternalCoreDomainPerpsPnlDay defines model for pulsight_internal_core_domain_perps.PnlDay.
+type PulsightInternalCoreDomainPerpsPnlDay struct {
+	Closed *int                                  `json:"closed,omitempty"`
+	Day    *string                               `json:"day,omitempty"`
+	Net    *PulsightInternalCoreDomainPerpsMoney `json:"net,omitempty"`
+	Volume *PulsightInternalCoreDomainPerpsMoney `json:"volume,omitempty"`
+	Won    *int                                  `json:"won,omitempty"`
+	WonSol *int                                  `json:"won_sol,omitempty"`
+}
+
+// PulsightInternalCoreDomainPerpsPnlPoint defines model for pulsight_internal_core_domain_perps.PnlPoint.
+type PulsightInternalCoreDomainPerpsPnlPoint struct {
+	At  *string                               `json:"at,omitempty"`
+	Net *PulsightInternalCoreDomainPerpsMoney `json:"net,omitempty"`
+}
+
+// PulsightInternalCoreDomainPerpsPnlSeries defines model for pulsight_internal_core_domain_perps.PnlSeries.
+type PulsightInternalCoreDomainPerpsPnlSeries struct {
+	Days   *[]PulsightInternalCoreDomainPerpsPnlDay   `json:"days,omitempty"`
+	Period *PulsightInternalCoreDomainPerpsPeriod     `json:"period,omitempty"`
+	Points *[]PulsightInternalCoreDomainPerpsPnlPoint `json:"points,omitempty"`
+
+	// Step `hour` or `day`.
+	Step  *string                               `json:"step,omitempty"`
+	Venue *PulsightInternalCoreDomainPerpsVenue `json:"venue,omitempty"`
+}
+
+// PulsightInternalCoreDomainPerpsPosition defines model for pulsight_internal_core_domain_perps.Position.
+type PulsightInternalCoreDomainPerpsPosition struct {
+	CostUsd    *int     `json:"cost_usd,omitempty"`
+	EntryPrice *float32 `json:"entry_price"`
+	FeesUsd    *int     `json:"fees_usd,omitempty"`
+	FundingUsd *int     `json:"funding_usd,omitempty"`
+	Id         *string  `json:"id,omitempty"`
+	Label      *string  `json:"label,omitempty"`
+	LabelType  *string  `json:"label_type,omitempty"`
+
+	// Leverage The account's leverage when `shared_margin` is true.
+	Leverage *float32 `json:"leverage"`
+
+	// LiquidationDistance How far the mark price is from `liquidation_price`, as a share of the mark price.
+	LiquidationDistance *float32 `json:"liquidation_distance"`
+
+	// LiquidationPrice The mark price that would close the position by force, every other market held
+	// still. Null when it is not known, or when this market alone cannot close it.
+	LiquidationPrice *float32 `json:"liquidation_price"`
+
+	// MarginUsd What backs the position, or the whole account when `shared_margin` is true.
+	MarginUsd *int     `json:"margin_usd"`
+	MarkPrice *float32 `json:"mark_price"`
+	Market    *string  `json:"market,omitempty"`
+
+	// OpenedAt Null for a position opened before the first trade on record.
+	OpenedAt     *string                              `json:"opened_at"`
+	RealizedUsd  *int                                 `json:"realized_usd,omitempty"`
+	SharedMargin *bool                                `json:"shared_margin,omitempty"`
+	Side         *PulsightInternalCoreDomainPerpsSide `json:"side,omitempty"`
+
+	// Size In units of the market's asset.
+	Size *float32 `json:"size,omitempty"`
+
+	// StopPrice The nearest stop loss waiting. Only a trader's own list states it, and
+	// `take_profit_price` with it.
+	StopPrice       *float32 `json:"stop_price"`
+	TakeProfitPrice *float32 `json:"take_profit_price"`
+	UnrealizedUsd   *int     `json:"unrealized_usd"`
+	UpdatedAt       *string  `json:"updated_at,omitempty"`
+
+	// ValueUsd The size at the mark price, or at its cost when no mark price is known.
+	ValueUsd *int                                  `json:"value_usd,omitempty"`
+	Venue    *PulsightInternalCoreDomainPerpsVenue `json:"venue,omitempty"`
+
+	// WalletAddress Empty while the owner of the account is not known.
+	WalletAddress *string `json:"wallet_address,omitempty"`
+}
+
+// PulsightInternalCoreDomainPerpsPositionPage defines model for pulsight_internal_core_domain_perps.PositionPage.
+type PulsightInternalCoreDomainPerpsPositionPage struct {
+	At     *string                                    `json:"at,omitempty"`
+	Items  *[]PulsightInternalCoreDomainPerpsPosition `json:"items,omitempty"`
+	Market *string                                    `json:"market,omitempty"`
+	Side   *PulsightInternalCoreDomainPerpsSideShare  `json:"side,omitempty"`
+	Total  *int                                       `json:"total,omitempty"`
+	Venue  *PulsightInternalCoreDomainPerpsVenue      `json:"venue,omitempty"`
+}
+
+// PulsightInternalCoreDomainPerpsPositioning defines model for pulsight_internal_core_domain_perps.Positioning.
+type PulsightInternalCoreDomainPerpsPositioning struct {
+	At       *string                                             `json:"at,omitempty"`
+	Everyone *PulsightInternalCoreDomainPerpsSideShare           `json:"everyone,omitempty"`
+	Holding  *int                                                `json:"holding,omitempty"`
+	Markets  *[]PulsightInternalCoreDomainPerpsMarketPositioning `json:"markets,omitempty"`
+	Period   *PulsightInternalCoreDomainPerpsPeriod              `json:"period,omitempty"`
+	Top      *PulsightInternalCoreDomainPerpsSideShare           `json:"top,omitempty"`
+
+	// Traders How many traders were read. `holding` counts those with an open position.
+	Traders *int                                  `json:"traders,omitempty"`
+	Venue   *PulsightInternalCoreDomainPerpsVenue `json:"venue,omitempty"`
+}
+
+// PulsightInternalCoreDomainPerpsPriceKind defines model for pulsight_internal_core_domain_perps.PriceKind.
+type PulsightInternalCoreDomainPerpsPriceKind string
+
+// PulsightInternalCoreDomainPerpsQuotes defines model for pulsight_internal_core_domain_perps.Quotes.
+type PulsightInternalCoreDomainPerpsQuotes struct {
+	// BestPriceShare The share of the quoted sides that were the book's best price.
+	BestPriceShare *float32 `json:"best_price_share,omitempty"`
+	DepthUsd       *int     `json:"depth_usd,omitempty"`
+
+	// Minutes Minutes with a quote in the book, counted once per market.
+	Minutes   *int     `json:"minutes,omitempty"`
+	SpreadBps *float32 `json:"spread_bps,omitempty"`
+}
+
+// PulsightInternalCoreDomainPerpsRates defines model for pulsight_internal_core_domain_perps.Rates.
+type PulsightInternalCoreDomainPerpsRates struct {
+	// BorrowLong What the longs pay the pool. `borrow_short` is what the shorts pay it.
+	BorrowLong  *float32 `json:"borrow_long"`
+	BorrowShort *float32 `json:"borrow_short"`
+
+	// Funding What passes between longs and shorts. Positive when the longs pay the shorts.
+	Funding *float32 `json:"funding"`
+}
+
+// PulsightInternalCoreDomainPerpsReturnCounts defines model for pulsight_internal_core_domain_perps.ReturnCounts.
+type PulsightInternalCoreDomainPerpsReturnCounts struct {
+	Gain0To25   *int `json:"gain_0_to_25,omitempty"`
+	Gain25To100 *int `json:"gain_25_to_100,omitempty"`
+
+	// GainOver100 Positions that made more than their margin.
+	GainOver100 *int `json:"gain_over_100,omitempty"`
+
+	// Loss0To25 Positions that lost up to a quarter of their margin, or ended level.
+	Loss0To25  *int                                   `json:"loss_0_to_25,omitempty"`
+	LossOver25 *int                                   `json:"loss_over_25,omitempty"`
+	Period     *PulsightInternalCoreDomainPerpsPeriod `json:"period,omitempty"`
+
+	// Venue Empty for all venues together.
+	Venue *PulsightInternalCoreDomainPerpsVenue `json:"venue,omitempty"`
+}
+
+// PulsightInternalCoreDomainPerpsScope defines model for pulsight_internal_core_domain_perps.Scope.
+type PulsightInternalCoreDomainPerpsScope string
+
+// PulsightInternalCoreDomainPerpsSide defines model for pulsight_internal_core_domain_perps.Side.
+type PulsightInternalCoreDomainPerpsSide string
+
+// PulsightInternalCoreDomainPerpsSideShare defines model for pulsight_internal_core_domain_perps.SideShare.
+type PulsightInternalCoreDomainPerpsSideShare struct {
+	// LongShare The long side's share of both. Null when nothing is held.
+	LongShare *float32 `json:"long_share"`
+	LongUsd   *int     `json:"long_usd,omitempty"`
+	ShortUsd  *int     `json:"short_usd,omitempty"`
+}
+
+// PulsightInternalCoreDomainPerpsTag defines model for pulsight_internal_core_domain_perps.Tag.
+type PulsightInternalCoreDomainPerpsTag string
+
+// PulsightInternalCoreDomainPerpsTrade defines model for pulsight_internal_core_domain_perps.Trade.
+type PulsightInternalCoreDomainPerpsTrade struct {
+	Action *PulsightInternalCoreDomainPerpsAction `json:"action,omitempty"`
+	At     *string                                `json:"at,omitempty"`
+	Cause  *PulsightInternalCoreDomainPerpsCause  `json:"cause,omitempty"`
+	Fees   *PulsightInternalCoreDomainPerpsMoney  `json:"fees,omitempty"`
+
+	// FilledAs The trader's part in the trade: `taker`, `maker`, `quoter` (a market maker's
+	// quote) or `matched` (the venue moved the position itself).
+	FilledAs  *PulsightInternalCoreDomainPerpsTradeFilledAs `json:"filled_as,omitempty"`
+	Id        *string                                       `json:"id,omitempty"`
+	Label     *string                                       `json:"label,omitempty"`
+	LabelType *string                                       `json:"label_type,omitempty"`
+
+	// Leverage What the position uses after the trade or, once closed, what it used until then.
+	Leverage  *float32 `json:"leverage"`
+	MarginUsd *int     `json:"margin_usd"`
+	Market    *string  `json:"market,omitempty"`
+	Price     *float32 `json:"price"`
+
+	// Realized The result before fees and funding. Null when nothing was closed, or when the cost
+	// of what was closed is not known.
+	Realized *PulsightInternalCoreDomainPerpsMoney `json:"realized"`
+
+	// Return What was realized, less the fees, over the margin behind the part closed. Null
+	// when its cost or its leverage is not known.
+	Return *float32 `json:"return"`
+
+	// Side The side of the position the trade moved.
+	Side *PulsightInternalCoreDomainPerpsSide `json:"side,omitempty"`
+
+	// Signature Empty when the transaction is not on record.
+	Signature *string  `json:"signature,omitempty"`
+	Size      *float32 `json:"size,omitempty"`
+
+	// Value The size at the price traded.
+	Value         *PulsightInternalCoreDomainPerpsMoney `json:"value,omitempty"`
+	Venue         *PulsightInternalCoreDomainPerpsVenue `json:"venue,omitempty"`
+	WalletAddress *string                               `json:"wallet_address,omitempty"`
+}
+
+// PulsightInternalCoreDomainPerpsTradeFilledAs The trader's part in the trade: `taker`, `maker`, `quoter` (a market maker's
+// quote) or `matched` (the venue moved the position itself).
+type PulsightInternalCoreDomainPerpsTradeFilledAs string
+
+// PulsightInternalCoreDomainPerpsTradePage defines model for pulsight_internal_core_domain_perps.TradePage.
+type PulsightInternalCoreDomainPerpsTradePage struct {
+	Items *[]PulsightInternalCoreDomainPerpsTrade `json:"items,omitempty"`
+
+	// NextBefore The `before` of the next page. Null on the last one.
+	NextBefore *int `json:"next_before"`
+}
+
+// PulsightInternalCoreDomainPerpsTraderMarkets defines model for pulsight_internal_core_domain_perps.TraderMarkets.
+type PulsightInternalCoreDomainPerpsTraderMarkets struct {
+	// Best The position closed over the period with the highest net result in dollars, and in
+	// `worst` the lowest. Null when none was closed.
+	Best *PulsightInternalCoreDomainPerpsExtreme `json:"best"`
+
+	// BestSol The same two, counted in SOL.
+	BestSol  *PulsightInternalCoreDomainPerpsExtreme        `json:"best_sol"`
+	Items    *[]PulsightInternalCoreDomainPerpsMarketResult `json:"items,omitempty"`
+	Period   *PulsightInternalCoreDomainPerpsPeriod         `json:"period,omitempty"`
+	Venue    *PulsightInternalCoreDomainPerpsVenue          `json:"venue,omitempty"`
+	Worst    *PulsightInternalCoreDomainPerpsExtreme        `json:"worst"`
+	WorstSol *PulsightInternalCoreDomainPerpsExtreme        `json:"worst_sol"`
+}
+
+// PulsightInternalCoreDomainPerpsTraderPage defines model for pulsight_internal_core_domain_perps.TraderPage.
+type PulsightInternalCoreDomainPerpsTraderPage struct {
+	ComputedAt *string                                   `json:"computed_at"`
+	Figures    *[]PulsightInternalCoreDomainPerpsFigures `json:"figures,omitempty"`
+	Held       *PulsightInternalCoreDomainPerpsHeld      `json:"held,omitempty"`
+
+	// HeldTags The tags of the positions open now. Those of each period are in `figures`.
+	HeldTags  *[]PulsightInternalCoreDomainPerpsTag `json:"held_tags,omitempty"`
+	Label     *string                               `json:"label,omitempty"`
+	LabelType *string                               `json:"label_type,omitempty"`
+
+	// Returns One entry for each period and venue with a closed position.
+	Returns *[]PulsightInternalCoreDomainPerpsReturnCounts `json:"returns,omitempty"`
+
+	// Traded False for a wallet with no perpetual trade on record.
+	Traded        *bool   `json:"traded,omitempty"`
+	WalletAddress *string `json:"wallet_address,omitempty"`
+}
+
+// PulsightInternalCoreDomainPerpsTraderPositions defines model for pulsight_internal_core_domain_perps.TraderPositions.
+type PulsightInternalCoreDomainPerpsTraderPositions struct {
+	// At When the positions were read.
+	At    *string                                    `json:"at,omitempty"`
+	Held  *PulsightInternalCoreDomainPerpsHeld       `json:"held,omitempty"`
+	Items *[]PulsightInternalCoreDomainPerpsPosition `json:"items,omitempty"`
+}
+
+// PulsightInternalCoreDomainPerpsUnit defines model for pulsight_internal_core_domain_perps.Unit.
+type PulsightInternalCoreDomainPerpsUnit string
+
+// PulsightInternalCoreDomainPerpsVenue defines model for pulsight_internal_core_domain_perps.Venue.
+type PulsightInternalCoreDomainPerpsVenue string
+
+// PulsightInternalCoreDomainPerpsVenueOverview defines model for pulsight_internal_core_domain_perps.VenueOverview.
+type PulsightInternalCoreDomainPerpsVenueOverview struct {
+	FeesUsd            *int `json:"fees_usd,omitempty"`
+	LiquidatedLongUsd  *int `json:"liquidated_long_usd,omitempty"`
+	LiquidatedShortUsd *int `json:"liquidated_short_usd,omitempty"`
+
+	// Markets How many markets the venue lists.
+	Markets *int `json:"markets,omitempty"`
+
+	// OpenInterestUsd What was open at the end of the period.
+	OpenInterestUsd *int `json:"open_interest_usd,omitempty"`
+
+	// Points One entry per step, oldest first.
+	Points   *[]PulsightInternalCoreDomainPerpsOverviewPoint `json:"points,omitempty"`
+	Previous *PulsightInternalCoreDomainPerpsOverviewFigures `json:"previous"`
+
+	// Side Which side its traders are on now.
+	Side *PulsightInternalCoreDomainPerpsSideShare `json:"side,omitempty"`
+
+	// Traders Wallets with a trade over the period.
+	Traders *int                                  `json:"traders,omitempty"`
+	Venue   *PulsightInternalCoreDomainPerpsVenue `json:"venue,omitempty"`
+	Volume  *PulsightInternalCoreDomainPerpsMoney `json:"volume,omitempty"`
+}
+
+// PulsightInternalCoreDomainPerpsVenueState defines model for pulsight_internal_core_domain_perps.VenueState.
+type PulsightInternalCoreDomainPerpsVenueState struct {
+	HasBook     *bool    `json:"has_book,omitempty"`
+	IndexPrice  *float32 `json:"index_price"`
+	MarkPrice   *float32 `json:"mark_price"`
+	MarkedAt    *string  `json:"marked_at"`
+	MaxLeverage *float32 `json:"max_leverage"`
+
+	// OpenInterestUsd Null when the venue does not state it. An order book counts one side, which the
+	// other equals; a pool adds both.
+	OpenInterestUsd *int `json:"open_interest_usd"`
+
+	// Rates The rates of the last hour.
+	Rates *PulsightInternalCoreDomainPerpsRates `json:"rates,omitempty"`
+
+	// Side What traders hold on each side. On an order book, market makers are left out.
+	Side      *PulsightInternalCoreDomainPerpsSideShare `json:"side,omitempty"`
+	Venue     *PulsightInternalCoreDomainPerpsVenue     `json:"venue,omitempty"`
+	Volume24h *PulsightInternalCoreDomainPerpsMoney     `json:"volume_24h,omitempty"`
+}
+
+// PulsightInternalCoreDomainPerpsVenueVolume defines model for pulsight_internal_core_domain_perps.VenueVolume.
+type PulsightInternalCoreDomainPerpsVenueVolume struct {
+	Venue     *PulsightInternalCoreDomainPerpsVenue `json:"venue,omitempty"`
+	Volume24h *PulsightInternalCoreDomainPerpsMoney `json:"volume_24h,omitempty"`
+}
+
+// PulsightInternalCoreDomainPerpsWindow defines model for pulsight_internal_core_domain_perps.Window.
+type PulsightInternalCoreDomainPerpsWindow string
+
 // PulsightInternalCoreDomainStrategyComparisonOp defines model for pulsight_internal_core_domain_strategy.ComparisonOp.
 type PulsightInternalCoreDomainStrategyComparisonOp string
 
@@ -5864,6 +8544,639 @@ type GetOhlcvParams struct {
 	RemoveOutliers *bool `form:"removeOutliers,omitempty" json:"removeOutliers,omitempty"`
 }
 
+// GetPerpsFeedParams defines parameters for GetPerpsFeed.
+type GetPerpsFeedParams struct {
+	// Venue One venue; all of them together when absent
+	Venue *GetPerpsFeedParamsVenue `form:"venue,omitempty" json:"venue,omitempty"`
+
+	// Market One market, by its symbol (SOL)
+	Market *string `form:"market,omitempty" json:"market,omitempty"`
+
+	// Side Side of the position the trade moved
+	Side *GetPerpsFeedParamsSide `form:"side,omitempty" json:"side,omitempty"`
+
+	// Action Only the trades that did one of these to their position (repeatable or comma-separated)
+	Action *[]GetPerpsFeedParamsAction `form:"action,omitempty" json:"action,omitempty"`
+
+	// MinUsd Smallest trade, in dollars
+	MinUsd *float32 `form:"min_usd,omitempty" json:"min_usd,omitempty"`
+
+	// Scope known keeps the wallets that carry a public label
+	Scope *GetPerpsFeedParamsScope `form:"scope,omitempty" json:"scope,omitempty"`
+
+	// TrackedOnly Only the caller's tracked wallets (authenticated only)
+	TrackedOnly *bool `form:"tracked_only,omitempty" json:"tracked_only,omitempty"`
+
+	// Limit Trades of each list, at most 100
+	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
+}
+
+// GetPerpsFeedParamsVenue defines parameters for GetPerpsFeed.
+type GetPerpsFeedParamsVenue string
+
+// GetPerpsFeedParamsSide defines parameters for GetPerpsFeed.
+type GetPerpsFeedParamsSide string
+
+// GetPerpsFeedParamsAction defines parameters for GetPerpsFeed.
+type GetPerpsFeedParamsAction string
+
+// GetPerpsFeedParamsScope defines parameters for GetPerpsFeed.
+type GetPerpsFeedParamsScope string
+
+// GetPerpsMarketsParams defines parameters for GetPerpsMarkets.
+type GetPerpsMarketsParams struct {
+	// Venue One venue; all of them together when absent
+	Venue *GetPerpsMarketsParamsVenue `form:"venue,omitempty" json:"venue,omitempty"`
+}
+
+// GetPerpsMarketsParamsVenue defines parameters for GetPerpsMarkets.
+type GetPerpsMarketsParamsVenue string
+
+// GetPerpsMarketsBySymbolParams defines parameters for GetPerpsMarketsBySymbol.
+type GetPerpsMarketsBySymbolParams struct {
+	// Venue One venue; all of them together when absent
+	Venue *GetPerpsMarketsBySymbolParamsVenue `form:"venue,omitempty" json:"venue,omitempty"`
+}
+
+// GetPerpsMarketsBySymbolParamsVenue defines parameters for GetPerpsMarketsBySymbol.
+type GetPerpsMarketsBySymbolParamsVenue string
+
+// GetPerpsMarketsBySymbolCandlesParams defines parameters for GetPerpsMarketsBySymbolCandles.
+type GetPerpsMarketsBySymbolCandlesParams struct {
+	// Interval Length of a candle
+	Interval *GetPerpsMarketsBySymbolCandlesParamsInterval `form:"interval,omitempty" json:"interval,omitempty"`
+
+	// Venue One venue; all of them together when absent
+	Venue *GetPerpsMarketsBySymbolCandlesParamsVenue `form:"venue,omitempty" json:"venue,omitempty"`
+
+	// Price Price charted: the mark positions are valued at, the price of the trades, or the index the venue follows
+	Price *GetPerpsMarketsBySymbolCandlesParamsPrice `form:"price,omitempty" json:"price,omitempty"`
+
+	// PriceVenue Venue whose price is charted; the one whose mark the market shows when absent
+	PriceVenue *GetPerpsMarketsBySymbolCandlesParamsPriceVenue `form:"price_venue,omitempty" json:"price_venue,omitempty"`
+
+	// From Only candles that start at or after this time, Unix seconds
+	From *int `form:"from,omitempty" json:"from,omitempty"`
+
+	// To Only candles that start before this time, Unix seconds; now when absent
+	To *int `form:"to,omitempty" json:"to,omitempty"`
+
+	// Limit Most candles returned, at most 1500: the run goes back that many intervals; 500 when `from` is absent too, 1500 otherwise
+	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
+}
+
+// GetPerpsMarketsBySymbolCandlesParamsInterval defines parameters for GetPerpsMarketsBySymbolCandles.
+type GetPerpsMarketsBySymbolCandlesParamsInterval string
+
+// GetPerpsMarketsBySymbolCandlesParamsVenue defines parameters for GetPerpsMarketsBySymbolCandles.
+type GetPerpsMarketsBySymbolCandlesParamsVenue string
+
+// GetPerpsMarketsBySymbolCandlesParamsPrice defines parameters for GetPerpsMarketsBySymbolCandles.
+type GetPerpsMarketsBySymbolCandlesParamsPrice string
+
+// GetPerpsMarketsBySymbolCandlesParamsPriceVenue defines parameters for GetPerpsMarketsBySymbolCandles.
+type GetPerpsMarketsBySymbolCandlesParamsPriceVenue string
+
+// GetPerpsMarketsBySymbolFundingParams defines parameters for GetPerpsMarketsBySymbolFunding.
+type GetPerpsMarketsBySymbolFundingParams struct {
+	// Venue One venue; all of them when absent
+	Venue *GetPerpsMarketsBySymbolFundingParamsVenue `form:"venue,omitempty" json:"venue,omitempty"`
+
+	// Hours Hours to go back, at most 720
+	Hours *int `form:"hours,omitempty" json:"hours,omitempty"`
+}
+
+// GetPerpsMarketsBySymbolFundingParamsVenue defines parameters for GetPerpsMarketsBySymbolFunding.
+type GetPerpsMarketsBySymbolFundingParamsVenue string
+
+// GetPerpsMarketsBySymbolLiquidationMapParams defines parameters for GetPerpsMarketsBySymbolLiquidationMap.
+type GetPerpsMarketsBySymbolLiquidationMapParams struct {
+	// Venue One venue; all of them together when absent
+	Venue *GetPerpsMarketsBySymbolLiquidationMapParamsVenue `form:"venue,omitempty" json:"venue,omitempty"`
+
+	// Group Whose positions: everyone's, or those of the 100 traders with the best net PnL of `period`
+	Group *GetPerpsMarketsBySymbolLiquidationMapParamsGroup `form:"group,omitempty" json:"group,omitempty"`
+
+	// Period Period the 100 are ranked over
+	Period *GetPerpsMarketsBySymbolLiquidationMapParamsPeriod `form:"period,omitempty" json:"period,omitempty"`
+
+	// TrackedOnly Only the positions of the caller's tracked wallets (authenticated only), whatever `group`
+	TrackedOnly *bool `form:"tracked_only,omitempty" json:"tracked_only,omitempty"`
+}
+
+// GetPerpsMarketsBySymbolLiquidationMapParamsVenue defines parameters for GetPerpsMarketsBySymbolLiquidationMap.
+type GetPerpsMarketsBySymbolLiquidationMapParamsVenue string
+
+// GetPerpsMarketsBySymbolLiquidationMapParamsGroup defines parameters for GetPerpsMarketsBySymbolLiquidationMap.
+type GetPerpsMarketsBySymbolLiquidationMapParamsGroup string
+
+// GetPerpsMarketsBySymbolLiquidationMapParamsPeriod defines parameters for GetPerpsMarketsBySymbolLiquidationMap.
+type GetPerpsMarketsBySymbolLiquidationMapParamsPeriod string
+
+// GetPerpsMarketsBySymbolLiquidationsParams defines parameters for GetPerpsMarketsBySymbolLiquidations.
+type GetPerpsMarketsBySymbolLiquidationsParams struct {
+	// Venue One venue; all of them together when absent
+	Venue *GetPerpsMarketsBySymbolLiquidationsParamsVenue `form:"venue,omitempty" json:"venue,omitempty"`
+
+	// Side Side of the position closed
+	Side *GetPerpsMarketsBySymbolLiquidationsParamsSide `form:"side,omitempty" json:"side,omitempty"`
+
+	// MinUsd Smallest liquidation, in dollars; the list then goes back 30 days
+	MinUsd *float32 `form:"min_usd,omitempty" json:"min_usd,omitempty"`
+
+	// Scope known keeps the wallets that carry a public label
+	Scope *GetPerpsMarketsBySymbolLiquidationsParamsScope `form:"scope,omitempty" json:"scope,omitempty"`
+
+	// TrackedOnly Only the caller's tracked wallets (authenticated only)
+	TrackedOnly *bool `form:"tracked_only,omitempty" json:"tracked_only,omitempty"`
+
+	// Before Only liquidations before this time, Unix milliseconds
+	Before *int `form:"before,omitempty" json:"before,omitempty"`
+
+	// Limit Page size, at most 200; a page never ends inside a millisecond and can hold a few more
+	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
+}
+
+// GetPerpsMarketsBySymbolLiquidationsParamsVenue defines parameters for GetPerpsMarketsBySymbolLiquidations.
+type GetPerpsMarketsBySymbolLiquidationsParamsVenue string
+
+// GetPerpsMarketsBySymbolLiquidationsParamsSide defines parameters for GetPerpsMarketsBySymbolLiquidations.
+type GetPerpsMarketsBySymbolLiquidationsParamsSide string
+
+// GetPerpsMarketsBySymbolLiquidationsParamsScope defines parameters for GetPerpsMarketsBySymbolLiquidations.
+type GetPerpsMarketsBySymbolLiquidationsParamsScope string
+
+// GetPerpsMarketsBySymbolOrdersParams defines parameters for GetPerpsMarketsBySymbolOrders.
+type GetPerpsMarketsBySymbolOrdersParams struct {
+	// Venue One venue; all of them together when absent
+	Venue *GetPerpsMarketsBySymbolOrdersParamsVenue `form:"venue,omitempty" json:"venue,omitempty"`
+
+	// Side long keeps the buy orders, short the sell orders
+	Side *GetPerpsMarketsBySymbolOrdersParamsSide `form:"side,omitempty" json:"side,omitempty"`
+
+	// Before Only orders placed before this time, Unix milliseconds
+	Before *int `form:"before,omitempty" json:"before,omitempty"`
+
+	// Limit Page size, at most 200; a page never ends inside a millisecond and can hold a few more
+	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
+}
+
+// GetPerpsMarketsBySymbolOrdersParamsVenue defines parameters for GetPerpsMarketsBySymbolOrders.
+type GetPerpsMarketsBySymbolOrdersParamsVenue string
+
+// GetPerpsMarketsBySymbolOrdersParamsSide defines parameters for GetPerpsMarketsBySymbolOrders.
+type GetPerpsMarketsBySymbolOrdersParamsSide string
+
+// GetPerpsMarketsBySymbolPositionsParams defines parameters for GetPerpsMarketsBySymbolPositions.
+type GetPerpsMarketsBySymbolPositionsParams struct {
+	// Venue One venue; all of them together when absent
+	Venue *GetPerpsMarketsBySymbolPositionsParamsVenue `form:"venue,omitempty" json:"venue,omitempty"`
+
+	// Side Side of the position
+	Side *GetPerpsMarketsBySymbolPositionsParamsSide `form:"side,omitempty" json:"side,omitempty"`
+
+	// Sort Figure the positions are ordered on
+	Sort *GetPerpsMarketsBySymbolPositionsParamsSort `form:"sort,omitempty" json:"sort,omitempty"`
+
+	// Order Order; the nearest liquidation comes first when it is absent, the largest figure otherwise
+	Order *GetPerpsMarketsBySymbolPositionsParamsOrder `form:"order,omitempty" json:"order,omitempty"`
+
+	// Limit Page size, at most 200
+	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// Offset Rows to skip
+	Offset *int `form:"offset,omitempty" json:"offset,omitempty"`
+}
+
+// GetPerpsMarketsBySymbolPositionsParamsVenue defines parameters for GetPerpsMarketsBySymbolPositions.
+type GetPerpsMarketsBySymbolPositionsParamsVenue string
+
+// GetPerpsMarketsBySymbolPositionsParamsSide defines parameters for GetPerpsMarketsBySymbolPositions.
+type GetPerpsMarketsBySymbolPositionsParamsSide string
+
+// GetPerpsMarketsBySymbolPositionsParamsSort defines parameters for GetPerpsMarketsBySymbolPositions.
+type GetPerpsMarketsBySymbolPositionsParamsSort string
+
+// GetPerpsMarketsBySymbolPositionsParamsOrder defines parameters for GetPerpsMarketsBySymbolPositions.
+type GetPerpsMarketsBySymbolPositionsParamsOrder string
+
+// GetPerpsMarketsBySymbolTopTradersParams defines parameters for GetPerpsMarketsBySymbolTopTraders.
+type GetPerpsMarketsBySymbolTopTradersParams struct {
+	// Period Period
+	Period *GetPerpsMarketsBySymbolTopTradersParamsPeriod `form:"period,omitempty" json:"period,omitempty"`
+
+	// Venue One venue; all of them together when absent
+	Venue *GetPerpsMarketsBySymbolTopTradersParamsVenue `form:"venue,omitempty" json:"venue,omitempty"`
+
+	// Unit Currency the net PnL is ranked in
+	Unit *GetPerpsMarketsBySymbolTopTradersParamsUnit `form:"unit,omitempty" json:"unit,omitempty"`
+
+	// Limit Traders returned, at most 100
+	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
+}
+
+// GetPerpsMarketsBySymbolTopTradersParamsPeriod defines parameters for GetPerpsMarketsBySymbolTopTraders.
+type GetPerpsMarketsBySymbolTopTradersParamsPeriod string
+
+// GetPerpsMarketsBySymbolTopTradersParamsVenue defines parameters for GetPerpsMarketsBySymbolTopTraders.
+type GetPerpsMarketsBySymbolTopTradersParamsVenue string
+
+// GetPerpsMarketsBySymbolTopTradersParamsUnit defines parameters for GetPerpsMarketsBySymbolTopTraders.
+type GetPerpsMarketsBySymbolTopTradersParamsUnit string
+
+// GetPerpsMarketsBySymbolTradesParams defines parameters for GetPerpsMarketsBySymbolTrades.
+type GetPerpsMarketsBySymbolTradesParams struct {
+	// Venue One venue; all of them together when absent
+	Venue *GetPerpsMarketsBySymbolTradesParamsVenue `form:"venue,omitempty" json:"venue,omitempty"`
+
+	// Side Side of the position the trade moved
+	Side *GetPerpsMarketsBySymbolTradesParamsSide `form:"side,omitempty" json:"side,omitempty"`
+
+	// MinUsd Smallest trade, in dollars; the list then goes back 30 days
+	MinUsd *float32 `form:"min_usd,omitempty" json:"min_usd,omitempty"`
+
+	// Scope known keeps the wallets that carry a public label
+	Scope *GetPerpsMarketsBySymbolTradesParamsScope `form:"scope,omitempty" json:"scope,omitempty"`
+
+	// TrackedOnly Only the caller's tracked wallets (authenticated only)
+	TrackedOnly *bool `form:"tracked_only,omitempty" json:"tracked_only,omitempty"`
+
+	// Before Only trades before this time, Unix milliseconds
+	Before *int `form:"before,omitempty" json:"before,omitempty"`
+
+	// Limit Page size, at most 200; a page never ends inside a millisecond and can hold a few more
+	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
+}
+
+// GetPerpsMarketsBySymbolTradesParamsVenue defines parameters for GetPerpsMarketsBySymbolTrades.
+type GetPerpsMarketsBySymbolTradesParamsVenue string
+
+// GetPerpsMarketsBySymbolTradesParamsSide defines parameters for GetPerpsMarketsBySymbolTrades.
+type GetPerpsMarketsBySymbolTradesParamsSide string
+
+// GetPerpsMarketsBySymbolTradesParamsScope defines parameters for GetPerpsMarketsBySymbolTrades.
+type GetPerpsMarketsBySymbolTradesParamsScope string
+
+// GetPerpsOverviewParams defines parameters for GetPerpsOverview.
+type GetPerpsOverviewParams struct {
+	// Period Period
+	Period *GetPerpsOverviewParamsPeriod `form:"period,omitempty" json:"period,omitempty"`
+}
+
+// GetPerpsOverviewParamsPeriod defines parameters for GetPerpsOverview.
+type GetPerpsOverviewParamsPeriod string
+
+// GetPerpsPositioningParams defines parameters for GetPerpsPositioning.
+type GetPerpsPositioningParams struct {
+	// Period Period the 100 are ranked over
+	Period *GetPerpsPositioningParamsPeriod `form:"period,omitempty" json:"period,omitempty"`
+
+	// Venue One venue; all of them together when absent
+	Venue *GetPerpsPositioningParamsVenue `form:"venue,omitempty" json:"venue,omitempty"`
+}
+
+// GetPerpsPositioningParamsPeriod defines parameters for GetPerpsPositioning.
+type GetPerpsPositioningParamsPeriod string
+
+// GetPerpsPositioningParamsVenue defines parameters for GetPerpsPositioning.
+type GetPerpsPositioningParamsVenue string
+
+// GetPerpsTradersParams defines parameters for GetPerpsTraders.
+type GetPerpsTradersParams struct {
+	// Period Period
+	Period *GetPerpsTradersParamsPeriod `form:"period,omitempty" json:"period,omitempty"`
+
+	// Venue One venue; all of them together when absent
+	Venue *GetPerpsTradersParamsVenue `form:"venue,omitempty" json:"venue,omitempty"`
+
+	// Unit Currency money is ranked and filtered in
+	Unit *GetPerpsTradersParamsUnit `form:"unit,omitempty" json:"unit,omitempty"`
+
+	// Scope known keeps the wallets that carry a public label, all ranks everyone. When absent, known once 20 of them trade, all until then: `scope` in the answer says which. A search ignores it.
+	Scope *GetPerpsTradersParamsScope `form:"scope,omitempty" json:"scope,omitempty"`
+
+	// Search Wallet address, or its first characters
+	Search *string `form:"search,omitempty" json:"search,omitempty"`
+
+	// Market Only traders with a position open now on this market, by its symbol (SOL)
+	Market *string `form:"market,omitempty" json:"market,omitempty"`
+
+	// Side Only traders with a position open now on this side, on `market` when it is given
+	Side *GetPerpsTradersParamsSide `form:"side,omitempty" json:"side,omitempty"`
+
+	// Tag Only traders that carry every one of these tags (repeatable or comma-separated)
+	Tag *[]GetPerpsTradersParamsTag `form:"tag,omitempty" json:"tag,omitempty"`
+
+	// Sort Figure the traders are ranked on; return leaves out those whose margin is not known
+	Sort *GetPerpsTradersParamsSort `form:"sort,omitempty" json:"sort,omitempty"`
+
+	// Order Order; the nearest liquidation comes first when it is absent, the largest figure otherwise
+	Order *GetPerpsTradersParamsOrder `form:"order,omitempty" json:"order,omitempty"`
+
+	// MinNetPnl Min net PnL, whole `unit`, may be negative
+	MinNetPnl *float32 `form:"min_net_pnl,omitempty" json:"min_net_pnl,omitempty"`
+
+	// MaxNetPnl Max net PnL, whole `unit`, may be negative
+	MaxNetPnl *float32 `form:"max_net_pnl,omitempty" json:"max_net_pnl,omitempty"`
+
+	// MinReturn Min return on margin, percent
+	MinReturn *float32 `form:"min_return,omitempty" json:"min_return,omitempty"`
+
+	// MaxReturn Max return on margin, percent
+	MaxReturn *float32 `form:"max_return,omitempty" json:"max_return,omitempty"`
+
+	// MinWinRate Min win rate, percent
+	MinWinRate *float32 `form:"min_win_rate,omitempty" json:"min_win_rate,omitempty"`
+
+	// MaxWinRate Max win rate, percent
+	MaxWinRate *float32 `form:"max_win_rate,omitempty" json:"max_win_rate,omitempty"`
+
+	// MinProfitFactor Min profit factor
+	MinProfitFactor *float32 `form:"min_profit_factor,omitempty" json:"min_profit_factor,omitempty"`
+
+	// MaxProfitFactor Max profit factor
+	MaxProfitFactor *float32 `form:"max_profit_factor,omitempty" json:"max_profit_factor,omitempty"`
+
+	// MinVolume Min volume, whole `unit`
+	MinVolume *float32 `form:"min_volume,omitempty" json:"min_volume,omitempty"`
+
+	// MaxVolume Max volume, whole `unit`
+	MaxVolume *float32 `form:"max_volume,omitempty" json:"max_volume,omitempty"`
+
+	// MinFunding Min funding received, whole `unit`, negative when paid
+	MinFunding *float32 `form:"min_funding,omitempty" json:"min_funding,omitempty"`
+
+	// MaxFunding Max funding received, whole `unit`, negative when paid
+	MaxFunding *float32 `form:"max_funding,omitempty" json:"max_funding,omitempty"`
+
+	// MinMakerShare Min share of the volume traded as a maker, percent
+	MinMakerShare *float32 `form:"min_maker_share,omitempty" json:"min_maker_share,omitempty"`
+
+	// MaxMakerShare Max share of the volume traded as a maker, percent
+	MaxMakerShare *float32 `form:"max_maker_share,omitempty" json:"max_maker_share,omitempty"`
+
+	// MinLongShare Min share of the volume traded on longs, percent
+	MinLongShare *float32 `form:"min_long_share,omitempty" json:"min_long_share,omitempty"`
+
+	// MaxLongShare Max share of the volume traded on longs, percent
+	MaxLongShare *float32 `form:"max_long_share,omitempty" json:"max_long_share,omitempty"`
+
+	// MinClosed Min closed positions
+	MinClosed *float32 `form:"min_closed,omitempty" json:"min_closed,omitempty"`
+
+	// MaxClosed Max closed positions
+	MaxClosed *float32 `form:"max_closed,omitempty" json:"max_closed,omitempty"`
+
+	// MinFills Min fills
+	MinFills *float32 `form:"min_fills,omitempty" json:"min_fills,omitempty"`
+
+	// MaxFills Max fills
+	MaxFills *float32 `form:"max_fills,omitempty" json:"max_fills,omitempty"`
+
+	// MinActiveDays Min days with a trade
+	MinActiveDays *float32 `form:"min_active_days,omitempty" json:"min_active_days,omitempty"`
+
+	// MaxActiveDays Max days with a trade
+	MaxActiveDays *float32 `form:"max_active_days,omitempty" json:"max_active_days,omitempty"`
+
+	// MinMarkets Min markets traded
+	MinMarkets *float32 `form:"min_markets,omitempty" json:"min_markets,omitempty"`
+
+	// MaxMarkets Max markets traded
+	MaxMarkets *float32 `form:"max_markets,omitempty" json:"max_markets,omitempty"`
+
+	// MinMedianHold Min median hold, seconds
+	MinMedianHold *float32 `form:"min_median_hold,omitempty" json:"min_median_hold,omitempty"`
+
+	// MaxMedianHold Max median hold, seconds
+	MaxMedianHold *float32 `form:"max_median_hold,omitempty" json:"max_median_hold,omitempty"`
+
+	// MinMedianLeverage Min median leverage (10 for 10×)
+	MinMedianLeverage *float32 `form:"min_median_leverage,omitempty" json:"min_median_leverage,omitempty"`
+
+	// MaxMedianLeverage Max median leverage (10 for 10×)
+	MaxMedianLeverage *float32 `form:"max_median_leverage,omitempty" json:"max_median_leverage,omitempty"`
+
+	// MinDrawdown Min drawdown, whole `unit`, a positive number
+	MinDrawdown *float32 `form:"min_drawdown,omitempty" json:"min_drawdown,omitempty"`
+
+	// MaxDrawdown Max drawdown, whole `unit`, a positive number
+	MaxDrawdown *float32 `form:"max_drawdown,omitempty" json:"max_drawdown,omitempty"`
+
+	// MinLiquidations Min liquidations
+	MinLiquidations *float32 `form:"min_liquidations,omitempty" json:"min_liquidations,omitempty"`
+
+	// MaxLiquidations Max liquidations
+	MaxLiquidations *float32 `form:"max_liquidations,omitempty" json:"max_liquidations,omitempty"`
+
+	// MinSizeHeld Min value of the positions open now, whole `unit`
+	MinSizeHeld *float32 `form:"min_size_held,omitempty" json:"min_size_held,omitempty"`
+
+	// MaxSizeHeld Max value of the positions open now, whole `unit`
+	MaxSizeHeld *float32 `form:"max_size_held,omitempty" json:"max_size_held,omitempty"`
+
+	// MinOpenPnl Min result of the positions open now, whole `unit`
+	MinOpenPnl *float32 `form:"min_open_pnl,omitempty" json:"min_open_pnl,omitempty"`
+
+	// MaxOpenPnl Max result of the positions open now, whole `unit`
+	MaxOpenPnl *float32 `form:"max_open_pnl,omitempty" json:"max_open_pnl,omitempty"`
+
+	// MinNearestLiquidation Min distance from the mark to the nearest liquidation price, percent
+	MinNearestLiquidation *float32 `form:"min_nearest_liquidation,omitempty" json:"min_nearest_liquidation,omitempty"`
+
+	// MaxNearestLiquidation Max distance from the mark to the nearest liquidation price, percent
+	MaxNearestLiquidation *float32 `form:"max_nearest_liquidation,omitempty" json:"max_nearest_liquidation,omitempty"`
+
+	// Limit Page size, at most 100
+	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// Offset Rows to skip
+	Offset *int `form:"offset,omitempty" json:"offset,omitempty"`
+}
+
+// GetPerpsTradersParamsPeriod defines parameters for GetPerpsTraders.
+type GetPerpsTradersParamsPeriod string
+
+// GetPerpsTradersParamsVenue defines parameters for GetPerpsTraders.
+type GetPerpsTradersParamsVenue string
+
+// GetPerpsTradersParamsUnit defines parameters for GetPerpsTraders.
+type GetPerpsTradersParamsUnit string
+
+// GetPerpsTradersParamsScope defines parameters for GetPerpsTraders.
+type GetPerpsTradersParamsScope string
+
+// GetPerpsTradersParamsSide defines parameters for GetPerpsTraders.
+type GetPerpsTradersParamsSide string
+
+// GetPerpsTradersParamsTag defines parameters for GetPerpsTraders.
+type GetPerpsTradersParamsTag string
+
+// GetPerpsTradersParamsSort defines parameters for GetPerpsTraders.
+type GetPerpsTradersParamsSort string
+
+// GetPerpsTradersParamsOrder defines parameters for GetPerpsTraders.
+type GetPerpsTradersParamsOrder string
+
+// GetPerpsTradersByWalletClosedParams defines parameters for GetPerpsTradersByWalletClosed.
+type GetPerpsTradersByWalletClosedParams struct {
+	// Venue One venue; all of them together when absent
+	Venue *GetPerpsTradersByWalletClosedParamsVenue `form:"venue,omitempty" json:"venue,omitempty"`
+
+	// Market One market, by its symbol (SOL)
+	Market *string `form:"market,omitempty" json:"market,omitempty"`
+
+	// Side Side of the position
+	Side *GetPerpsTradersByWalletClosedParamsSide `form:"side,omitempty" json:"side,omitempty"`
+
+	// Before Only positions closed before this time, Unix milliseconds
+	Before *int `form:"before,omitempty" json:"before,omitempty"`
+
+	// Limit Page size, at most 200; a page never ends inside a millisecond and can hold a few more
+	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
+}
+
+// GetPerpsTradersByWalletClosedParamsVenue defines parameters for GetPerpsTradersByWalletClosed.
+type GetPerpsTradersByWalletClosedParamsVenue string
+
+// GetPerpsTradersByWalletClosedParamsSide defines parameters for GetPerpsTradersByWalletClosed.
+type GetPerpsTradersByWalletClosedParamsSide string
+
+// GetPerpsTradersByWalletFillsParams defines parameters for GetPerpsTradersByWalletFills.
+type GetPerpsTradersByWalletFillsParams struct {
+	// Venue One venue; all of them together when absent
+	Venue *GetPerpsTradersByWalletFillsParamsVenue `form:"venue,omitempty" json:"venue,omitempty"`
+
+	// Market One market, by its symbol (SOL)
+	Market *string `form:"market,omitempty" json:"market,omitempty"`
+
+	// Side Side of the position the trade moved
+	Side *GetPerpsTradersByWalletFillsParamsSide `form:"side,omitempty" json:"side,omitempty"`
+
+	// Before Only trades before this time, Unix milliseconds
+	Before *int `form:"before,omitempty" json:"before,omitempty"`
+
+	// Limit Page size, at most 200; a page never ends inside a millisecond and can hold a few more
+	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
+}
+
+// GetPerpsTradersByWalletFillsParamsVenue defines parameters for GetPerpsTradersByWalletFills.
+type GetPerpsTradersByWalletFillsParamsVenue string
+
+// GetPerpsTradersByWalletFillsParamsSide defines parameters for GetPerpsTradersByWalletFills.
+type GetPerpsTradersByWalletFillsParamsSide string
+
+// GetPerpsTradersByWalletFundingParams defines parameters for GetPerpsTradersByWalletFunding.
+type GetPerpsTradersByWalletFundingParams struct {
+	// Venue One venue; all of them together when absent
+	Venue *GetPerpsTradersByWalletFundingParamsVenue `form:"venue,omitempty" json:"venue,omitempty"`
+
+	// Market One market, by its symbol (SOL)
+	Market *string `form:"market,omitempty" json:"market,omitempty"`
+
+	// Side Side of the position
+	Side *GetPerpsTradersByWalletFundingParamsSide `form:"side,omitempty" json:"side,omitempty"`
+
+	// Before Only payments before this time, Unix milliseconds
+	Before *int `form:"before,omitempty" json:"before,omitempty"`
+
+	// Limit Page size, at most 200; a page never ends inside a millisecond and can hold a few more
+	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
+}
+
+// GetPerpsTradersByWalletFundingParamsVenue defines parameters for GetPerpsTradersByWalletFunding.
+type GetPerpsTradersByWalletFundingParamsVenue string
+
+// GetPerpsTradersByWalletFundingParamsSide defines parameters for GetPerpsTradersByWalletFunding.
+type GetPerpsTradersByWalletFundingParamsSide string
+
+// GetPerpsTradersByWalletLiquidationsParams defines parameters for GetPerpsTradersByWalletLiquidations.
+type GetPerpsTradersByWalletLiquidationsParams struct {
+	// Venue One venue; all of them together when absent
+	Venue *GetPerpsTradersByWalletLiquidationsParamsVenue `form:"venue,omitempty" json:"venue,omitempty"`
+
+	// Market One market, by its symbol (SOL)
+	Market *string `form:"market,omitempty" json:"market,omitempty"`
+
+	// Side Side of the position closed
+	Side *GetPerpsTradersByWalletLiquidationsParamsSide `form:"side,omitempty" json:"side,omitempty"`
+
+	// Before Only liquidations before this time, Unix milliseconds
+	Before *int `form:"before,omitempty" json:"before,omitempty"`
+
+	// Limit Page size, at most 200; a page never ends inside a millisecond and can hold a few more
+	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
+}
+
+// GetPerpsTradersByWalletLiquidationsParamsVenue defines parameters for GetPerpsTradersByWalletLiquidations.
+type GetPerpsTradersByWalletLiquidationsParamsVenue string
+
+// GetPerpsTradersByWalletLiquidationsParamsSide defines parameters for GetPerpsTradersByWalletLiquidations.
+type GetPerpsTradersByWalletLiquidationsParamsSide string
+
+// GetPerpsTradersByWalletMarketsParams defines parameters for GetPerpsTradersByWalletMarkets.
+type GetPerpsTradersByWalletMarketsParams struct {
+	// Period Period
+	Period *GetPerpsTradersByWalletMarketsParamsPeriod `form:"period,omitempty" json:"period,omitempty"`
+
+	// Venue One venue; all of them together when absent
+	Venue *GetPerpsTradersByWalletMarketsParamsVenue `form:"venue,omitempty" json:"venue,omitempty"`
+}
+
+// GetPerpsTradersByWalletMarketsParamsPeriod defines parameters for GetPerpsTradersByWalletMarkets.
+type GetPerpsTradersByWalletMarketsParamsPeriod string
+
+// GetPerpsTradersByWalletMarketsParamsVenue defines parameters for GetPerpsTradersByWalletMarkets.
+type GetPerpsTradersByWalletMarketsParamsVenue string
+
+// GetPerpsTradersByWalletOrdersParams defines parameters for GetPerpsTradersByWalletOrders.
+type GetPerpsTradersByWalletOrdersParams struct {
+	// Venue One venue; all of them together when absent
+	Venue *GetPerpsTradersByWalletOrdersParamsVenue `form:"venue,omitempty" json:"venue,omitempty"`
+
+	// Market One market, by its symbol (SOL)
+	Market *string `form:"market,omitempty" json:"market,omitempty"`
+
+	// Side long keeps the buy orders, short the sell orders
+	Side *GetPerpsTradersByWalletOrdersParamsSide `form:"side,omitempty" json:"side,omitempty"`
+
+	// Before Only orders placed before this time, Unix milliseconds
+	Before *int `form:"before,omitempty" json:"before,omitempty"`
+
+	// Limit Page size, at most 200; a page never ends inside a millisecond and can hold a few more
+	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
+}
+
+// GetPerpsTradersByWalletOrdersParamsVenue defines parameters for GetPerpsTradersByWalletOrders.
+type GetPerpsTradersByWalletOrdersParamsVenue string
+
+// GetPerpsTradersByWalletOrdersParamsSide defines parameters for GetPerpsTradersByWalletOrders.
+type GetPerpsTradersByWalletOrdersParamsSide string
+
+// GetPerpsTradersByWalletPnlParams defines parameters for GetPerpsTradersByWalletPnl.
+type GetPerpsTradersByWalletPnlParams struct {
+	// Period Period of the points
+	Period *GetPerpsTradersByWalletPnlParamsPeriod `form:"period,omitempty" json:"period,omitempty"`
+
+	// Venue One venue; all of them together when absent
+	Venue *GetPerpsTradersByWalletPnlParamsVenue `form:"venue,omitempty" json:"venue,omitempty"`
+}
+
+// GetPerpsTradersByWalletPnlParamsPeriod defines parameters for GetPerpsTradersByWalletPnl.
+type GetPerpsTradersByWalletPnlParamsPeriod string
+
+// GetPerpsTradersByWalletPnlParamsVenue defines parameters for GetPerpsTradersByWalletPnl.
+type GetPerpsTradersByWalletPnlParamsVenue string
+
+// GetPerpsTradersByWalletPositionsParams defines parameters for GetPerpsTradersByWalletPositions.
+type GetPerpsTradersByWalletPositionsParams struct {
+	// Venue One venue; all of them together when absent
+	Venue *GetPerpsTradersByWalletPositionsParamsVenue `form:"venue,omitempty" json:"venue,omitempty"`
+}
+
+// GetPerpsTradersByWalletPositionsParamsVenue defines parameters for GetPerpsTradersByWalletPositions.
+type GetPerpsTradersByWalletPositionsParamsVenue string
+
 // GetProgramsLeaderboardParams defines parameters for GetProgramsLeaderboard.
 type GetProgramsLeaderboardParams struct {
 	// Board arbitrage, amm, router, unknown (none of the other three) or all. Default arbitrage
@@ -6611,6 +9924,174 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /api/ohlcv (the `GetOhlcv` operationId).
 	GetOhlcv(ctx context.Context, params *GetOhlcvParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetPerpsFeed Last perps trades of every market
+	//
+	// The last trades of every market in three lists: positions opened or added to, closed or reduced, and liquidated. Each list is newest first, with its count and value over the last hour, both under the same filters. Market makers, and accounts with more than 1,000 orders or trades a day, are left out.
+	//
+	// Corresponds with GET /api/perps/feed (the `GetPerpsFeed` operationId).
+	GetPerpsFeed(ctx context.Context, params *GetPerpsFeedParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetPerpsMarkets Perps markets
+	//
+	// Every perpetual market of Phoenix, Jupiter and GMTrade, the most traded of the day first. A market several venues list is one row under one symbol, with their totals added up. The price is the mark of the venue with an order book, else of the one that trades it most.
+	//
+	// Corresponds with GET /api/perps/markets (the `GetPerpsMarkets` operationId).
+	GetPerpsMarkets(ctx context.Context, params *GetPerpsMarketsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetPerpsMarketsBySymbol One perps market
+	//
+	// One perpetual market with the state of each venue that lists it: mark and index price, open interest, side, hourly rates, largest leverage. What traded on it is given over 5 minutes, 1, 4 and 24 hours.
+	//
+	// Corresponds with GET /api/perps/markets/{symbol} (the `GetPerpsMarketsBySymbol` operationId).
+	GetPerpsMarketsBySymbol(ctx context.Context, symbol string, params *GetPerpsMarketsBySymbolParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetPerpsMarketsBySymbolBook Order book of a perps market
+	//
+	// The best 50 levels of each side of a market's order book on Phoenix, the one venue that has one. `order_size` is the part of a level that is orders left in the book, the rest being market makers' quotes.
+	//
+	// Corresponds with GET /api/perps/markets/{symbol}/book (the `GetPerpsMarketsBySymbolBook` operationId).
+	GetPerpsMarketsBySymbolBook(ctx context.Context, symbol string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetPerpsMarketsBySymbolCandles Candles of a perps market
+	//
+	// Candles of a market, oldest first. The price is one venue's, named in `price_venue`: pass it back to keep a chart on that venue. The other figures add up every venue asked for. An interval in which nothing happened has no candle. To page back, pass the oldest `time` as `to` until `at_start` is true.
+	//
+	// Corresponds with GET /api/perps/markets/{symbol}/candles (the `GetPerpsMarketsBySymbolCandles` operationId).
+	GetPerpsMarketsBySymbolCandles(ctx context.Context, symbol string, params *GetPerpsMarketsBySymbolCandlesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetPerpsMarketsBySymbolFunding Funding of a perps market by hour
+	//
+	// What holding a position of a market cost each hour, venue by venue, the last hour first. Funding passes between longs and shorts, positive when the longs pay. Borrowing is what each side pays the pool. Both are shares of the position's value.
+	//
+	// Corresponds with GET /api/perps/markets/{symbol}/funding (the `GetPerpsMarketsBySymbolFunding` operationId).
+	GetPerpsMarketsBySymbolFunding(ctx context.Context, symbol string, params *GetPerpsMarketsBySymbolFundingParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetPerpsMarketsBySymbolLiquidationMap Liquidation map of a perps market
+	//
+	// The value of the open positions a market would close by force at each distance from its mark, every other market held still. `moves` gives what a move of 2, 5, 10 and 20 percent each way would close. Market makers are left out of everyone's positions. `without_price_usd` is the part with no liquidation price.
+	//
+	// Corresponds with GET /api/perps/markets/{symbol}/liquidation-map (the `GetPerpsMarketsBySymbolLiquidationMap` operationId).
+	GetPerpsMarketsBySymbolLiquidationMap(ctx context.Context, symbol string, params *GetPerpsMarketsBySymbolLiquidationMapParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetPerpsMarketsBySymbolLiquidations Liquidations of a perps market
+	//
+	// The trades that closed a position by force on a market over the last 90 days, newest first. Page by passing `next_before` as `before` until it is null.
+	//
+	// Corresponds with GET /api/perps/markets/{symbol}/liquidations (the `GetPerpsMarketsBySymbolLiquidations` operationId).
+	GetPerpsMarketsBySymbolLiquidations(ctx context.Context, symbol string, params *GetPerpsMarketsBySymbolLiquidationsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetPerpsMarketsBySymbolOrders Orders of a perps market
+	//
+	// The orders placed on a market over the last 90 days, the last placed first, each with what became of it. Orders that never wait (market, immediate or cancel), market makers, and accounts with more than 1,000 orders or trades a day are left out. Page by passing `next_before` as `before` until it is null.
+	//
+	// Corresponds with GET /api/perps/markets/{symbol}/orders (the `GetPerpsMarketsBySymbolOrders` operationId).
+	GetPerpsMarketsBySymbolOrders(ctx context.Context, symbol string, params *GetPerpsMarketsBySymbolOrdersParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetPerpsMarketsBySymbolPositions Open positions of a perps market
+	//
+	// The positions open now on a market, valued at its last mark, with how they split between longs and shorts. Market makers are left out.
+	//
+	// Corresponds with GET /api/perps/markets/{symbol}/positions (the `GetPerpsMarketsBySymbolPositions` operationId).
+	GetPerpsMarketsBySymbolPositions(ctx context.Context, symbol string, params *GetPerpsMarketsBySymbolPositionsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetPerpsMarketsBySymbolTopTraders Top traders of a perps market
+	//
+	// The traders of a market ranked on their net PnL there over a period, each with what it holds on it now.
+	//
+	// Corresponds with GET /api/perps/markets/{symbol}/top-traders (the `GetPerpsMarketsBySymbolTopTraders` operationId).
+	GetPerpsMarketsBySymbolTopTraders(ctx context.Context, symbol string, params *GetPerpsMarketsBySymbolTopTradersParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetPerpsMarketsBySymbolTrades Trades of a perps market
+	//
+	// The trades of a market over the last 90 days, newest first. A row is all a transaction did to its trader's position; the makers on the other side are not listed. Page by passing `next_before` as `before` until it is null.
+	//
+	// Corresponds with GET /api/perps/markets/{symbol}/trades (the `GetPerpsMarketsBySymbolTrades` operationId).
+	GetPerpsMarketsBySymbolTrades(ctx context.Context, symbol string, params *GetPerpsMarketsBySymbolTradesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetPerpsOverview Perps overview
+	//
+	// Volume, fees, liquidations, open interest and traders of a period, for all venues together and for each one. `previous` holds the same figures for the period just before. `points` cuts the period into steps of `step_seconds`, the running one included.
+	//
+	// Corresponds with GET /api/perps/overview (the `GetPerpsOverview` operationId).
+	GetPerpsOverview(ctx context.Context, params *GetPerpsOverviewParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetPerpsPositioning What the top 100 perps traders hold
+	//
+	// What the 100 traders with the best net PnL of a period hold now, market by market, beside everyone's side. On Phoenix, where every long faces a short, everyone means the traders who do not quote the market. On the other venues it is the venue's open interest.
+	//
+	// Corresponds with GET /api/perps/positioning (the `GetPerpsPositioning` operationId).
+	GetPerpsPositioning(ctx context.Context, params *GetPerpsPositioningParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetPerpsTraders Perps leaderboard
+	//
+	// Perps traders ranked on one figure of a period, with what each holds now. Net PnL is realized PnL plus funding minus fees. A rank on win rate, return, profit factor, hold or leverage needs `min_closed` closed positions. Money is a `{sol, usd}` pair in lamports and micro-dollars, or micro-dollars alone when its name ends in `_usd`.
+	//
+	// Corresponds with GET /api/perps/traders (the `GetPerpsTraders` operationId).
+	GetPerpsTraders(ctx context.Context, params *GetPerpsTradersParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetPerpsTradersByWallet Perps figures of a wallet
+	//
+	// The figures of a wallet over 1, 7 and 30 days and since its first trade, with what it holds now. There is one entry per venue, and one with an empty `venue` for all of them together. A wallet that never traded a perpetual answers `traded: false`.
+	//
+	// Corresponds with GET /api/perps/traders/{wallet} (the `GetPerpsTradersByWallet` operationId).
+	GetPerpsTradersByWallet(ctx context.Context, wallet string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetPerpsTradersByWalletClosed Closed perps positions of a wallet
+	//
+	// The positions a wallet closed, the last closed first, each from its opening to its close. Page by passing `next_before` as `before` until it is null.
+	//
+	// Corresponds with GET /api/perps/traders/{wallet}/closed (the `GetPerpsTradersByWalletClosed` operationId).
+	GetPerpsTradersByWalletClosed(ctx context.Context, wallet string, params *GetPerpsTradersByWalletClosedParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetPerpsTradersByWalletFills Perps trades of a wallet
+	//
+	// The trades of a wallet over the last 90 days, newest first, one row for all a transaction did to one position. `realized` is before fees and funding, null when nothing was closed or when its cost is not known. Page by passing `next_before` as `before` until it is null.
+	//
+	// Corresponds with GET /api/perps/traders/{wallet}/fills (the `GetPerpsTradersByWalletFills` operationId).
+	GetPerpsTradersByWalletFills(ctx context.Context, wallet string, params *GetPerpsTradersByWalletFillsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetPerpsTradersByWalletFunding Funding payments of a wallet
+	//
+	// The funding a wallet received or paid over the last 90 days, newest first, a negative amount being paid. Jupiter has no funding. Page by passing `next_before` as `before` until it is null.
+	//
+	// Corresponds with GET /api/perps/traders/{wallet}/funding (the `GetPerpsTradersByWalletFunding` operationId).
+	GetPerpsTradersByWalletFunding(ctx context.Context, wallet string, params *GetPerpsTradersByWalletFundingParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetPerpsTradersByWalletLiquidations Liquidations of a wallet
+	//
+	// The trades that closed a wallet's positions by force over the last 90 days, newest first. Page by passing `next_before` as `before` until it is null.
+	//
+	// Corresponds with GET /api/perps/traders/{wallet}/liquidations (the `GetPerpsTradersByWalletLiquidations` operationId).
+	GetPerpsTradersByWalletLiquidations(ctx context.Context, wallet string, params *GetPerpsTradersByWalletLiquidationsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetPerpsTradersByWalletMarkets Perps results of a wallet by market
+	//
+	// What a wallet made on each market over a period, the best result first, longs and shorts apart. `best` and `worst` are the closed positions that made and lost the most.
+	//
+	// Corresponds with GET /api/perps/traders/{wallet}/markets (the `GetPerpsTradersByWalletMarkets` operationId).
+	GetPerpsTradersByWalletMarkets(ctx context.Context, wallet string, params *GetPerpsTradersByWalletMarketsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetPerpsTradersByWalletOrders Perps orders of a wallet
+	//
+	// The orders a wallet placed over the last 90 days, the last placed first, each with what became of it. Page by passing `next_before` as `before` until it is null.
+	//
+	// Corresponds with GET /api/perps/traders/{wallet}/orders (the `GetPerpsTradersByWalletOrders` operationId).
+	GetPerpsTradersByWalletOrders(ctx context.Context, wallet string, params *GetPerpsTradersByWalletOrdersParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetPerpsTradersByWalletPnl Perps PnL of a wallet over time
+	//
+	// The net PnL of a wallet: `points` has one per hour of the period with a result, or per day with `period=all`. `days` has every UTC day with a result since the first trade. Each point is the result of its own step, not a running total.
+	//
+	// Corresponds with GET /api/perps/traders/{wallet}/pnl (the `GetPerpsTradersByWalletPnl` operationId).
+	GetPerpsTradersByWalletPnl(ctx context.Context, wallet string, params *GetPerpsTradersByWalletPnlParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetPerpsTradersByWalletPositions Open perps positions of a wallet
+	//
+	// Every position a wallet has open now, the largest first, valued at its market's last mark. Each comes with its liquidation price and the nearest stop and take-profit waiting on it.
+	//
+	// Corresponds with GET /api/perps/traders/{wallet}/positions (the `GetPerpsTradersByWalletPositions` operationId).
+	GetPerpsTradersByWalletPositions(ctx context.Context, wallet string, params *GetPerpsTradersByWalletPositionsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetProgramLogosByProgramID Program logo image
 	//
@@ -7832,6 +11313,414 @@ func (c *Client) GetMintsByPubkeyTradersByTrader(ctx context.Context, pubkey str
 // Corresponds with GET /api/ohlcv (the `GetOhlcv` operationId).
 func (c *Client) GetOhlcv(ctx context.Context, params *GetOhlcvParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetOhlcvRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetPerpsFeed Last perps trades of every market
+//
+// The last trades of every market in three lists: positions opened or added to, closed or reduced, and liquidated. Each list is newest first, with its count and value over the last hour, both under the same filters. Market makers, and accounts with more than 1,000 orders or trades a day, are left out.
+//
+// Corresponds with GET /api/perps/feed (the `GetPerpsFeed` operationId).
+func (c *Client) GetPerpsFeed(ctx context.Context, params *GetPerpsFeedParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetPerpsFeedRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetPerpsMarkets Perps markets
+//
+// Every perpetual market of Phoenix, Jupiter and GMTrade, the most traded of the day first. A market several venues list is one row under one symbol, with their totals added up. The price is the mark of the venue with an order book, else of the one that trades it most.
+//
+// Corresponds with GET /api/perps/markets (the `GetPerpsMarkets` operationId).
+func (c *Client) GetPerpsMarkets(ctx context.Context, params *GetPerpsMarketsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetPerpsMarketsRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetPerpsMarketsBySymbol One perps market
+//
+// One perpetual market with the state of each venue that lists it: mark and index price, open interest, side, hourly rates, largest leverage. What traded on it is given over 5 minutes, 1, 4 and 24 hours.
+//
+// Corresponds with GET /api/perps/markets/{symbol} (the `GetPerpsMarketsBySymbol` operationId).
+func (c *Client) GetPerpsMarketsBySymbol(ctx context.Context, symbol string, params *GetPerpsMarketsBySymbolParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetPerpsMarketsBySymbolRequest(c.Server, symbol, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetPerpsMarketsBySymbolBook Order book of a perps market
+//
+// The best 50 levels of each side of a market's order book on Phoenix, the one venue that has one. `order_size` is the part of a level that is orders left in the book, the rest being market makers' quotes.
+//
+// Corresponds with GET /api/perps/markets/{symbol}/book (the `GetPerpsMarketsBySymbolBook` operationId).
+func (c *Client) GetPerpsMarketsBySymbolBook(ctx context.Context, symbol string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetPerpsMarketsBySymbolBookRequest(c.Server, symbol)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetPerpsMarketsBySymbolCandles Candles of a perps market
+//
+// Candles of a market, oldest first. The price is one venue's, named in `price_venue`: pass it back to keep a chart on that venue. The other figures add up every venue asked for. An interval in which nothing happened has no candle. To page back, pass the oldest `time` as `to` until `at_start` is true.
+//
+// Corresponds with GET /api/perps/markets/{symbol}/candles (the `GetPerpsMarketsBySymbolCandles` operationId).
+func (c *Client) GetPerpsMarketsBySymbolCandles(ctx context.Context, symbol string, params *GetPerpsMarketsBySymbolCandlesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetPerpsMarketsBySymbolCandlesRequest(c.Server, symbol, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetPerpsMarketsBySymbolFunding Funding of a perps market by hour
+//
+// What holding a position of a market cost each hour, venue by venue, the last hour first. Funding passes between longs and shorts, positive when the longs pay. Borrowing is what each side pays the pool. Both are shares of the position's value.
+//
+// Corresponds with GET /api/perps/markets/{symbol}/funding (the `GetPerpsMarketsBySymbolFunding` operationId).
+func (c *Client) GetPerpsMarketsBySymbolFunding(ctx context.Context, symbol string, params *GetPerpsMarketsBySymbolFundingParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetPerpsMarketsBySymbolFundingRequest(c.Server, symbol, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetPerpsMarketsBySymbolLiquidationMap Liquidation map of a perps market
+//
+// The value of the open positions a market would close by force at each distance from its mark, every other market held still. `moves` gives what a move of 2, 5, 10 and 20 percent each way would close. Market makers are left out of everyone's positions. `without_price_usd` is the part with no liquidation price.
+//
+// Corresponds with GET /api/perps/markets/{symbol}/liquidation-map (the `GetPerpsMarketsBySymbolLiquidationMap` operationId).
+func (c *Client) GetPerpsMarketsBySymbolLiquidationMap(ctx context.Context, symbol string, params *GetPerpsMarketsBySymbolLiquidationMapParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetPerpsMarketsBySymbolLiquidationMapRequest(c.Server, symbol, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetPerpsMarketsBySymbolLiquidations Liquidations of a perps market
+//
+// The trades that closed a position by force on a market over the last 90 days, newest first. Page by passing `next_before` as `before` until it is null.
+//
+// Corresponds with GET /api/perps/markets/{symbol}/liquidations (the `GetPerpsMarketsBySymbolLiquidations` operationId).
+func (c *Client) GetPerpsMarketsBySymbolLiquidations(ctx context.Context, symbol string, params *GetPerpsMarketsBySymbolLiquidationsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetPerpsMarketsBySymbolLiquidationsRequest(c.Server, symbol, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetPerpsMarketsBySymbolOrders Orders of a perps market
+//
+// The orders placed on a market over the last 90 days, the last placed first, each with what became of it. Orders that never wait (market, immediate or cancel), market makers, and accounts with more than 1,000 orders or trades a day are left out. Page by passing `next_before` as `before` until it is null.
+//
+// Corresponds with GET /api/perps/markets/{symbol}/orders (the `GetPerpsMarketsBySymbolOrders` operationId).
+func (c *Client) GetPerpsMarketsBySymbolOrders(ctx context.Context, symbol string, params *GetPerpsMarketsBySymbolOrdersParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetPerpsMarketsBySymbolOrdersRequest(c.Server, symbol, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetPerpsMarketsBySymbolPositions Open positions of a perps market
+//
+// The positions open now on a market, valued at its last mark, with how they split between longs and shorts. Market makers are left out.
+//
+// Corresponds with GET /api/perps/markets/{symbol}/positions (the `GetPerpsMarketsBySymbolPositions` operationId).
+func (c *Client) GetPerpsMarketsBySymbolPositions(ctx context.Context, symbol string, params *GetPerpsMarketsBySymbolPositionsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetPerpsMarketsBySymbolPositionsRequest(c.Server, symbol, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetPerpsMarketsBySymbolTopTraders Top traders of a perps market
+//
+// The traders of a market ranked on their net PnL there over a period, each with what it holds on it now.
+//
+// Corresponds with GET /api/perps/markets/{symbol}/top-traders (the `GetPerpsMarketsBySymbolTopTraders` operationId).
+func (c *Client) GetPerpsMarketsBySymbolTopTraders(ctx context.Context, symbol string, params *GetPerpsMarketsBySymbolTopTradersParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetPerpsMarketsBySymbolTopTradersRequest(c.Server, symbol, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetPerpsMarketsBySymbolTrades Trades of a perps market
+//
+// The trades of a market over the last 90 days, newest first. A row is all a transaction did to its trader's position; the makers on the other side are not listed. Page by passing `next_before` as `before` until it is null.
+//
+// Corresponds with GET /api/perps/markets/{symbol}/trades (the `GetPerpsMarketsBySymbolTrades` operationId).
+func (c *Client) GetPerpsMarketsBySymbolTrades(ctx context.Context, symbol string, params *GetPerpsMarketsBySymbolTradesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetPerpsMarketsBySymbolTradesRequest(c.Server, symbol, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetPerpsOverview Perps overview
+//
+// Volume, fees, liquidations, open interest and traders of a period, for all venues together and for each one. `previous` holds the same figures for the period just before. `points` cuts the period into steps of `step_seconds`, the running one included.
+//
+// Corresponds with GET /api/perps/overview (the `GetPerpsOverview` operationId).
+func (c *Client) GetPerpsOverview(ctx context.Context, params *GetPerpsOverviewParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetPerpsOverviewRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetPerpsPositioning What the top 100 perps traders hold
+//
+// What the 100 traders with the best net PnL of a period hold now, market by market, beside everyone's side. On Phoenix, where every long faces a short, everyone means the traders who do not quote the market. On the other venues it is the venue's open interest.
+//
+// Corresponds with GET /api/perps/positioning (the `GetPerpsPositioning` operationId).
+func (c *Client) GetPerpsPositioning(ctx context.Context, params *GetPerpsPositioningParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetPerpsPositioningRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetPerpsTraders Perps leaderboard
+//
+// Perps traders ranked on one figure of a period, with what each holds now. Net PnL is realized PnL plus funding minus fees. A rank on win rate, return, profit factor, hold or leverage needs `min_closed` closed positions. Money is a `{sol, usd}` pair in lamports and micro-dollars, or micro-dollars alone when its name ends in `_usd`.
+//
+// Corresponds with GET /api/perps/traders (the `GetPerpsTraders` operationId).
+func (c *Client) GetPerpsTraders(ctx context.Context, params *GetPerpsTradersParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetPerpsTradersRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetPerpsTradersByWallet Perps figures of a wallet
+//
+// The figures of a wallet over 1, 7 and 30 days and since its first trade, with what it holds now. There is one entry per venue, and one with an empty `venue` for all of them together. A wallet that never traded a perpetual answers `traded: false`.
+//
+// Corresponds with GET /api/perps/traders/{wallet} (the `GetPerpsTradersByWallet` operationId).
+func (c *Client) GetPerpsTradersByWallet(ctx context.Context, wallet string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetPerpsTradersByWalletRequest(c.Server, wallet)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetPerpsTradersByWalletClosed Closed perps positions of a wallet
+//
+// The positions a wallet closed, the last closed first, each from its opening to its close. Page by passing `next_before` as `before` until it is null.
+//
+// Corresponds with GET /api/perps/traders/{wallet}/closed (the `GetPerpsTradersByWalletClosed` operationId).
+func (c *Client) GetPerpsTradersByWalletClosed(ctx context.Context, wallet string, params *GetPerpsTradersByWalletClosedParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetPerpsTradersByWalletClosedRequest(c.Server, wallet, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetPerpsTradersByWalletFills Perps trades of a wallet
+//
+// The trades of a wallet over the last 90 days, newest first, one row for all a transaction did to one position. `realized` is before fees and funding, null when nothing was closed or when its cost is not known. Page by passing `next_before` as `before` until it is null.
+//
+// Corresponds with GET /api/perps/traders/{wallet}/fills (the `GetPerpsTradersByWalletFills` operationId).
+func (c *Client) GetPerpsTradersByWalletFills(ctx context.Context, wallet string, params *GetPerpsTradersByWalletFillsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetPerpsTradersByWalletFillsRequest(c.Server, wallet, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetPerpsTradersByWalletFunding Funding payments of a wallet
+//
+// The funding a wallet received or paid over the last 90 days, newest first, a negative amount being paid. Jupiter has no funding. Page by passing `next_before` as `before` until it is null.
+//
+// Corresponds with GET /api/perps/traders/{wallet}/funding (the `GetPerpsTradersByWalletFunding` operationId).
+func (c *Client) GetPerpsTradersByWalletFunding(ctx context.Context, wallet string, params *GetPerpsTradersByWalletFundingParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetPerpsTradersByWalletFundingRequest(c.Server, wallet, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetPerpsTradersByWalletLiquidations Liquidations of a wallet
+//
+// The trades that closed a wallet's positions by force over the last 90 days, newest first. Page by passing `next_before` as `before` until it is null.
+//
+// Corresponds with GET /api/perps/traders/{wallet}/liquidations (the `GetPerpsTradersByWalletLiquidations` operationId).
+func (c *Client) GetPerpsTradersByWalletLiquidations(ctx context.Context, wallet string, params *GetPerpsTradersByWalletLiquidationsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetPerpsTradersByWalletLiquidationsRequest(c.Server, wallet, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetPerpsTradersByWalletMarkets Perps results of a wallet by market
+//
+// What a wallet made on each market over a period, the best result first, longs and shorts apart. `best` and `worst` are the closed positions that made and lost the most.
+//
+// Corresponds with GET /api/perps/traders/{wallet}/markets (the `GetPerpsTradersByWalletMarkets` operationId).
+func (c *Client) GetPerpsTradersByWalletMarkets(ctx context.Context, wallet string, params *GetPerpsTradersByWalletMarketsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetPerpsTradersByWalletMarketsRequest(c.Server, wallet, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetPerpsTradersByWalletOrders Perps orders of a wallet
+//
+// The orders a wallet placed over the last 90 days, the last placed first, each with what became of it. Page by passing `next_before` as `before` until it is null.
+//
+// Corresponds with GET /api/perps/traders/{wallet}/orders (the `GetPerpsTradersByWalletOrders` operationId).
+func (c *Client) GetPerpsTradersByWalletOrders(ctx context.Context, wallet string, params *GetPerpsTradersByWalletOrdersParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetPerpsTradersByWalletOrdersRequest(c.Server, wallet, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetPerpsTradersByWalletPnl Perps PnL of a wallet over time
+//
+// The net PnL of a wallet: `points` has one per hour of the period with a result, or per day with `period=all`. `days` has every UTC day with a result since the first trade. Each point is the result of its own step, not a running total.
+//
+// Corresponds with GET /api/perps/traders/{wallet}/pnl (the `GetPerpsTradersByWalletPnl` operationId).
+func (c *Client) GetPerpsTradersByWalletPnl(ctx context.Context, wallet string, params *GetPerpsTradersByWalletPnlParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetPerpsTradersByWalletPnlRequest(c.Server, wallet, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetPerpsTradersByWalletPositions Open perps positions of a wallet
+//
+// Every position a wallet has open now, the largest first, valued at its market's last mark. Each comes with its liquidation price and the nearest stop and take-profit waiting on it.
+//
+// Corresponds with GET /api/perps/traders/{wallet}/positions (the `GetPerpsTradersByWalletPositions` operationId).
+func (c *Client) GetPerpsTradersByWalletPositions(ctx context.Context, wallet string, params *GetPerpsTradersByWalletPositionsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetPerpsTradersByWalletPositionsRequest(c.Server, wallet, params)
 	if err != nil {
 		return nil, err
 	}
@@ -11938,6 +15827,2725 @@ func NewGetOhlcvRequest(server string, params *GetOhlcvParams) (*http.Request, e
 	return req, nil
 }
 
+// NewGetPerpsFeedRequest constructs an http.Request for the GetPerpsFeed method
+func NewGetPerpsFeedRequest(server string, params *GetPerpsFeedParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/perps/feed"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Venue != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "venue", *params.Venue, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Market != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "market", *params.Market, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Side != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "side", *params.Side, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Action != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "action", *params.Action, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.MinUsd != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "min_usd", *params.MinUsd, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Scope != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "scope", *params.Scope, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.TrackedOnly != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "tracked_only", *params.TrackedOnly, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetPerpsMarketsRequest constructs an http.Request for the GetPerpsMarkets method
+func NewGetPerpsMarketsRequest(server string, params *GetPerpsMarketsParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/perps/markets"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Venue != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "venue", *params.Venue, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetPerpsMarketsBySymbolRequest constructs an http.Request for the GetPerpsMarketsBySymbol method
+func NewGetPerpsMarketsBySymbolRequest(server string, symbol string, params *GetPerpsMarketsBySymbolParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "symbol", symbol, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/perps/markets/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Venue != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "venue", *params.Venue, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetPerpsMarketsBySymbolBookRequest constructs an http.Request for the GetPerpsMarketsBySymbolBook method
+func NewGetPerpsMarketsBySymbolBookRequest(server string, symbol string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "symbol", symbol, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/perps/markets/" + pathParam0 + "/book"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetPerpsMarketsBySymbolCandlesRequest constructs an http.Request for the GetPerpsMarketsBySymbolCandles method
+func NewGetPerpsMarketsBySymbolCandlesRequest(server string, symbol string, params *GetPerpsMarketsBySymbolCandlesParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "symbol", symbol, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/perps/markets/" + pathParam0 + "/candles"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Interval != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "interval", *params.Interval, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Venue != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "venue", *params.Venue, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Price != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "price", *params.Price, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PriceVenue != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "price_venue", *params.PriceVenue, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.From != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "from", *params.From, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.To != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "to", *params.To, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetPerpsMarketsBySymbolFundingRequest constructs an http.Request for the GetPerpsMarketsBySymbolFunding method
+func NewGetPerpsMarketsBySymbolFundingRequest(server string, symbol string, params *GetPerpsMarketsBySymbolFundingParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "symbol", symbol, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/perps/markets/" + pathParam0 + "/funding"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Venue != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "venue", *params.Venue, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Hours != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "hours", *params.Hours, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetPerpsMarketsBySymbolLiquidationMapRequest constructs an http.Request for the GetPerpsMarketsBySymbolLiquidationMap method
+func NewGetPerpsMarketsBySymbolLiquidationMapRequest(server string, symbol string, params *GetPerpsMarketsBySymbolLiquidationMapParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "symbol", symbol, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/perps/markets/" + pathParam0 + "/liquidation-map"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Venue != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "venue", *params.Venue, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Group != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "group", *params.Group, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Period != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "period", *params.Period, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.TrackedOnly != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "tracked_only", *params.TrackedOnly, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetPerpsMarketsBySymbolLiquidationsRequest constructs an http.Request for the GetPerpsMarketsBySymbolLiquidations method
+func NewGetPerpsMarketsBySymbolLiquidationsRequest(server string, symbol string, params *GetPerpsMarketsBySymbolLiquidationsParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "symbol", symbol, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/perps/markets/" + pathParam0 + "/liquidations"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Venue != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "venue", *params.Venue, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Side != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "side", *params.Side, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.MinUsd != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "min_usd", *params.MinUsd, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Scope != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "scope", *params.Scope, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.TrackedOnly != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "tracked_only", *params.TrackedOnly, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Before != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "before", *params.Before, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetPerpsMarketsBySymbolOrdersRequest constructs an http.Request for the GetPerpsMarketsBySymbolOrders method
+func NewGetPerpsMarketsBySymbolOrdersRequest(server string, symbol string, params *GetPerpsMarketsBySymbolOrdersParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "symbol", symbol, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/perps/markets/" + pathParam0 + "/orders"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Venue != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "venue", *params.Venue, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Side != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "side", *params.Side, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Before != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "before", *params.Before, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetPerpsMarketsBySymbolPositionsRequest constructs an http.Request for the GetPerpsMarketsBySymbolPositions method
+func NewGetPerpsMarketsBySymbolPositionsRequest(server string, symbol string, params *GetPerpsMarketsBySymbolPositionsParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "symbol", symbol, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/perps/markets/" + pathParam0 + "/positions"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Venue != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "venue", *params.Venue, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Side != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "side", *params.Side, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Sort != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort", *params.Sort, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Order != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "order", *params.Order, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Offset != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "offset", *params.Offset, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetPerpsMarketsBySymbolTopTradersRequest constructs an http.Request for the GetPerpsMarketsBySymbolTopTraders method
+func NewGetPerpsMarketsBySymbolTopTradersRequest(server string, symbol string, params *GetPerpsMarketsBySymbolTopTradersParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "symbol", symbol, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/perps/markets/" + pathParam0 + "/top-traders"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Period != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "period", *params.Period, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Venue != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "venue", *params.Venue, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Unit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "unit", *params.Unit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetPerpsMarketsBySymbolTradesRequest constructs an http.Request for the GetPerpsMarketsBySymbolTrades method
+func NewGetPerpsMarketsBySymbolTradesRequest(server string, symbol string, params *GetPerpsMarketsBySymbolTradesParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "symbol", symbol, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/perps/markets/" + pathParam0 + "/trades"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Venue != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "venue", *params.Venue, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Side != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "side", *params.Side, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.MinUsd != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "min_usd", *params.MinUsd, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Scope != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "scope", *params.Scope, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.TrackedOnly != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "tracked_only", *params.TrackedOnly, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Before != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "before", *params.Before, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetPerpsOverviewRequest constructs an http.Request for the GetPerpsOverview method
+func NewGetPerpsOverviewRequest(server string, params *GetPerpsOverviewParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/perps/overview"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Period != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "period", *params.Period, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetPerpsPositioningRequest constructs an http.Request for the GetPerpsPositioning method
+func NewGetPerpsPositioningRequest(server string, params *GetPerpsPositioningParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/perps/positioning"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Period != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "period", *params.Period, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Venue != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "venue", *params.Venue, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetPerpsTradersRequest constructs an http.Request for the GetPerpsTraders method
+func NewGetPerpsTradersRequest(server string, params *GetPerpsTradersParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/perps/traders"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Period != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "period", *params.Period, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Venue != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "venue", *params.Venue, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Unit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "unit", *params.Unit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Scope != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "scope", *params.Scope, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Search != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "search", *params.Search, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Market != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "market", *params.Market, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Side != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "side", *params.Side, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Tag != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "tag", *params.Tag, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Sort != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort", *params.Sort, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Order != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "order", *params.Order, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.MinNetPnl != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "min_net_pnl", *params.MinNetPnl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.MaxNetPnl != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "max_net_pnl", *params.MaxNetPnl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.MinReturn != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "min_return", *params.MinReturn, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.MaxReturn != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "max_return", *params.MaxReturn, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.MinWinRate != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "min_win_rate", *params.MinWinRate, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.MaxWinRate != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "max_win_rate", *params.MaxWinRate, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.MinProfitFactor != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "min_profit_factor", *params.MinProfitFactor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.MaxProfitFactor != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "max_profit_factor", *params.MaxProfitFactor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.MinVolume != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "min_volume", *params.MinVolume, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.MaxVolume != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "max_volume", *params.MaxVolume, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.MinFunding != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "min_funding", *params.MinFunding, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.MaxFunding != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "max_funding", *params.MaxFunding, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.MinMakerShare != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "min_maker_share", *params.MinMakerShare, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.MaxMakerShare != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "max_maker_share", *params.MaxMakerShare, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.MinLongShare != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "min_long_share", *params.MinLongShare, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.MaxLongShare != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "max_long_share", *params.MaxLongShare, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.MinClosed != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "min_closed", *params.MinClosed, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.MaxClosed != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "max_closed", *params.MaxClosed, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.MinFills != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "min_fills", *params.MinFills, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.MaxFills != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "max_fills", *params.MaxFills, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.MinActiveDays != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "min_active_days", *params.MinActiveDays, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.MaxActiveDays != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "max_active_days", *params.MaxActiveDays, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.MinMarkets != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "min_markets", *params.MinMarkets, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.MaxMarkets != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "max_markets", *params.MaxMarkets, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.MinMedianHold != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "min_median_hold", *params.MinMedianHold, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.MaxMedianHold != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "max_median_hold", *params.MaxMedianHold, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.MinMedianLeverage != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "min_median_leverage", *params.MinMedianLeverage, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.MaxMedianLeverage != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "max_median_leverage", *params.MaxMedianLeverage, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.MinDrawdown != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "min_drawdown", *params.MinDrawdown, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.MaxDrawdown != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "max_drawdown", *params.MaxDrawdown, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.MinLiquidations != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "min_liquidations", *params.MinLiquidations, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.MaxLiquidations != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "max_liquidations", *params.MaxLiquidations, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.MinSizeHeld != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "min_size_held", *params.MinSizeHeld, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.MaxSizeHeld != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "max_size_held", *params.MaxSizeHeld, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.MinOpenPnl != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "min_open_pnl", *params.MinOpenPnl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.MaxOpenPnl != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "max_open_pnl", *params.MaxOpenPnl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.MinNearestLiquidation != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "min_nearest_liquidation", *params.MinNearestLiquidation, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.MaxNearestLiquidation != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "max_nearest_liquidation", *params.MaxNearestLiquidation, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Offset != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "offset", *params.Offset, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetPerpsTradersByWalletRequest constructs an http.Request for the GetPerpsTradersByWallet method
+func NewGetPerpsTradersByWalletRequest(server string, wallet string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "wallet", wallet, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/perps/traders/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetPerpsTradersByWalletClosedRequest constructs an http.Request for the GetPerpsTradersByWalletClosed method
+func NewGetPerpsTradersByWalletClosedRequest(server string, wallet string, params *GetPerpsTradersByWalletClosedParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "wallet", wallet, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/perps/traders/" + pathParam0 + "/closed"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Venue != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "venue", *params.Venue, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Market != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "market", *params.Market, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Side != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "side", *params.Side, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Before != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "before", *params.Before, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetPerpsTradersByWalletFillsRequest constructs an http.Request for the GetPerpsTradersByWalletFills method
+func NewGetPerpsTradersByWalletFillsRequest(server string, wallet string, params *GetPerpsTradersByWalletFillsParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "wallet", wallet, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/perps/traders/" + pathParam0 + "/fills"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Venue != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "venue", *params.Venue, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Market != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "market", *params.Market, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Side != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "side", *params.Side, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Before != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "before", *params.Before, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetPerpsTradersByWalletFundingRequest constructs an http.Request for the GetPerpsTradersByWalletFunding method
+func NewGetPerpsTradersByWalletFundingRequest(server string, wallet string, params *GetPerpsTradersByWalletFundingParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "wallet", wallet, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/perps/traders/" + pathParam0 + "/funding"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Venue != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "venue", *params.Venue, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Market != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "market", *params.Market, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Side != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "side", *params.Side, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Before != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "before", *params.Before, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetPerpsTradersByWalletLiquidationsRequest constructs an http.Request for the GetPerpsTradersByWalletLiquidations method
+func NewGetPerpsTradersByWalletLiquidationsRequest(server string, wallet string, params *GetPerpsTradersByWalletLiquidationsParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "wallet", wallet, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/perps/traders/" + pathParam0 + "/liquidations"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Venue != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "venue", *params.Venue, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Market != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "market", *params.Market, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Side != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "side", *params.Side, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Before != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "before", *params.Before, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetPerpsTradersByWalletMarketsRequest constructs an http.Request for the GetPerpsTradersByWalletMarkets method
+func NewGetPerpsTradersByWalletMarketsRequest(server string, wallet string, params *GetPerpsTradersByWalletMarketsParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "wallet", wallet, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/perps/traders/" + pathParam0 + "/markets"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Period != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "period", *params.Period, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Venue != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "venue", *params.Venue, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetPerpsTradersByWalletOrdersRequest constructs an http.Request for the GetPerpsTradersByWalletOrders method
+func NewGetPerpsTradersByWalletOrdersRequest(server string, wallet string, params *GetPerpsTradersByWalletOrdersParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "wallet", wallet, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/perps/traders/" + pathParam0 + "/orders"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Venue != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "venue", *params.Venue, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Market != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "market", *params.Market, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Side != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "side", *params.Side, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Before != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "before", *params.Before, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetPerpsTradersByWalletPnlRequest constructs an http.Request for the GetPerpsTradersByWalletPnl method
+func NewGetPerpsTradersByWalletPnlRequest(server string, wallet string, params *GetPerpsTradersByWalletPnlParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "wallet", wallet, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/perps/traders/" + pathParam0 + "/pnl"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Period != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "period", *params.Period, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Venue != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "venue", *params.Venue, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetPerpsTradersByWalletPositionsRequest constructs an http.Request for the GetPerpsTradersByWalletPositions method
+func NewGetPerpsTradersByWalletPositionsRequest(server string, wallet string, params *GetPerpsTradersByWalletPositionsParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "wallet", wallet, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/perps/traders/" + pathParam0 + "/positions"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Venue != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "venue", *params.Venue, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewGetProgramLogosByProgramIDRequest constructs an http.Request for the GetProgramLogosByProgramID method
 func NewGetProgramLogosByProgramIDRequest(server string, programID string) (*http.Request, error) {
 	var err error
@@ -15417,6 +22025,222 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /api/ohlcv (the `GetOhlcv` operationId).
 	GetOhlcvWithResponse(ctx context.Context, params *GetOhlcvParams, reqEditors ...RequestEditorFn) (*GetOhlcvResponse, error)
 
+	// GetPerpsFeedWithResponse Last perps trades of every market
+	//
+	// The last trades of every market in three lists: positions opened or added to, closed or reduced, and liquidated. Each list is newest first, with its count and value over the last hour, both under the same filters. Market makers, and accounts with more than 1,000 orders or trades a day, are left out.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/perps/feed (the `GetPerpsFeed` operationId).
+	GetPerpsFeedWithResponse(ctx context.Context, params *GetPerpsFeedParams, reqEditors ...RequestEditorFn) (*GetPerpsFeedResponse, error)
+
+	// GetPerpsMarketsWithResponse Perps markets
+	//
+	// Every perpetual market of Phoenix, Jupiter and GMTrade, the most traded of the day first. A market several venues list is one row under one symbol, with their totals added up. The price is the mark of the venue with an order book, else of the one that trades it most.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/perps/markets (the `GetPerpsMarkets` operationId).
+	GetPerpsMarketsWithResponse(ctx context.Context, params *GetPerpsMarketsParams, reqEditors ...RequestEditorFn) (*GetPerpsMarketsResponse, error)
+
+	// GetPerpsMarketsBySymbolWithResponse One perps market
+	//
+	// One perpetual market with the state of each venue that lists it: mark and index price, open interest, side, hourly rates, largest leverage. What traded on it is given over 5 minutes, 1, 4 and 24 hours.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/perps/markets/{symbol} (the `GetPerpsMarketsBySymbol` operationId).
+	GetPerpsMarketsBySymbolWithResponse(ctx context.Context, symbol string, params *GetPerpsMarketsBySymbolParams, reqEditors ...RequestEditorFn) (*GetPerpsMarketsBySymbolResponse, error)
+
+	// GetPerpsMarketsBySymbolBookWithResponse Order book of a perps market
+	//
+	// The best 50 levels of each side of a market's order book on Phoenix, the one venue that has one. `order_size` is the part of a level that is orders left in the book, the rest being market makers' quotes.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/perps/markets/{symbol}/book (the `GetPerpsMarketsBySymbolBook` operationId).
+	GetPerpsMarketsBySymbolBookWithResponse(ctx context.Context, symbol string, reqEditors ...RequestEditorFn) (*GetPerpsMarketsBySymbolBookResponse, error)
+
+	// GetPerpsMarketsBySymbolCandlesWithResponse Candles of a perps market
+	//
+	// Candles of a market, oldest first. The price is one venue's, named in `price_venue`: pass it back to keep a chart on that venue. The other figures add up every venue asked for. An interval in which nothing happened has no candle. To page back, pass the oldest `time` as `to` until `at_start` is true.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/perps/markets/{symbol}/candles (the `GetPerpsMarketsBySymbolCandles` operationId).
+	GetPerpsMarketsBySymbolCandlesWithResponse(ctx context.Context, symbol string, params *GetPerpsMarketsBySymbolCandlesParams, reqEditors ...RequestEditorFn) (*GetPerpsMarketsBySymbolCandlesResponse, error)
+
+	// GetPerpsMarketsBySymbolFundingWithResponse Funding of a perps market by hour
+	//
+	// What holding a position of a market cost each hour, venue by venue, the last hour first. Funding passes between longs and shorts, positive when the longs pay. Borrowing is what each side pays the pool. Both are shares of the position's value.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/perps/markets/{symbol}/funding (the `GetPerpsMarketsBySymbolFunding` operationId).
+	GetPerpsMarketsBySymbolFundingWithResponse(ctx context.Context, symbol string, params *GetPerpsMarketsBySymbolFundingParams, reqEditors ...RequestEditorFn) (*GetPerpsMarketsBySymbolFundingResponse, error)
+
+	// GetPerpsMarketsBySymbolLiquidationMapWithResponse Liquidation map of a perps market
+	//
+	// The value of the open positions a market would close by force at each distance from its mark, every other market held still. `moves` gives what a move of 2, 5, 10 and 20 percent each way would close. Market makers are left out of everyone's positions. `without_price_usd` is the part with no liquidation price.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/perps/markets/{symbol}/liquidation-map (the `GetPerpsMarketsBySymbolLiquidationMap` operationId).
+	GetPerpsMarketsBySymbolLiquidationMapWithResponse(ctx context.Context, symbol string, params *GetPerpsMarketsBySymbolLiquidationMapParams, reqEditors ...RequestEditorFn) (*GetPerpsMarketsBySymbolLiquidationMapResponse, error)
+
+	// GetPerpsMarketsBySymbolLiquidationsWithResponse Liquidations of a perps market
+	//
+	// The trades that closed a position by force on a market over the last 90 days, newest first. Page by passing `next_before` as `before` until it is null.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/perps/markets/{symbol}/liquidations (the `GetPerpsMarketsBySymbolLiquidations` operationId).
+	GetPerpsMarketsBySymbolLiquidationsWithResponse(ctx context.Context, symbol string, params *GetPerpsMarketsBySymbolLiquidationsParams, reqEditors ...RequestEditorFn) (*GetPerpsMarketsBySymbolLiquidationsResponse, error)
+
+	// GetPerpsMarketsBySymbolOrdersWithResponse Orders of a perps market
+	//
+	// The orders placed on a market over the last 90 days, the last placed first, each with what became of it. Orders that never wait (market, immediate or cancel), market makers, and accounts with more than 1,000 orders or trades a day are left out. Page by passing `next_before` as `before` until it is null.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/perps/markets/{symbol}/orders (the `GetPerpsMarketsBySymbolOrders` operationId).
+	GetPerpsMarketsBySymbolOrdersWithResponse(ctx context.Context, symbol string, params *GetPerpsMarketsBySymbolOrdersParams, reqEditors ...RequestEditorFn) (*GetPerpsMarketsBySymbolOrdersResponse, error)
+
+	// GetPerpsMarketsBySymbolPositionsWithResponse Open positions of a perps market
+	//
+	// The positions open now on a market, valued at its last mark, with how they split between longs and shorts. Market makers are left out.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/perps/markets/{symbol}/positions (the `GetPerpsMarketsBySymbolPositions` operationId).
+	GetPerpsMarketsBySymbolPositionsWithResponse(ctx context.Context, symbol string, params *GetPerpsMarketsBySymbolPositionsParams, reqEditors ...RequestEditorFn) (*GetPerpsMarketsBySymbolPositionsResponse, error)
+
+	// GetPerpsMarketsBySymbolTopTradersWithResponse Top traders of a perps market
+	//
+	// The traders of a market ranked on their net PnL there over a period, each with what it holds on it now.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/perps/markets/{symbol}/top-traders (the `GetPerpsMarketsBySymbolTopTraders` operationId).
+	GetPerpsMarketsBySymbolTopTradersWithResponse(ctx context.Context, symbol string, params *GetPerpsMarketsBySymbolTopTradersParams, reqEditors ...RequestEditorFn) (*GetPerpsMarketsBySymbolTopTradersResponse, error)
+
+	// GetPerpsMarketsBySymbolTradesWithResponse Trades of a perps market
+	//
+	// The trades of a market over the last 90 days, newest first. A row is all a transaction did to its trader's position; the makers on the other side are not listed. Page by passing `next_before` as `before` until it is null.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/perps/markets/{symbol}/trades (the `GetPerpsMarketsBySymbolTrades` operationId).
+	GetPerpsMarketsBySymbolTradesWithResponse(ctx context.Context, symbol string, params *GetPerpsMarketsBySymbolTradesParams, reqEditors ...RequestEditorFn) (*GetPerpsMarketsBySymbolTradesResponse, error)
+
+	// GetPerpsOverviewWithResponse Perps overview
+	//
+	// Volume, fees, liquidations, open interest and traders of a period, for all venues together and for each one. `previous` holds the same figures for the period just before. `points` cuts the period into steps of `step_seconds`, the running one included.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/perps/overview (the `GetPerpsOverview` operationId).
+	GetPerpsOverviewWithResponse(ctx context.Context, params *GetPerpsOverviewParams, reqEditors ...RequestEditorFn) (*GetPerpsOverviewResponse, error)
+
+	// GetPerpsPositioningWithResponse What the top 100 perps traders hold
+	//
+	// What the 100 traders with the best net PnL of a period hold now, market by market, beside everyone's side. On Phoenix, where every long faces a short, everyone means the traders who do not quote the market. On the other venues it is the venue's open interest.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/perps/positioning (the `GetPerpsPositioning` operationId).
+	GetPerpsPositioningWithResponse(ctx context.Context, params *GetPerpsPositioningParams, reqEditors ...RequestEditorFn) (*GetPerpsPositioningResponse, error)
+
+	// GetPerpsTradersWithResponse Perps leaderboard
+	//
+	// Perps traders ranked on one figure of a period, with what each holds now. Net PnL is realized PnL plus funding minus fees. A rank on win rate, return, profit factor, hold or leverage needs `min_closed` closed positions. Money is a `{sol, usd}` pair in lamports and micro-dollars, or micro-dollars alone when its name ends in `_usd`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/perps/traders (the `GetPerpsTraders` operationId).
+	GetPerpsTradersWithResponse(ctx context.Context, params *GetPerpsTradersParams, reqEditors ...RequestEditorFn) (*GetPerpsTradersResponse, error)
+
+	// GetPerpsTradersByWalletWithResponse Perps figures of a wallet
+	//
+	// The figures of a wallet over 1, 7 and 30 days and since its first trade, with what it holds now. There is one entry per venue, and one with an empty `venue` for all of them together. A wallet that never traded a perpetual answers `traded: false`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/perps/traders/{wallet} (the `GetPerpsTradersByWallet` operationId).
+	GetPerpsTradersByWalletWithResponse(ctx context.Context, wallet string, reqEditors ...RequestEditorFn) (*GetPerpsTradersByWalletResponse, error)
+
+	// GetPerpsTradersByWalletClosedWithResponse Closed perps positions of a wallet
+	//
+	// The positions a wallet closed, the last closed first, each from its opening to its close. Page by passing `next_before` as `before` until it is null.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/perps/traders/{wallet}/closed (the `GetPerpsTradersByWalletClosed` operationId).
+	GetPerpsTradersByWalletClosedWithResponse(ctx context.Context, wallet string, params *GetPerpsTradersByWalletClosedParams, reqEditors ...RequestEditorFn) (*GetPerpsTradersByWalletClosedResponse, error)
+
+	// GetPerpsTradersByWalletFillsWithResponse Perps trades of a wallet
+	//
+	// The trades of a wallet over the last 90 days, newest first, one row for all a transaction did to one position. `realized` is before fees and funding, null when nothing was closed or when its cost is not known. Page by passing `next_before` as `before` until it is null.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/perps/traders/{wallet}/fills (the `GetPerpsTradersByWalletFills` operationId).
+	GetPerpsTradersByWalletFillsWithResponse(ctx context.Context, wallet string, params *GetPerpsTradersByWalletFillsParams, reqEditors ...RequestEditorFn) (*GetPerpsTradersByWalletFillsResponse, error)
+
+	// GetPerpsTradersByWalletFundingWithResponse Funding payments of a wallet
+	//
+	// The funding a wallet received or paid over the last 90 days, newest first, a negative amount being paid. Jupiter has no funding. Page by passing `next_before` as `before` until it is null.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/perps/traders/{wallet}/funding (the `GetPerpsTradersByWalletFunding` operationId).
+	GetPerpsTradersByWalletFundingWithResponse(ctx context.Context, wallet string, params *GetPerpsTradersByWalletFundingParams, reqEditors ...RequestEditorFn) (*GetPerpsTradersByWalletFundingResponse, error)
+
+	// GetPerpsTradersByWalletLiquidationsWithResponse Liquidations of a wallet
+	//
+	// The trades that closed a wallet's positions by force over the last 90 days, newest first. Page by passing `next_before` as `before` until it is null.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/perps/traders/{wallet}/liquidations (the `GetPerpsTradersByWalletLiquidations` operationId).
+	GetPerpsTradersByWalletLiquidationsWithResponse(ctx context.Context, wallet string, params *GetPerpsTradersByWalletLiquidationsParams, reqEditors ...RequestEditorFn) (*GetPerpsTradersByWalletLiquidationsResponse, error)
+
+	// GetPerpsTradersByWalletMarketsWithResponse Perps results of a wallet by market
+	//
+	// What a wallet made on each market over a period, the best result first, longs and shorts apart. `best` and `worst` are the closed positions that made and lost the most.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/perps/traders/{wallet}/markets (the `GetPerpsTradersByWalletMarkets` operationId).
+	GetPerpsTradersByWalletMarketsWithResponse(ctx context.Context, wallet string, params *GetPerpsTradersByWalletMarketsParams, reqEditors ...RequestEditorFn) (*GetPerpsTradersByWalletMarketsResponse, error)
+
+	// GetPerpsTradersByWalletOrdersWithResponse Perps orders of a wallet
+	//
+	// The orders a wallet placed over the last 90 days, the last placed first, each with what became of it. Page by passing `next_before` as `before` until it is null.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/perps/traders/{wallet}/orders (the `GetPerpsTradersByWalletOrders` operationId).
+	GetPerpsTradersByWalletOrdersWithResponse(ctx context.Context, wallet string, params *GetPerpsTradersByWalletOrdersParams, reqEditors ...RequestEditorFn) (*GetPerpsTradersByWalletOrdersResponse, error)
+
+	// GetPerpsTradersByWalletPnlWithResponse Perps PnL of a wallet over time
+	//
+	// The net PnL of a wallet: `points` has one per hour of the period with a result, or per day with `period=all`. `days` has every UTC day with a result since the first trade. Each point is the result of its own step, not a running total.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/perps/traders/{wallet}/pnl (the `GetPerpsTradersByWalletPnl` operationId).
+	GetPerpsTradersByWalletPnlWithResponse(ctx context.Context, wallet string, params *GetPerpsTradersByWalletPnlParams, reqEditors ...RequestEditorFn) (*GetPerpsTradersByWalletPnlResponse, error)
+
+	// GetPerpsTradersByWalletPositionsWithResponse Open perps positions of a wallet
+	//
+	// Every position a wallet has open now, the largest first, valued at its market's last mark. Each comes with its liquidation price and the nearest stop and take-profit waiting on it.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/perps/traders/{wallet}/positions (the `GetPerpsTradersByWalletPositions` operationId).
+	GetPerpsTradersByWalletPositionsWithResponse(ctx context.Context, wallet string, params *GetPerpsTradersByWalletPositionsParams, reqEditors ...RequestEditorFn) (*GetPerpsTradersByWalletPositionsResponse, error)
+
 	// GetProgramLogosByProgramIDWithResponse Program logo image
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -18331,6 +25155,1431 @@ func (r GetOhlcvResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetOhlcvResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetPerpsFeedResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *PulsightInternalCoreDomainPerpsFeed
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetPerpsFeedResponse) GetJSON200() *PulsightInternalCoreDomainPerpsFeed {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetPerpsFeedResponse) GetJSON400() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetPerpsFeedResponse) GetJSON401() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON401
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetPerpsFeedResponse) GetJSON500() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetPerpsFeedResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetPerpsFeedResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetPerpsFeedResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetPerpsFeedResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetPerpsMarketsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *PulsightInternalCoreDomainPerpsMarketsPage
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetPerpsMarketsResponse) GetJSON200() *PulsightInternalCoreDomainPerpsMarketsPage {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetPerpsMarketsResponse) GetJSON400() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetPerpsMarketsResponse) GetJSON500() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetPerpsMarketsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetPerpsMarketsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetPerpsMarketsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetPerpsMarketsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetPerpsMarketsBySymbolResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *PulsightInternalCoreDomainPerpsMarketDetail
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetPerpsMarketsBySymbolResponse) GetJSON200() *PulsightInternalCoreDomainPerpsMarketDetail {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetPerpsMarketsBySymbolResponse) GetJSON400() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetPerpsMarketsBySymbolResponse) GetJSON404() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetPerpsMarketsBySymbolResponse) GetJSON500() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetPerpsMarketsBySymbolResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetPerpsMarketsBySymbolResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetPerpsMarketsBySymbolResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetPerpsMarketsBySymbolResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetPerpsMarketsBySymbolBookResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *PulsightInternalCoreDomainPerpsLadder
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetPerpsMarketsBySymbolBookResponse) GetJSON200() *PulsightInternalCoreDomainPerpsLadder {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetPerpsMarketsBySymbolBookResponse) GetJSON400() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetPerpsMarketsBySymbolBookResponse) GetJSON404() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetPerpsMarketsBySymbolBookResponse) GetJSON500() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetPerpsMarketsBySymbolBookResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetPerpsMarketsBySymbolBookResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetPerpsMarketsBySymbolBookResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetPerpsMarketsBySymbolBookResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetPerpsMarketsBySymbolCandlesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *PulsightInternalCoreDomainPerpsCandlePage
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetPerpsMarketsBySymbolCandlesResponse) GetJSON200() *PulsightInternalCoreDomainPerpsCandlePage {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetPerpsMarketsBySymbolCandlesResponse) GetJSON400() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetPerpsMarketsBySymbolCandlesResponse) GetJSON404() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetPerpsMarketsBySymbolCandlesResponse) GetJSON500() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetPerpsMarketsBySymbolCandlesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetPerpsMarketsBySymbolCandlesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetPerpsMarketsBySymbolCandlesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetPerpsMarketsBySymbolCandlesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetPerpsMarketsBySymbolFundingResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *PulsightInternalCoreDomainPerpsFundingHistory
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetPerpsMarketsBySymbolFundingResponse) GetJSON200() *PulsightInternalCoreDomainPerpsFundingHistory {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetPerpsMarketsBySymbolFundingResponse) GetJSON400() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetPerpsMarketsBySymbolFundingResponse) GetJSON404() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetPerpsMarketsBySymbolFundingResponse) GetJSON500() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetPerpsMarketsBySymbolFundingResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetPerpsMarketsBySymbolFundingResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetPerpsMarketsBySymbolFundingResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetPerpsMarketsBySymbolFundingResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetPerpsMarketsBySymbolLiquidationMapResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *PulsightInternalCoreDomainPerpsLiquidationMap
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetPerpsMarketsBySymbolLiquidationMapResponse) GetJSON200() *PulsightInternalCoreDomainPerpsLiquidationMap {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetPerpsMarketsBySymbolLiquidationMapResponse) GetJSON400() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetPerpsMarketsBySymbolLiquidationMapResponse) GetJSON401() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetPerpsMarketsBySymbolLiquidationMapResponse) GetJSON404() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetPerpsMarketsBySymbolLiquidationMapResponse) GetJSON500() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetPerpsMarketsBySymbolLiquidationMapResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetPerpsMarketsBySymbolLiquidationMapResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetPerpsMarketsBySymbolLiquidationMapResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetPerpsMarketsBySymbolLiquidationMapResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetPerpsMarketsBySymbolLiquidationsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *PulsightInternalCoreDomainPerpsTradePage
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetPerpsMarketsBySymbolLiquidationsResponse) GetJSON200() *PulsightInternalCoreDomainPerpsTradePage {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetPerpsMarketsBySymbolLiquidationsResponse) GetJSON400() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetPerpsMarketsBySymbolLiquidationsResponse) GetJSON401() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetPerpsMarketsBySymbolLiquidationsResponse) GetJSON404() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetPerpsMarketsBySymbolLiquidationsResponse) GetJSON500() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetPerpsMarketsBySymbolLiquidationsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetPerpsMarketsBySymbolLiquidationsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetPerpsMarketsBySymbolLiquidationsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetPerpsMarketsBySymbolLiquidationsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetPerpsMarketsBySymbolOrdersResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *PulsightInternalCoreDomainPerpsOrderPage
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetPerpsMarketsBySymbolOrdersResponse) GetJSON200() *PulsightInternalCoreDomainPerpsOrderPage {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetPerpsMarketsBySymbolOrdersResponse) GetJSON400() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetPerpsMarketsBySymbolOrdersResponse) GetJSON404() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetPerpsMarketsBySymbolOrdersResponse) GetJSON500() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetPerpsMarketsBySymbolOrdersResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetPerpsMarketsBySymbolOrdersResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetPerpsMarketsBySymbolOrdersResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetPerpsMarketsBySymbolOrdersResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetPerpsMarketsBySymbolPositionsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *PulsightInternalCoreDomainPerpsPositionPage
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetPerpsMarketsBySymbolPositionsResponse) GetJSON200() *PulsightInternalCoreDomainPerpsPositionPage {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetPerpsMarketsBySymbolPositionsResponse) GetJSON400() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetPerpsMarketsBySymbolPositionsResponse) GetJSON404() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetPerpsMarketsBySymbolPositionsResponse) GetJSON500() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetPerpsMarketsBySymbolPositionsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetPerpsMarketsBySymbolPositionsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetPerpsMarketsBySymbolPositionsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetPerpsMarketsBySymbolPositionsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetPerpsMarketsBySymbolTopTradersResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *PulsightInternalCoreDomainPerpsMarketTraders
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetPerpsMarketsBySymbolTopTradersResponse) GetJSON200() *PulsightInternalCoreDomainPerpsMarketTraders {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetPerpsMarketsBySymbolTopTradersResponse) GetJSON400() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetPerpsMarketsBySymbolTopTradersResponse) GetJSON404() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetPerpsMarketsBySymbolTopTradersResponse) GetJSON500() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetPerpsMarketsBySymbolTopTradersResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetPerpsMarketsBySymbolTopTradersResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetPerpsMarketsBySymbolTopTradersResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetPerpsMarketsBySymbolTopTradersResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetPerpsMarketsBySymbolTradesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *PulsightInternalCoreDomainPerpsTradePage
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetPerpsMarketsBySymbolTradesResponse) GetJSON200() *PulsightInternalCoreDomainPerpsTradePage {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetPerpsMarketsBySymbolTradesResponse) GetJSON400() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetPerpsMarketsBySymbolTradesResponse) GetJSON401() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetPerpsMarketsBySymbolTradesResponse) GetJSON404() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetPerpsMarketsBySymbolTradesResponse) GetJSON500() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetPerpsMarketsBySymbolTradesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetPerpsMarketsBySymbolTradesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetPerpsMarketsBySymbolTradesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetPerpsMarketsBySymbolTradesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetPerpsOverviewResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *PulsightInternalCoreDomainPerpsOverview
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetPerpsOverviewResponse) GetJSON200() *PulsightInternalCoreDomainPerpsOverview {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetPerpsOverviewResponse) GetJSON400() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetPerpsOverviewResponse) GetJSON500() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetPerpsOverviewResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetPerpsOverviewResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetPerpsOverviewResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetPerpsOverviewResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetPerpsPositioningResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *PulsightInternalCoreDomainPerpsPositioning
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetPerpsPositioningResponse) GetJSON200() *PulsightInternalCoreDomainPerpsPositioning {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetPerpsPositioningResponse) GetJSON400() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetPerpsPositioningResponse) GetJSON500() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetPerpsPositioningResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetPerpsPositioningResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetPerpsPositioningResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetPerpsPositioningResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetPerpsTradersResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *PulsightInternalCoreDomainPerpsBoardPage
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetPerpsTradersResponse) GetJSON200() *PulsightInternalCoreDomainPerpsBoardPage {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetPerpsTradersResponse) GetJSON400() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetPerpsTradersResponse) GetJSON404() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetPerpsTradersResponse) GetJSON500() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetPerpsTradersResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetPerpsTradersResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetPerpsTradersResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetPerpsTradersResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetPerpsTradersByWalletResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *PulsightInternalCoreDomainPerpsTraderPage
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetPerpsTradersByWalletResponse) GetJSON200() *PulsightInternalCoreDomainPerpsTraderPage {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetPerpsTradersByWalletResponse) GetJSON400() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetPerpsTradersByWalletResponse) GetJSON500() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetPerpsTradersByWalletResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetPerpsTradersByWalletResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetPerpsTradersByWalletResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetPerpsTradersByWalletResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetPerpsTradersByWalletClosedResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *PulsightInternalCoreDomainPerpsClosedPage
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetPerpsTradersByWalletClosedResponse) GetJSON200() *PulsightInternalCoreDomainPerpsClosedPage {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetPerpsTradersByWalletClosedResponse) GetJSON400() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetPerpsTradersByWalletClosedResponse) GetJSON500() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetPerpsTradersByWalletClosedResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetPerpsTradersByWalletClosedResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetPerpsTradersByWalletClosedResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetPerpsTradersByWalletClosedResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetPerpsTradersByWalletFillsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *PulsightInternalCoreDomainPerpsTradePage
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetPerpsTradersByWalletFillsResponse) GetJSON200() *PulsightInternalCoreDomainPerpsTradePage {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetPerpsTradersByWalletFillsResponse) GetJSON400() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetPerpsTradersByWalletFillsResponse) GetJSON500() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetPerpsTradersByWalletFillsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetPerpsTradersByWalletFillsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetPerpsTradersByWalletFillsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetPerpsTradersByWalletFillsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetPerpsTradersByWalletFundingResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *PulsightInternalCoreDomainPerpsFundingPage
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetPerpsTradersByWalletFundingResponse) GetJSON200() *PulsightInternalCoreDomainPerpsFundingPage {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetPerpsTradersByWalletFundingResponse) GetJSON400() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetPerpsTradersByWalletFundingResponse) GetJSON500() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetPerpsTradersByWalletFundingResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetPerpsTradersByWalletFundingResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetPerpsTradersByWalletFundingResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetPerpsTradersByWalletFundingResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetPerpsTradersByWalletLiquidationsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *PulsightInternalCoreDomainPerpsTradePage
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetPerpsTradersByWalletLiquidationsResponse) GetJSON200() *PulsightInternalCoreDomainPerpsTradePage {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetPerpsTradersByWalletLiquidationsResponse) GetJSON400() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetPerpsTradersByWalletLiquidationsResponse) GetJSON500() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetPerpsTradersByWalletLiquidationsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetPerpsTradersByWalletLiquidationsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetPerpsTradersByWalletLiquidationsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetPerpsTradersByWalletLiquidationsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetPerpsTradersByWalletMarketsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *PulsightInternalCoreDomainPerpsTraderMarkets
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetPerpsTradersByWalletMarketsResponse) GetJSON200() *PulsightInternalCoreDomainPerpsTraderMarkets {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetPerpsTradersByWalletMarketsResponse) GetJSON400() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetPerpsTradersByWalletMarketsResponse) GetJSON500() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetPerpsTradersByWalletMarketsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetPerpsTradersByWalletMarketsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetPerpsTradersByWalletMarketsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetPerpsTradersByWalletMarketsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetPerpsTradersByWalletOrdersResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *PulsightInternalCoreDomainPerpsOrderPage
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetPerpsTradersByWalletOrdersResponse) GetJSON200() *PulsightInternalCoreDomainPerpsOrderPage {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetPerpsTradersByWalletOrdersResponse) GetJSON400() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetPerpsTradersByWalletOrdersResponse) GetJSON500() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetPerpsTradersByWalletOrdersResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetPerpsTradersByWalletOrdersResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetPerpsTradersByWalletOrdersResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetPerpsTradersByWalletOrdersResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetPerpsTradersByWalletPnlResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *PulsightInternalCoreDomainPerpsPnlSeries
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetPerpsTradersByWalletPnlResponse) GetJSON200() *PulsightInternalCoreDomainPerpsPnlSeries {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetPerpsTradersByWalletPnlResponse) GetJSON400() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetPerpsTradersByWalletPnlResponse) GetJSON500() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetPerpsTradersByWalletPnlResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetPerpsTradersByWalletPnlResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetPerpsTradersByWalletPnlResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetPerpsTradersByWalletPnlResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetPerpsTradersByWalletPositionsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *PulsightInternalCoreDomainPerpsTraderPositions
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetPerpsTradersByWalletPositionsResponse) GetJSON200() *PulsightInternalCoreDomainPerpsTraderPositions {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetPerpsTradersByWalletPositionsResponse) GetJSON400() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetPerpsTradersByWalletPositionsResponse) GetJSON500() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetPerpsTradersByWalletPositionsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetPerpsTradersByWalletPositionsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetPerpsTradersByWalletPositionsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetPerpsTradersByWalletPositionsResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -21996,6 +30245,366 @@ func (c *ClientWithResponses) GetOhlcvWithResponse(ctx context.Context, params *
 	return ParseGetOhlcvResponse(rsp)
 }
 
+// GetPerpsFeedWithResponse Last perps trades of every market
+//
+// The last trades of every market in three lists: positions opened or added to, closed or reduced, and liquidated. Each list is newest first, with its count and value over the last hour, both under the same filters. Market makers, and accounts with more than 1,000 orders or trades a day, are left out.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/perps/feed (the `GetPerpsFeed` operationId).
+func (c *ClientWithResponses) GetPerpsFeedWithResponse(ctx context.Context, params *GetPerpsFeedParams, reqEditors ...RequestEditorFn) (*GetPerpsFeedResponse, error) {
+	rsp, err := c.GetPerpsFeed(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetPerpsFeedResponse(rsp)
+}
+
+// GetPerpsMarketsWithResponse Perps markets
+//
+// Every perpetual market of Phoenix, Jupiter and GMTrade, the most traded of the day first. A market several venues list is one row under one symbol, with their totals added up. The price is the mark of the venue with an order book, else of the one that trades it most.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/perps/markets (the `GetPerpsMarkets` operationId).
+func (c *ClientWithResponses) GetPerpsMarketsWithResponse(ctx context.Context, params *GetPerpsMarketsParams, reqEditors ...RequestEditorFn) (*GetPerpsMarketsResponse, error) {
+	rsp, err := c.GetPerpsMarkets(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetPerpsMarketsResponse(rsp)
+}
+
+// GetPerpsMarketsBySymbolWithResponse One perps market
+//
+// One perpetual market with the state of each venue that lists it: mark and index price, open interest, side, hourly rates, largest leverage. What traded on it is given over 5 minutes, 1, 4 and 24 hours.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/perps/markets/{symbol} (the `GetPerpsMarketsBySymbol` operationId).
+func (c *ClientWithResponses) GetPerpsMarketsBySymbolWithResponse(ctx context.Context, symbol string, params *GetPerpsMarketsBySymbolParams, reqEditors ...RequestEditorFn) (*GetPerpsMarketsBySymbolResponse, error) {
+	rsp, err := c.GetPerpsMarketsBySymbol(ctx, symbol, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetPerpsMarketsBySymbolResponse(rsp)
+}
+
+// GetPerpsMarketsBySymbolBookWithResponse Order book of a perps market
+//
+// The best 50 levels of each side of a market's order book on Phoenix, the one venue that has one. `order_size` is the part of a level that is orders left in the book, the rest being market makers' quotes.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/perps/markets/{symbol}/book (the `GetPerpsMarketsBySymbolBook` operationId).
+func (c *ClientWithResponses) GetPerpsMarketsBySymbolBookWithResponse(ctx context.Context, symbol string, reqEditors ...RequestEditorFn) (*GetPerpsMarketsBySymbolBookResponse, error) {
+	rsp, err := c.GetPerpsMarketsBySymbolBook(ctx, symbol, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetPerpsMarketsBySymbolBookResponse(rsp)
+}
+
+// GetPerpsMarketsBySymbolCandlesWithResponse Candles of a perps market
+//
+// Candles of a market, oldest first. The price is one venue's, named in `price_venue`: pass it back to keep a chart on that venue. The other figures add up every venue asked for. An interval in which nothing happened has no candle. To page back, pass the oldest `time` as `to` until `at_start` is true.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/perps/markets/{symbol}/candles (the `GetPerpsMarketsBySymbolCandles` operationId).
+func (c *ClientWithResponses) GetPerpsMarketsBySymbolCandlesWithResponse(ctx context.Context, symbol string, params *GetPerpsMarketsBySymbolCandlesParams, reqEditors ...RequestEditorFn) (*GetPerpsMarketsBySymbolCandlesResponse, error) {
+	rsp, err := c.GetPerpsMarketsBySymbolCandles(ctx, symbol, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetPerpsMarketsBySymbolCandlesResponse(rsp)
+}
+
+// GetPerpsMarketsBySymbolFundingWithResponse Funding of a perps market by hour
+//
+// What holding a position of a market cost each hour, venue by venue, the last hour first. Funding passes between longs and shorts, positive when the longs pay. Borrowing is what each side pays the pool. Both are shares of the position's value.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/perps/markets/{symbol}/funding (the `GetPerpsMarketsBySymbolFunding` operationId).
+func (c *ClientWithResponses) GetPerpsMarketsBySymbolFundingWithResponse(ctx context.Context, symbol string, params *GetPerpsMarketsBySymbolFundingParams, reqEditors ...RequestEditorFn) (*GetPerpsMarketsBySymbolFundingResponse, error) {
+	rsp, err := c.GetPerpsMarketsBySymbolFunding(ctx, symbol, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetPerpsMarketsBySymbolFundingResponse(rsp)
+}
+
+// GetPerpsMarketsBySymbolLiquidationMapWithResponse Liquidation map of a perps market
+//
+// The value of the open positions a market would close by force at each distance from its mark, every other market held still. `moves` gives what a move of 2, 5, 10 and 20 percent each way would close. Market makers are left out of everyone's positions. `without_price_usd` is the part with no liquidation price.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/perps/markets/{symbol}/liquidation-map (the `GetPerpsMarketsBySymbolLiquidationMap` operationId).
+func (c *ClientWithResponses) GetPerpsMarketsBySymbolLiquidationMapWithResponse(ctx context.Context, symbol string, params *GetPerpsMarketsBySymbolLiquidationMapParams, reqEditors ...RequestEditorFn) (*GetPerpsMarketsBySymbolLiquidationMapResponse, error) {
+	rsp, err := c.GetPerpsMarketsBySymbolLiquidationMap(ctx, symbol, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetPerpsMarketsBySymbolLiquidationMapResponse(rsp)
+}
+
+// GetPerpsMarketsBySymbolLiquidationsWithResponse Liquidations of a perps market
+//
+// The trades that closed a position by force on a market over the last 90 days, newest first. Page by passing `next_before` as `before` until it is null.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/perps/markets/{symbol}/liquidations (the `GetPerpsMarketsBySymbolLiquidations` operationId).
+func (c *ClientWithResponses) GetPerpsMarketsBySymbolLiquidationsWithResponse(ctx context.Context, symbol string, params *GetPerpsMarketsBySymbolLiquidationsParams, reqEditors ...RequestEditorFn) (*GetPerpsMarketsBySymbolLiquidationsResponse, error) {
+	rsp, err := c.GetPerpsMarketsBySymbolLiquidations(ctx, symbol, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetPerpsMarketsBySymbolLiquidationsResponse(rsp)
+}
+
+// GetPerpsMarketsBySymbolOrdersWithResponse Orders of a perps market
+//
+// The orders placed on a market over the last 90 days, the last placed first, each with what became of it. Orders that never wait (market, immediate or cancel), market makers, and accounts with more than 1,000 orders or trades a day are left out. Page by passing `next_before` as `before` until it is null.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/perps/markets/{symbol}/orders (the `GetPerpsMarketsBySymbolOrders` operationId).
+func (c *ClientWithResponses) GetPerpsMarketsBySymbolOrdersWithResponse(ctx context.Context, symbol string, params *GetPerpsMarketsBySymbolOrdersParams, reqEditors ...RequestEditorFn) (*GetPerpsMarketsBySymbolOrdersResponse, error) {
+	rsp, err := c.GetPerpsMarketsBySymbolOrders(ctx, symbol, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetPerpsMarketsBySymbolOrdersResponse(rsp)
+}
+
+// GetPerpsMarketsBySymbolPositionsWithResponse Open positions of a perps market
+//
+// The positions open now on a market, valued at its last mark, with how they split between longs and shorts. Market makers are left out.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/perps/markets/{symbol}/positions (the `GetPerpsMarketsBySymbolPositions` operationId).
+func (c *ClientWithResponses) GetPerpsMarketsBySymbolPositionsWithResponse(ctx context.Context, symbol string, params *GetPerpsMarketsBySymbolPositionsParams, reqEditors ...RequestEditorFn) (*GetPerpsMarketsBySymbolPositionsResponse, error) {
+	rsp, err := c.GetPerpsMarketsBySymbolPositions(ctx, symbol, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetPerpsMarketsBySymbolPositionsResponse(rsp)
+}
+
+// GetPerpsMarketsBySymbolTopTradersWithResponse Top traders of a perps market
+//
+// The traders of a market ranked on their net PnL there over a period, each with what it holds on it now.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/perps/markets/{symbol}/top-traders (the `GetPerpsMarketsBySymbolTopTraders` operationId).
+func (c *ClientWithResponses) GetPerpsMarketsBySymbolTopTradersWithResponse(ctx context.Context, symbol string, params *GetPerpsMarketsBySymbolTopTradersParams, reqEditors ...RequestEditorFn) (*GetPerpsMarketsBySymbolTopTradersResponse, error) {
+	rsp, err := c.GetPerpsMarketsBySymbolTopTraders(ctx, symbol, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetPerpsMarketsBySymbolTopTradersResponse(rsp)
+}
+
+// GetPerpsMarketsBySymbolTradesWithResponse Trades of a perps market
+//
+// The trades of a market over the last 90 days, newest first. A row is all a transaction did to its trader's position; the makers on the other side are not listed. Page by passing `next_before` as `before` until it is null.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/perps/markets/{symbol}/trades (the `GetPerpsMarketsBySymbolTrades` operationId).
+func (c *ClientWithResponses) GetPerpsMarketsBySymbolTradesWithResponse(ctx context.Context, symbol string, params *GetPerpsMarketsBySymbolTradesParams, reqEditors ...RequestEditorFn) (*GetPerpsMarketsBySymbolTradesResponse, error) {
+	rsp, err := c.GetPerpsMarketsBySymbolTrades(ctx, symbol, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetPerpsMarketsBySymbolTradesResponse(rsp)
+}
+
+// GetPerpsOverviewWithResponse Perps overview
+//
+// Volume, fees, liquidations, open interest and traders of a period, for all venues together and for each one. `previous` holds the same figures for the period just before. `points` cuts the period into steps of `step_seconds`, the running one included.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/perps/overview (the `GetPerpsOverview` operationId).
+func (c *ClientWithResponses) GetPerpsOverviewWithResponse(ctx context.Context, params *GetPerpsOverviewParams, reqEditors ...RequestEditorFn) (*GetPerpsOverviewResponse, error) {
+	rsp, err := c.GetPerpsOverview(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetPerpsOverviewResponse(rsp)
+}
+
+// GetPerpsPositioningWithResponse What the top 100 perps traders hold
+//
+// What the 100 traders with the best net PnL of a period hold now, market by market, beside everyone's side. On Phoenix, where every long faces a short, everyone means the traders who do not quote the market. On the other venues it is the venue's open interest.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/perps/positioning (the `GetPerpsPositioning` operationId).
+func (c *ClientWithResponses) GetPerpsPositioningWithResponse(ctx context.Context, params *GetPerpsPositioningParams, reqEditors ...RequestEditorFn) (*GetPerpsPositioningResponse, error) {
+	rsp, err := c.GetPerpsPositioning(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetPerpsPositioningResponse(rsp)
+}
+
+// GetPerpsTradersWithResponse Perps leaderboard
+//
+// Perps traders ranked on one figure of a period, with what each holds now. Net PnL is realized PnL plus funding minus fees. A rank on win rate, return, profit factor, hold or leverage needs `min_closed` closed positions. Money is a `{sol, usd}` pair in lamports and micro-dollars, or micro-dollars alone when its name ends in `_usd`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/perps/traders (the `GetPerpsTraders` operationId).
+func (c *ClientWithResponses) GetPerpsTradersWithResponse(ctx context.Context, params *GetPerpsTradersParams, reqEditors ...RequestEditorFn) (*GetPerpsTradersResponse, error) {
+	rsp, err := c.GetPerpsTraders(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetPerpsTradersResponse(rsp)
+}
+
+// GetPerpsTradersByWalletWithResponse Perps figures of a wallet
+//
+// The figures of a wallet over 1, 7 and 30 days and since its first trade, with what it holds now. There is one entry per venue, and one with an empty `venue` for all of them together. A wallet that never traded a perpetual answers `traded: false`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/perps/traders/{wallet} (the `GetPerpsTradersByWallet` operationId).
+func (c *ClientWithResponses) GetPerpsTradersByWalletWithResponse(ctx context.Context, wallet string, reqEditors ...RequestEditorFn) (*GetPerpsTradersByWalletResponse, error) {
+	rsp, err := c.GetPerpsTradersByWallet(ctx, wallet, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetPerpsTradersByWalletResponse(rsp)
+}
+
+// GetPerpsTradersByWalletClosedWithResponse Closed perps positions of a wallet
+//
+// The positions a wallet closed, the last closed first, each from its opening to its close. Page by passing `next_before` as `before` until it is null.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/perps/traders/{wallet}/closed (the `GetPerpsTradersByWalletClosed` operationId).
+func (c *ClientWithResponses) GetPerpsTradersByWalletClosedWithResponse(ctx context.Context, wallet string, params *GetPerpsTradersByWalletClosedParams, reqEditors ...RequestEditorFn) (*GetPerpsTradersByWalletClosedResponse, error) {
+	rsp, err := c.GetPerpsTradersByWalletClosed(ctx, wallet, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetPerpsTradersByWalletClosedResponse(rsp)
+}
+
+// GetPerpsTradersByWalletFillsWithResponse Perps trades of a wallet
+//
+// The trades of a wallet over the last 90 days, newest first, one row for all a transaction did to one position. `realized` is before fees and funding, null when nothing was closed or when its cost is not known. Page by passing `next_before` as `before` until it is null.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/perps/traders/{wallet}/fills (the `GetPerpsTradersByWalletFills` operationId).
+func (c *ClientWithResponses) GetPerpsTradersByWalletFillsWithResponse(ctx context.Context, wallet string, params *GetPerpsTradersByWalletFillsParams, reqEditors ...RequestEditorFn) (*GetPerpsTradersByWalletFillsResponse, error) {
+	rsp, err := c.GetPerpsTradersByWalletFills(ctx, wallet, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetPerpsTradersByWalletFillsResponse(rsp)
+}
+
+// GetPerpsTradersByWalletFundingWithResponse Funding payments of a wallet
+//
+// The funding a wallet received or paid over the last 90 days, newest first, a negative amount being paid. Jupiter has no funding. Page by passing `next_before` as `before` until it is null.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/perps/traders/{wallet}/funding (the `GetPerpsTradersByWalletFunding` operationId).
+func (c *ClientWithResponses) GetPerpsTradersByWalletFundingWithResponse(ctx context.Context, wallet string, params *GetPerpsTradersByWalletFundingParams, reqEditors ...RequestEditorFn) (*GetPerpsTradersByWalletFundingResponse, error) {
+	rsp, err := c.GetPerpsTradersByWalletFunding(ctx, wallet, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetPerpsTradersByWalletFundingResponse(rsp)
+}
+
+// GetPerpsTradersByWalletLiquidationsWithResponse Liquidations of a wallet
+//
+// The trades that closed a wallet's positions by force over the last 90 days, newest first. Page by passing `next_before` as `before` until it is null.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/perps/traders/{wallet}/liquidations (the `GetPerpsTradersByWalletLiquidations` operationId).
+func (c *ClientWithResponses) GetPerpsTradersByWalletLiquidationsWithResponse(ctx context.Context, wallet string, params *GetPerpsTradersByWalletLiquidationsParams, reqEditors ...RequestEditorFn) (*GetPerpsTradersByWalletLiquidationsResponse, error) {
+	rsp, err := c.GetPerpsTradersByWalletLiquidations(ctx, wallet, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetPerpsTradersByWalletLiquidationsResponse(rsp)
+}
+
+// GetPerpsTradersByWalletMarketsWithResponse Perps results of a wallet by market
+//
+// What a wallet made on each market over a period, the best result first, longs and shorts apart. `best` and `worst` are the closed positions that made and lost the most.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/perps/traders/{wallet}/markets (the `GetPerpsTradersByWalletMarkets` operationId).
+func (c *ClientWithResponses) GetPerpsTradersByWalletMarketsWithResponse(ctx context.Context, wallet string, params *GetPerpsTradersByWalletMarketsParams, reqEditors ...RequestEditorFn) (*GetPerpsTradersByWalletMarketsResponse, error) {
+	rsp, err := c.GetPerpsTradersByWalletMarkets(ctx, wallet, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetPerpsTradersByWalletMarketsResponse(rsp)
+}
+
+// GetPerpsTradersByWalletOrdersWithResponse Perps orders of a wallet
+//
+// The orders a wallet placed over the last 90 days, the last placed first, each with what became of it. Page by passing `next_before` as `before` until it is null.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/perps/traders/{wallet}/orders (the `GetPerpsTradersByWalletOrders` operationId).
+func (c *ClientWithResponses) GetPerpsTradersByWalletOrdersWithResponse(ctx context.Context, wallet string, params *GetPerpsTradersByWalletOrdersParams, reqEditors ...RequestEditorFn) (*GetPerpsTradersByWalletOrdersResponse, error) {
+	rsp, err := c.GetPerpsTradersByWalletOrders(ctx, wallet, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetPerpsTradersByWalletOrdersResponse(rsp)
+}
+
+// GetPerpsTradersByWalletPnlWithResponse Perps PnL of a wallet over time
+//
+// The net PnL of a wallet: `points` has one per hour of the period with a result, or per day with `period=all`. `days` has every UTC day with a result since the first trade. Each point is the result of its own step, not a running total.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/perps/traders/{wallet}/pnl (the `GetPerpsTradersByWalletPnl` operationId).
+func (c *ClientWithResponses) GetPerpsTradersByWalletPnlWithResponse(ctx context.Context, wallet string, params *GetPerpsTradersByWalletPnlParams, reqEditors ...RequestEditorFn) (*GetPerpsTradersByWalletPnlResponse, error) {
+	rsp, err := c.GetPerpsTradersByWalletPnl(ctx, wallet, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetPerpsTradersByWalletPnlResponse(rsp)
+}
+
+// GetPerpsTradersByWalletPositionsWithResponse Open perps positions of a wallet
+//
+// Every position a wallet has open now, the largest first, valued at its market's last mark. Each comes with its liquidation price and the nearest stop and take-profit waiting on it.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/perps/traders/{wallet}/positions (the `GetPerpsTradersByWalletPositions` operationId).
+func (c *ClientWithResponses) GetPerpsTradersByWalletPositionsWithResponse(ctx context.Context, wallet string, params *GetPerpsTradersByWalletPositionsParams, reqEditors ...RequestEditorFn) (*GetPerpsTradersByWalletPositionsResponse, error) {
+	rsp, err := c.GetPerpsTradersByWalletPositions(ctx, wallet, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetPerpsTradersByWalletPositionsResponse(rsp)
+}
+
 // GetProgramLogosByProgramIDWithResponse Program logo image
 //
 // Returns a wrapper object for the known response body format(s).
@@ -24641,6 +33250,1071 @@ func ParseGetOhlcvResponse(rsp *http.Response) (*GetOhlcvResponse, error) {
 			return nil, err
 		}
 		response.JSON402 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetPerpsFeedResponse parses an HTTP response from a GetPerpsFeedWithResponse call
+func ParseGetPerpsFeedResponse(rsp *http.Response) (*GetPerpsFeedResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetPerpsFeedResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PulsightInternalCoreDomainPerpsFeed
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetPerpsMarketsResponse parses an HTTP response from a GetPerpsMarketsWithResponse call
+func ParseGetPerpsMarketsResponse(rsp *http.Response) (*GetPerpsMarketsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetPerpsMarketsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PulsightInternalCoreDomainPerpsMarketsPage
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetPerpsMarketsBySymbolResponse parses an HTTP response from a GetPerpsMarketsBySymbolWithResponse call
+func ParseGetPerpsMarketsBySymbolResponse(rsp *http.Response) (*GetPerpsMarketsBySymbolResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetPerpsMarketsBySymbolResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PulsightInternalCoreDomainPerpsMarketDetail
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetPerpsMarketsBySymbolBookResponse parses an HTTP response from a GetPerpsMarketsBySymbolBookWithResponse call
+func ParseGetPerpsMarketsBySymbolBookResponse(rsp *http.Response) (*GetPerpsMarketsBySymbolBookResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetPerpsMarketsBySymbolBookResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PulsightInternalCoreDomainPerpsLadder
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetPerpsMarketsBySymbolCandlesResponse parses an HTTP response from a GetPerpsMarketsBySymbolCandlesWithResponse call
+func ParseGetPerpsMarketsBySymbolCandlesResponse(rsp *http.Response) (*GetPerpsMarketsBySymbolCandlesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetPerpsMarketsBySymbolCandlesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PulsightInternalCoreDomainPerpsCandlePage
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetPerpsMarketsBySymbolFundingResponse parses an HTTP response from a GetPerpsMarketsBySymbolFundingWithResponse call
+func ParseGetPerpsMarketsBySymbolFundingResponse(rsp *http.Response) (*GetPerpsMarketsBySymbolFundingResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetPerpsMarketsBySymbolFundingResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PulsightInternalCoreDomainPerpsFundingHistory
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetPerpsMarketsBySymbolLiquidationMapResponse parses an HTTP response from a GetPerpsMarketsBySymbolLiquidationMapWithResponse call
+func ParseGetPerpsMarketsBySymbolLiquidationMapResponse(rsp *http.Response) (*GetPerpsMarketsBySymbolLiquidationMapResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetPerpsMarketsBySymbolLiquidationMapResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PulsightInternalCoreDomainPerpsLiquidationMap
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetPerpsMarketsBySymbolLiquidationsResponse parses an HTTP response from a GetPerpsMarketsBySymbolLiquidationsWithResponse call
+func ParseGetPerpsMarketsBySymbolLiquidationsResponse(rsp *http.Response) (*GetPerpsMarketsBySymbolLiquidationsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetPerpsMarketsBySymbolLiquidationsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PulsightInternalCoreDomainPerpsTradePage
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetPerpsMarketsBySymbolOrdersResponse parses an HTTP response from a GetPerpsMarketsBySymbolOrdersWithResponse call
+func ParseGetPerpsMarketsBySymbolOrdersResponse(rsp *http.Response) (*GetPerpsMarketsBySymbolOrdersResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetPerpsMarketsBySymbolOrdersResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PulsightInternalCoreDomainPerpsOrderPage
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetPerpsMarketsBySymbolPositionsResponse parses an HTTP response from a GetPerpsMarketsBySymbolPositionsWithResponse call
+func ParseGetPerpsMarketsBySymbolPositionsResponse(rsp *http.Response) (*GetPerpsMarketsBySymbolPositionsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetPerpsMarketsBySymbolPositionsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PulsightInternalCoreDomainPerpsPositionPage
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetPerpsMarketsBySymbolTopTradersResponse parses an HTTP response from a GetPerpsMarketsBySymbolTopTradersWithResponse call
+func ParseGetPerpsMarketsBySymbolTopTradersResponse(rsp *http.Response) (*GetPerpsMarketsBySymbolTopTradersResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetPerpsMarketsBySymbolTopTradersResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PulsightInternalCoreDomainPerpsMarketTraders
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetPerpsMarketsBySymbolTradesResponse parses an HTTP response from a GetPerpsMarketsBySymbolTradesWithResponse call
+func ParseGetPerpsMarketsBySymbolTradesResponse(rsp *http.Response) (*GetPerpsMarketsBySymbolTradesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetPerpsMarketsBySymbolTradesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PulsightInternalCoreDomainPerpsTradePage
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetPerpsOverviewResponse parses an HTTP response from a GetPerpsOverviewWithResponse call
+func ParseGetPerpsOverviewResponse(rsp *http.Response) (*GetPerpsOverviewResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetPerpsOverviewResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PulsightInternalCoreDomainPerpsOverview
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetPerpsPositioningResponse parses an HTTP response from a GetPerpsPositioningWithResponse call
+func ParseGetPerpsPositioningResponse(rsp *http.Response) (*GetPerpsPositioningResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetPerpsPositioningResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PulsightInternalCoreDomainPerpsPositioning
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetPerpsTradersResponse parses an HTTP response from a GetPerpsTradersWithResponse call
+func ParseGetPerpsTradersResponse(rsp *http.Response) (*GetPerpsTradersResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetPerpsTradersResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PulsightInternalCoreDomainPerpsBoardPage
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetPerpsTradersByWalletResponse parses an HTTP response from a GetPerpsTradersByWalletWithResponse call
+func ParseGetPerpsTradersByWalletResponse(rsp *http.Response) (*GetPerpsTradersByWalletResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetPerpsTradersByWalletResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PulsightInternalCoreDomainPerpsTraderPage
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetPerpsTradersByWalletClosedResponse parses an HTTP response from a GetPerpsTradersByWalletClosedWithResponse call
+func ParseGetPerpsTradersByWalletClosedResponse(rsp *http.Response) (*GetPerpsTradersByWalletClosedResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetPerpsTradersByWalletClosedResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PulsightInternalCoreDomainPerpsClosedPage
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetPerpsTradersByWalletFillsResponse parses an HTTP response from a GetPerpsTradersByWalletFillsWithResponse call
+func ParseGetPerpsTradersByWalletFillsResponse(rsp *http.Response) (*GetPerpsTradersByWalletFillsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetPerpsTradersByWalletFillsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PulsightInternalCoreDomainPerpsTradePage
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetPerpsTradersByWalletFundingResponse parses an HTTP response from a GetPerpsTradersByWalletFundingWithResponse call
+func ParseGetPerpsTradersByWalletFundingResponse(rsp *http.Response) (*GetPerpsTradersByWalletFundingResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetPerpsTradersByWalletFundingResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PulsightInternalCoreDomainPerpsFundingPage
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetPerpsTradersByWalletLiquidationsResponse parses an HTTP response from a GetPerpsTradersByWalletLiquidationsWithResponse call
+func ParseGetPerpsTradersByWalletLiquidationsResponse(rsp *http.Response) (*GetPerpsTradersByWalletLiquidationsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetPerpsTradersByWalletLiquidationsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PulsightInternalCoreDomainPerpsTradePage
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetPerpsTradersByWalletMarketsResponse parses an HTTP response from a GetPerpsTradersByWalletMarketsWithResponse call
+func ParseGetPerpsTradersByWalletMarketsResponse(rsp *http.Response) (*GetPerpsTradersByWalletMarketsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetPerpsTradersByWalletMarketsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PulsightInternalCoreDomainPerpsTraderMarkets
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetPerpsTradersByWalletOrdersResponse parses an HTTP response from a GetPerpsTradersByWalletOrdersWithResponse call
+func ParseGetPerpsTradersByWalletOrdersResponse(rsp *http.Response) (*GetPerpsTradersByWalletOrdersResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetPerpsTradersByWalletOrdersResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PulsightInternalCoreDomainPerpsOrderPage
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetPerpsTradersByWalletPnlResponse parses an HTTP response from a GetPerpsTradersByWalletPnlWithResponse call
+func ParseGetPerpsTradersByWalletPnlResponse(rsp *http.Response) (*GetPerpsTradersByWalletPnlResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetPerpsTradersByWalletPnlResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PulsightInternalCoreDomainPerpsPnlSeries
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetPerpsTradersByWalletPositionsResponse parses an HTTP response from a GetPerpsTradersByWalletPositionsWithResponse call
+func ParseGetPerpsTradersByWalletPositionsResponse(rsp *http.Response) (*GetPerpsTradersByWalletPositionsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetPerpsTradersByWalletPositionsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PulsightInternalCoreDomainPerpsTraderPositions
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
