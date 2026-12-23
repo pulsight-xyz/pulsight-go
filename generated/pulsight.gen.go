@@ -2662,10 +2662,10 @@ type PulsightInternalCoreDomainAggregatorMintRow struct {
 	// folded the mint's holders.
 	Top10Pct *float32 `json:"top10_pct,omitempty"`
 
-	// TopDex TopDex is the venue slug the token actually trades on: on the listing
-	// the mint's dominant pool's venue, on the detail page its graduation
-	// target or else its launchpad. Same vocabulary as `?dex=`; look up the
-	// display label via DEX_LABEL. nil when unknown.
+	// TopDex TopDex is the slug of the DEX the token mostly trades on: that of its
+	// busiest pool by volume, or, once the token has graduated, that of the pool
+	// it graduated to for as long as its closed launch curve is the busiest.
+	// Same vocabulary as `?dex=`. Absent when unknown.
 	TopDex *string `json:"top_dex,omitempty"`
 
 	// TotalFeesSol TotalFeesSol — LIFETIME network fees paid trading the mint, in
@@ -2873,7 +2873,9 @@ type PulsightInternalCoreDomainAggregatorMintWindowStats struct {
 	PoolSol *int `json:"pool_sol,omitempty"`
 	PoolUsd *int `json:"pool_usd,omitempty"`
 
-	// PriceChangePct (close - open) / open × 100 over the window.
+	// PriceChangePct (close - open) / open × 100 over the window, from trades in pools that
+	// still have liquidity. null without both prices, for a token whose
+	// liquidity is gone, and on the token listing for any token without a price.
 	PriceChangePct *float32 `json:"price_change_pct,omitempty"`
 	SellSwapCount  *int     `json:"sell_swap_count,omitempty"`
 
@@ -5021,14 +5023,19 @@ type PulsightInternalCoreUsecasesBacktestBacktestRecord struct {
 
 	// ExecutionCosts ExecutionCosts is the execution-cost profile stamped at submit, nil on a
 	// run from before the cost model.
-	ExecutionCosts     *PulsightInternalCoreUsecasesBacktestExecutionCosts `json:"execution_costs,omitempty"`
-	FinishedAt         *string                                             `json:"finished_at,omitempty"`
-	Id                 *string                                             `json:"id,omitempty"`
-	LatencySlots       *int                                                `json:"latency_slots,omitempty"`
-	NativeReservePct   *float32                                            `json:"native_reserve_pct,omitempty"`
-	PerPool            *bool                                               `json:"per_pool,omitempty"`
-	ProgressNote       *string                                             `json:"progress_note,omitempty"`
-	ProgressPct        *int                                                `json:"progress_pct,omitempty"`
+	ExecutionCosts   *PulsightInternalCoreUsecasesBacktestExecutionCosts `json:"execution_costs,omitempty"`
+	FinishedAt       *string                                             `json:"finished_at,omitempty"`
+	Id               *string                                             `json:"id,omitempty"`
+	LatencySlots     *int                                                `json:"latency_slots,omitempty"`
+	NativeReservePct *float32                                            `json:"native_reserve_pct,omitempty"`
+	PerPool          *bool                                               `json:"per_pool,omitempty"`
+	ProgressNote     *string                                             `json:"progress_note,omitempty"`
+	ProgressPct      *int                                                `json:"progress_pct,omitempty"`
+
+	// Restarts Restarts is how many times the run started over from the beginning by
+	// itself, at no extra credits, after an interruption on our side. Absent when
+	// it never did.
+	Restarts           *int                                                `json:"restarts,omitempty"`
 	Scope              *PulsightInternalCoreUsecasesBacktestTokenScope     `json:"scope,omitempty"`
 	StartedAt          *string                                             `json:"started_at,omitempty"`
 	StartingBalanceSol *float32                                            `json:"starting_balance_sol,omitempty"`
@@ -5046,12 +5053,7 @@ type PulsightInternalCoreUsecasesBacktestBacktestRecord struct {
 	UnlimitedCapital *bool                                                `json:"unlimited_capital,omitempty"`
 	UserId           *string                                              `json:"user_id,omitempty"`
 
-	// Venue Venue / PerPool / LatencySlots echo the submitted run parameters. They
-	// are persisted because the NATS worker path REBUILDS the BacktestRequest
-	// from this record — an unpersisted request field silently reverts to its
-	// zero value on that path (which is exactly what happened to Venue and
-	// PerPool before they were added here). Also what the frontend's Re-run
-	// prefill reads.
+	// Venue Venue / PerPool / LatencySlots echo the submitted run parameters.
 	Venue *PulsightInternalCoreDomainStrategyVenueID `json:"venue,omitempty"`
 }
 
@@ -7254,7 +7256,7 @@ type ClientInterface interface {
 
 	// GetOhlcv List OHLCV Candles
 	//
-	// Returns OHLCV buckets for a mint at the given timeframe within `[from, to)`. Both time params are optional; omitting them returns the last ~500 candles. Candles go back 90 days.
+	// Returns OHLCV buckets for a mint at the given timeframe within `[from, to)`. Both time params are optional; omitting them returns the last ~500 candles. Candles go back 90 days. A trade in a pool whose liquidity is gone (under 0.01 SOL left) is in no candle: nobody could trade at its price.
 	//
 	// Corresponds with GET /api/ohlcv (the `GetOhlcv` operationId).
 	GetOhlcv(ctx context.Context, params *GetOhlcvParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -8474,7 +8476,7 @@ func (c *Client) GetMintsByPubkeyTradersByTrader(ctx context.Context, pubkey str
 
 // GetOhlcv List OHLCV Candles
 //
-// Returns OHLCV buckets for a mint at the given timeframe within `[from, to)`. Both time params are optional; omitting them returns the last ~500 candles. Candles go back 90 days.
+// Returns OHLCV buckets for a mint at the given timeframe within `[from, to)`. Both time params are optional; omitting them returns the last ~500 candles. Candles go back 90 days. A trade in a pool whose liquidity is gone (under 0.01 SOL left) is in no candle: nobody could trade at its price.
 //
 // Corresponds with GET /api/ohlcv (the `GetOhlcv` operationId).
 func (c *Client) GetOhlcv(ctx context.Context, params *GetOhlcvParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -16057,7 +16059,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetOhlcvWithResponse List OHLCV Candles
 	//
-	// Returns OHLCV buckets for a mint at the given timeframe within `[from, to)`. Both time params are optional; omitting them returns the last ~500 candles. Candles go back 90 days.
+	// Returns OHLCV buckets for a mint at the given timeframe within `[from, to)`. Both time params are optional; omitting them returns the last ~500 candles. Candles go back 90 days. A trade in a pool whose liquidity is gone (under 0.01 SOL left) is in no candle: nobody could trade at its price.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -22630,7 +22632,7 @@ func (c *ClientWithResponses) GetMintsByPubkeyTradersByTraderWithResponse(ctx co
 
 // GetOhlcvWithResponse List OHLCV Candles
 //
-// Returns OHLCV buckets for a mint at the given timeframe within `[from, to)`. Both time params are optional; omitting them returns the last ~500 candles. Candles go back 90 days.
+// Returns OHLCV buckets for a mint at the given timeframe within `[from, to)`. Both time params are optional; omitting them returns the last ~500 candles. Candles go back 90 days. A trade in a pool whose liquidity is gone (under 0.01 SOL left) is in no candle: nobody could trade at its price.
 //
 // Returns a wrapper object for the known response body format(s).
 //

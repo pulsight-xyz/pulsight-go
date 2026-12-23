@@ -152,6 +152,10 @@ type Arb struct {
 	Notional Money  `json:"notional"`
 	Priced   bool   `json:"priced"`
 	Pools    int    `json:"pools"`
+	// Program is the program the transaction is booked to, nil when it has none.
+	Program *string `json:"program,omitempty"`
+	// ComputeUnits is what the whole transaction consumed, nil when the frame does not say.
+	ComputeUnits *uint32 `json:"compute_units,omitempty"`
 }
 
 // Trade is one trader's net change in one token in one transaction (kind trade). Qty is
