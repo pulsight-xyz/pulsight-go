@@ -944,6 +944,24 @@ func (e PulsightInternalCoreDomainTokenviewScope) Valid() bool {
 	}
 }
 
+// Defines values for PulsightInternalCoreDomainTraderScope.
+const (
+	ScopePerps PulsightInternalCoreDomainTraderScope = "perps"
+	ScopeSpot  PulsightInternalCoreDomainTraderScope = "spot"
+)
+
+// Valid indicates whether the value is a known member of the PulsightInternalCoreDomainTraderScope enum.
+func (e PulsightInternalCoreDomainTraderScope) Valid() bool {
+	switch e {
+	case ScopePerps:
+		return true
+	case ScopeSpot:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for PulsightInternalCoreDomainTraderSimilarityLabel.
 const (
 	SimilarityAlike         PulsightInternalCoreDomainTraderSimilarityLabel = "alike"
@@ -1001,6 +1019,24 @@ func (e PulsightInternalCorePortsInputDatastreamUsageMode) Valid() bool {
 	case Off:
 		return true
 	case Shadow:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PulsightInternalCorePortsInputFilterCreateRequestScope.
+const (
+	PulsightInternalCorePortsInputFilterCreateRequestScopePerps PulsightInternalCorePortsInputFilterCreateRequestScope = "perps"
+	PulsightInternalCorePortsInputFilterCreateRequestScopeSpot  PulsightInternalCorePortsInputFilterCreateRequestScope = "spot"
+)
+
+// Valid indicates whether the value is a known member of the PulsightInternalCorePortsInputFilterCreateRequestScope enum.
+func (e PulsightInternalCorePortsInputFilterCreateRequestScope) Valid() bool {
+	switch e {
+	case PulsightInternalCorePortsInputFilterCreateRequestScopePerps:
+		return true
+	case PulsightInternalCorePortsInputFilterCreateRequestScopeSpot:
 		return true
 	default:
 		return false
@@ -1477,19 +1513,30 @@ func (e GetPerpsMarketsBySymbolParamsVenue) Valid() bool {
 
 // Defines values for GetPerpsMarketsBySymbolCandlesParamsInterval.
 const (
+	GetPerpsMarketsBySymbolCandlesParamsIntervalN12h GetPerpsMarketsBySymbolCandlesParamsInterval = "12h"
 	GetPerpsMarketsBySymbolCandlesParamsIntervalN15m GetPerpsMarketsBySymbolCandlesParamsInterval = "15m"
+	GetPerpsMarketsBySymbolCandlesParamsIntervalN15s GetPerpsMarketsBySymbolCandlesParamsInterval = "15s"
 	GetPerpsMarketsBySymbolCandlesParamsIntervalN1d  GetPerpsMarketsBySymbolCandlesParamsInterval = "1d"
 	GetPerpsMarketsBySymbolCandlesParamsIntervalN1h  GetPerpsMarketsBySymbolCandlesParamsInterval = "1h"
 	GetPerpsMarketsBySymbolCandlesParamsIntervalN1m  GetPerpsMarketsBySymbolCandlesParamsInterval = "1m"
+	GetPerpsMarketsBySymbolCandlesParamsIntervalN1s  GetPerpsMarketsBySymbolCandlesParamsInterval = "1s"
+	GetPerpsMarketsBySymbolCandlesParamsIntervalN2h  GetPerpsMarketsBySymbolCandlesParamsInterval = "2h"
 	GetPerpsMarketsBySymbolCandlesParamsIntervalN30m GetPerpsMarketsBySymbolCandlesParamsInterval = "30m"
+	GetPerpsMarketsBySymbolCandlesParamsIntervalN30s GetPerpsMarketsBySymbolCandlesParamsInterval = "30s"
 	GetPerpsMarketsBySymbolCandlesParamsIntervalN4h  GetPerpsMarketsBySymbolCandlesParamsInterval = "4h"
 	GetPerpsMarketsBySymbolCandlesParamsIntervalN5m  GetPerpsMarketsBySymbolCandlesParamsInterval = "5m"
+	GetPerpsMarketsBySymbolCandlesParamsIntervalN5s  GetPerpsMarketsBySymbolCandlesParamsInterval = "5s"
+	GetPerpsMarketsBySymbolCandlesParamsIntervalN6h  GetPerpsMarketsBySymbolCandlesParamsInterval = "6h"
 )
 
 // Valid indicates whether the value is a known member of the GetPerpsMarketsBySymbolCandlesParamsInterval enum.
 func (e GetPerpsMarketsBySymbolCandlesParamsInterval) Valid() bool {
 	switch e {
+	case GetPerpsMarketsBySymbolCandlesParamsIntervalN12h:
+		return true
 	case GetPerpsMarketsBySymbolCandlesParamsIntervalN15m:
+		return true
+	case GetPerpsMarketsBySymbolCandlesParamsIntervalN15s:
 		return true
 	case GetPerpsMarketsBySymbolCandlesParamsIntervalN1d:
 		return true
@@ -1497,11 +1544,21 @@ func (e GetPerpsMarketsBySymbolCandlesParamsInterval) Valid() bool {
 		return true
 	case GetPerpsMarketsBySymbolCandlesParamsIntervalN1m:
 		return true
+	case GetPerpsMarketsBySymbolCandlesParamsIntervalN1s:
+		return true
+	case GetPerpsMarketsBySymbolCandlesParamsIntervalN2h:
+		return true
 	case GetPerpsMarketsBySymbolCandlesParamsIntervalN30m:
+		return true
+	case GetPerpsMarketsBySymbolCandlesParamsIntervalN30s:
 		return true
 	case GetPerpsMarketsBySymbolCandlesParamsIntervalN4h:
 		return true
 	case GetPerpsMarketsBySymbolCandlesParamsIntervalN5m:
+		return true
+	case GetPerpsMarketsBySymbolCandlesParamsIntervalN5s:
+		return true
+	case GetPerpsMarketsBySymbolCandlesParamsIntervalN6h:
 		return true
 	default:
 		return false
@@ -1751,6 +1808,24 @@ func (e GetPerpsMarketsBySymbolOrdersParamsSide) Valid() bool {
 	}
 }
 
+// Defines values for GetPerpsMarketsBySymbolOrdersParamsScope.
+const (
+	GetPerpsMarketsBySymbolOrdersParamsScopeAll   GetPerpsMarketsBySymbolOrdersParamsScope = "all"
+	GetPerpsMarketsBySymbolOrdersParamsScopeKnown GetPerpsMarketsBySymbolOrdersParamsScope = "known"
+)
+
+// Valid indicates whether the value is a known member of the GetPerpsMarketsBySymbolOrdersParamsScope enum.
+func (e GetPerpsMarketsBySymbolOrdersParamsScope) Valid() bool {
+	switch e {
+	case GetPerpsMarketsBySymbolOrdersParamsScopeAll:
+		return true
+	case GetPerpsMarketsBySymbolOrdersParamsScopeKnown:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for GetPerpsMarketsBySymbolPositionsParamsVenue.
 const (
 	GetPerpsMarketsBySymbolPositionsParamsVenueGmtrade GetPerpsMarketsBySymbolPositionsParamsVenue = "gmtrade"
@@ -1784,6 +1859,24 @@ func (e GetPerpsMarketsBySymbolPositionsParamsSide) Valid() bool {
 	case GetPerpsMarketsBySymbolPositionsParamsSideLong:
 		return true
 	case GetPerpsMarketsBySymbolPositionsParamsSideShort:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetPerpsMarketsBySymbolPositionsParamsScope.
+const (
+	GetPerpsMarketsBySymbolPositionsParamsScopeAll   GetPerpsMarketsBySymbolPositionsParamsScope = "all"
+	GetPerpsMarketsBySymbolPositionsParamsScopeKnown GetPerpsMarketsBySymbolPositionsParamsScope = "known"
+)
+
+// Valid indicates whether the value is a known member of the GetPerpsMarketsBySymbolPositionsParamsScope enum.
+func (e GetPerpsMarketsBySymbolPositionsParamsScope) Valid() bool {
+	switch e {
+	case GetPerpsMarketsBySymbolPositionsParamsScopeAll:
+		return true
+	case GetPerpsMarketsBySymbolPositionsParamsScopeKnown:
 		return true
 	default:
 		return false
@@ -2042,6 +2135,30 @@ func (e GetPerpsTradersParamsPeriod) Valid() bool {
 	}
 }
 
+// Defines values for GetPerpsTradersParamsExtraPeriods.
+const (
+	GetPerpsTradersParamsExtraPeriodsAll  GetPerpsTradersParamsExtraPeriods = "all"
+	GetPerpsTradersParamsExtraPeriodsN1d  GetPerpsTradersParamsExtraPeriods = "1d"
+	GetPerpsTradersParamsExtraPeriodsN30d GetPerpsTradersParamsExtraPeriods = "30d"
+	GetPerpsTradersParamsExtraPeriodsN7d  GetPerpsTradersParamsExtraPeriods = "7d"
+)
+
+// Valid indicates whether the value is a known member of the GetPerpsTradersParamsExtraPeriods enum.
+func (e GetPerpsTradersParamsExtraPeriods) Valid() bool {
+	switch e {
+	case GetPerpsTradersParamsExtraPeriodsAll:
+		return true
+	case GetPerpsTradersParamsExtraPeriodsN1d:
+		return true
+	case GetPerpsTradersParamsExtraPeriodsN30d:
+		return true
+	case GetPerpsTradersParamsExtraPeriodsN7d:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for GetPerpsTradersParamsVenue.
 const (
 	GetPerpsTradersParamsVenueGmtrade GetPerpsTradersParamsVenue = "gmtrade"
@@ -2165,21 +2282,33 @@ func (e GetPerpsTradersParamsTag) Valid() bool {
 // Defines values for GetPerpsTradersParamsSort.
 const (
 	GetPerpsTradersParamsSortActiveDays         GetPerpsTradersParamsSort = "active_days"
+	GetPerpsTradersParamsSortBest               GetPerpsTradersParamsSort = "best"
 	GetPerpsTradersParamsSortClosed             GetPerpsTradersParamsSort = "closed"
 	GetPerpsTradersParamsSortDrawdown           GetPerpsTradersParamsSort = "drawdown"
+	GetPerpsTradersParamsSortFees               GetPerpsTradersParamsSort = "fees"
+	GetPerpsTradersParamsSortFills              GetPerpsTradersParamsSort = "fills"
 	GetPerpsTradersParamsSortFunding            GetPerpsTradersParamsSort = "funding"
+	GetPerpsTradersParamsSortLargestPosition    GetPerpsTradersParamsSort = "largest_position"
 	GetPerpsTradersParamsSortLastActive         GetPerpsTradersParamsSort = "last_active"
 	GetPerpsTradersParamsSortLiquidations       GetPerpsTradersParamsSort = "liquidations"
+	GetPerpsTradersParamsSortLongNet            GetPerpsTradersParamsSort = "long_net"
+	GetPerpsTradersParamsSortLongShare          GetPerpsTradersParamsSort = "long_share"
+	GetPerpsTradersParamsSortMakerShare         GetPerpsTradersParamsSort = "maker_share"
+	GetPerpsTradersParamsSortMarkets            GetPerpsTradersParamsSort = "markets"
 	GetPerpsTradersParamsSortMedianHold         GetPerpsTradersParamsSort = "median_hold"
 	GetPerpsTradersParamsSortMedianLeverage     GetPerpsTradersParamsSort = "median_leverage"
 	GetPerpsTradersParamsSortNearestLiquidation GetPerpsTradersParamsSort = "nearest_liquidation"
 	GetPerpsTradersParamsSortNetPnl             GetPerpsTradersParamsSort = "net_pnl"
 	GetPerpsTradersParamsSortOpenPnl            GetPerpsTradersParamsSort = "open_pnl"
+	GetPerpsTradersParamsSortPeakLeverage       GetPerpsTradersParamsSort = "peak_leverage"
 	GetPerpsTradersParamsSortProfitFactor       GetPerpsTradersParamsSort = "profit_factor"
+	GetPerpsTradersParamsSortRealized           GetPerpsTradersParamsSort = "realized"
 	GetPerpsTradersParamsSortReturn             GetPerpsTradersParamsSort = "return"
+	GetPerpsTradersParamsSortShortNet           GetPerpsTradersParamsSort = "short_net"
 	GetPerpsTradersParamsSortSizeHeld           GetPerpsTradersParamsSort = "size_held"
 	GetPerpsTradersParamsSortVolume             GetPerpsTradersParamsSort = "volume"
 	GetPerpsTradersParamsSortWinRate            GetPerpsTradersParamsSort = "win_rate"
+	GetPerpsTradersParamsSortWorst              GetPerpsTradersParamsSort = "worst"
 )
 
 // Valid indicates whether the value is a known member of the GetPerpsTradersParamsSort enum.
@@ -2187,15 +2316,31 @@ func (e GetPerpsTradersParamsSort) Valid() bool {
 	switch e {
 	case GetPerpsTradersParamsSortActiveDays:
 		return true
+	case GetPerpsTradersParamsSortBest:
+		return true
 	case GetPerpsTradersParamsSortClosed:
 		return true
 	case GetPerpsTradersParamsSortDrawdown:
 		return true
+	case GetPerpsTradersParamsSortFees:
+		return true
+	case GetPerpsTradersParamsSortFills:
+		return true
 	case GetPerpsTradersParamsSortFunding:
+		return true
+	case GetPerpsTradersParamsSortLargestPosition:
 		return true
 	case GetPerpsTradersParamsSortLastActive:
 		return true
 	case GetPerpsTradersParamsSortLiquidations:
+		return true
+	case GetPerpsTradersParamsSortLongNet:
+		return true
+	case GetPerpsTradersParamsSortLongShare:
+		return true
+	case GetPerpsTradersParamsSortMakerShare:
+		return true
+	case GetPerpsTradersParamsSortMarkets:
 		return true
 	case GetPerpsTradersParamsSortMedianHold:
 		return true
@@ -2207,15 +2352,23 @@ func (e GetPerpsTradersParamsSort) Valid() bool {
 		return true
 	case GetPerpsTradersParamsSortOpenPnl:
 		return true
+	case GetPerpsTradersParamsSortPeakLeverage:
+		return true
 	case GetPerpsTradersParamsSortProfitFactor:
 		return true
+	case GetPerpsTradersParamsSortRealized:
+		return true
 	case GetPerpsTradersParamsSortReturn:
+		return true
+	case GetPerpsTradersParamsSortShortNet:
 		return true
 	case GetPerpsTradersParamsSortSizeHeld:
 		return true
 	case GetPerpsTradersParamsSortVolume:
 		return true
 	case GetPerpsTradersParamsSortWinRate:
+		return true
+	case GetPerpsTradersParamsSortWorst:
 		return true
 	default:
 		return false
@@ -2564,6 +2717,24 @@ func (e GetTokenFiltersParamsScope) Valid() bool {
 	case GetTokenFiltersParamsScopePulseMigrated:
 		return true
 	case GetTokenFiltersParamsScopePulseNew:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetTraderFiltersParamsScope.
+const (
+	GetTraderFiltersParamsScopePerps GetTraderFiltersParamsScope = "perps"
+	GetTraderFiltersParamsScopeSpot  GetTraderFiltersParamsScope = "spot"
+)
+
+// Valid indicates whether the value is a known member of the GetTraderFiltersParamsScope enum.
+func (e GetTraderFiltersParamsScope) Valid() bool {
+	switch e {
+	case GetTraderFiltersParamsScopePerps:
+		return true
+	case GetTraderFiltersParamsScopeSpot:
 		return true
 	default:
 		return false
@@ -5282,12 +5453,19 @@ type PulsightInternalCoreDomainPerpsBoardRow struct {
 	Cancels    *int                                  `json:"cancels,omitempty"`
 	Closed     *int                                  `json:"closed,omitempty"`
 
+	// DailyNet The net PnL of each of the last seven UTC days, today last.
+	DailyNet *[]PulsightInternalCoreDomainPerpsMoney `json:"daily_net,omitempty"`
+
 	// Drawdown The deepest fall of the realized result from its highest point.
 	Drawdown      *PulsightInternalCoreDomainPerpsMoney `json:"drawdown,omitempty"`
 	DrawdownShare *float32                              `json:"drawdown_share"`
 	Expiries      *int                                  `json:"expiries,omitempty"`
-	Fees          *PulsightInternalCoreDomainPerpsMoney `json:"fees,omitempty"`
-	Fills         *int                                  `json:"fills,omitempty"`
+
+	// ExtraPeriods The same figures over the other periods asked for, the shortest first. A period
+	// without a trade is left out.
+	ExtraPeriods *[]PulsightInternalCoreDomainPerpsFigures `json:"extra_periods,omitempty"`
+	Fees         *PulsightInternalCoreDomainPerpsMoney     `json:"fees,omitempty"`
+	Fills        *int                                      `json:"fills,omitempty"`
 
 	// Funding What funding payments brought in. Negative when the trader paid.
 	Funding            *PulsightInternalCoreDomainPerpsMoney `json:"funding,omitempty"`
@@ -5323,7 +5501,8 @@ type PulsightInternalCoreDomainPerpsBoardRow struct {
 	PeakLeverage *float32                               `json:"peak_leverage"`
 	Period       *PulsightInternalCoreDomainPerpsPeriod `json:"period,omitempty"`
 
-	// Positions The largest positions open now, up to four.
+	// Positions Up to four positions open now, the largest first. Those on the market and the side asked
+	// for come before the others.
 	Positions *[]PulsightInternalCoreDomainPerpsHeldPosition `json:"positions,omitempty"`
 
 	// Profit The results of the winning positions, added up. `loss` adds up those of the losing
@@ -6557,13 +6736,14 @@ type PulsightInternalCoreDomainTraderAccountCounts struct {
 
 // PulsightInternalCoreDomainTraderFilter defines model for pulsight_internal_core_domain_trader.Filter.
 type PulsightInternalCoreDomainTraderFilter struct {
-	CreatedAt *string         `json:"created_at,omitempty"`
-	Filters   *map[string]any `json:"filters,omitempty"`
-	Id        *string         `json:"id,omitempty"`
-	IsDefault *bool           `json:"is_default,omitempty"`
-	Name      *string         `json:"name,omitempty"`
-	UpdatedAt *string         `json:"updated_at,omitempty"`
-	UserId    *string         `json:"user_id,omitempty"`
+	CreatedAt *string                                `json:"created_at,omitempty"`
+	Filters   *map[string]any                        `json:"filters,omitempty"`
+	Id        *string                                `json:"id,omitempty"`
+	IsDefault *bool                                  `json:"is_default,omitempty"`
+	Name      *string                                `json:"name,omitempty"`
+	Scope     *PulsightInternalCoreDomainTraderScope `json:"scope,omitempty"`
+	UpdatedAt *string                                `json:"updated_at,omitempty"`
+	UserId    *string                                `json:"user_id,omitempty"`
 }
 
 // PulsightInternalCoreDomainTraderMoneyTraitValue defines model for pulsight_internal_core_domain_trader.MoneyTraitValue.
@@ -6572,6 +6752,9 @@ type PulsightInternalCoreDomainTraderMoneyTraitValue struct {
 	Value     *float32 `json:"value,omitempty"`
 	ValueUsd  *float32 `json:"value_usd,omitempty"`
 }
+
+// PulsightInternalCoreDomainTraderScope defines model for pulsight_internal_core_domain_trader.Scope.
+type PulsightInternalCoreDomainTraderScope string
 
 // PulsightInternalCoreDomainTraderSimilarity defines model for pulsight_internal_core_domain_trader.Similarity.
 type PulsightInternalCoreDomainTraderSimilarity struct {
@@ -7013,7 +7196,13 @@ type PulsightInternalCorePortsInputFilterCreateRequest struct {
 	Filters   *[]int  `json:"filters,omitempty"`
 	IsDefault *bool   `json:"is_default,omitempty"`
 	Name      *string `json:"name,omitempty"`
+
+	// Scope The traders board the preset is for: `spot`, when absent, or `perps`.
+	Scope *PulsightInternalCorePortsInputFilterCreateRequestScope `json:"scope,omitempty"`
 }
+
+// PulsightInternalCorePortsInputFilterCreateRequestScope The traders board the preset is for: `spot`, when absent, or `perps`.
+type PulsightInternalCorePortsInputFilterCreateRequestScope string
 
 // PulsightInternalCorePortsInputFilterUpdateRequest defines model for pulsight_internal_core_ports_input.FilterUpdateRequest.
 type PulsightInternalCorePortsInputFilterUpdateRequest struct {
@@ -8621,7 +8810,7 @@ type GetPerpsMarketsBySymbolCandlesParams struct {
 	// To Only candles that start before this time, Unix seconds; now when absent
 	To *int `form:"to,omitempty" json:"to,omitempty"`
 
-	// Limit Most candles returned, at most 1500: the run goes back that many intervals; 500 when `from` is absent too, 1500 otherwise
+	// Limit Most candles returned, at most 1500; 500 when `from` is absent too, 1500 otherwise. They are the newest ones, however far back they go
 	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
@@ -8681,6 +8870,9 @@ type GetPerpsMarketsBySymbolLiquidationsParams struct {
 	// Side Side of the position closed
 	Side *GetPerpsMarketsBySymbolLiquidationsParamsSide `form:"side,omitempty" json:"side,omitempty"`
 
+	// Trader Only these wallets, repeated or comma-separated
+	Trader *string `form:"trader,omitempty" json:"trader,omitempty"`
+
 	// MinUsd Smallest liquidation, in dollars; the list then goes back 30 days
 	MinUsd *float32 `form:"min_usd,omitempty" json:"min_usd,omitempty"`
 
@@ -8714,6 +8906,15 @@ type GetPerpsMarketsBySymbolOrdersParams struct {
 	// Side long keeps the buy orders, short the sell orders
 	Side *GetPerpsMarketsBySymbolOrdersParamsSide `form:"side,omitempty" json:"side,omitempty"`
 
+	// Trader Only these wallets, repeated or comma-separated
+	Trader *string `form:"trader,omitempty" json:"trader,omitempty"`
+
+	// Scope known keeps the wallets that carry a public label
+	Scope *GetPerpsMarketsBySymbolOrdersParamsScope `form:"scope,omitempty" json:"scope,omitempty"`
+
+	// TrackedOnly Only the caller's tracked wallets (authenticated only)
+	TrackedOnly *bool `form:"tracked_only,omitempty" json:"tracked_only,omitempty"`
+
 	// Before Only orders placed before this time, Unix milliseconds
 	Before *int `form:"before,omitempty" json:"before,omitempty"`
 
@@ -8727,6 +8928,9 @@ type GetPerpsMarketsBySymbolOrdersParamsVenue string
 // GetPerpsMarketsBySymbolOrdersParamsSide defines parameters for GetPerpsMarketsBySymbolOrders.
 type GetPerpsMarketsBySymbolOrdersParamsSide string
 
+// GetPerpsMarketsBySymbolOrdersParamsScope defines parameters for GetPerpsMarketsBySymbolOrders.
+type GetPerpsMarketsBySymbolOrdersParamsScope string
+
 // GetPerpsMarketsBySymbolPositionsParams defines parameters for GetPerpsMarketsBySymbolPositions.
 type GetPerpsMarketsBySymbolPositionsParams struct {
 	// Venue One venue; all of them together when absent
@@ -8735,10 +8939,19 @@ type GetPerpsMarketsBySymbolPositionsParams struct {
 	// Side Side of the position
 	Side *GetPerpsMarketsBySymbolPositionsParamsSide `form:"side,omitempty" json:"side,omitempty"`
 
+	// Trader Only these wallets, repeated or comma-separated
+	Trader *string `form:"trader,omitempty" json:"trader,omitempty"`
+
+	// Scope known keeps the wallets that carry a public label
+	Scope *GetPerpsMarketsBySymbolPositionsParamsScope `form:"scope,omitempty" json:"scope,omitempty"`
+
+	// TrackedOnly Only the caller's tracked wallets (authenticated only)
+	TrackedOnly *bool `form:"tracked_only,omitempty" json:"tracked_only,omitempty"`
+
 	// Sort Figure the positions are ordered on
 	Sort *GetPerpsMarketsBySymbolPositionsParamsSort `form:"sort,omitempty" json:"sort,omitempty"`
 
-	// Order Order; the nearest liquidation comes first when it is absent, the largest figure otherwise
+	// Order Order. When absent, the lowest first for `nearest_liquidation`, the highest first for the rest.
 	Order *GetPerpsMarketsBySymbolPositionsParamsOrder `form:"order,omitempty" json:"order,omitempty"`
 
 	// Limit Page size, at most 200
@@ -8753,6 +8966,9 @@ type GetPerpsMarketsBySymbolPositionsParamsVenue string
 
 // GetPerpsMarketsBySymbolPositionsParamsSide defines parameters for GetPerpsMarketsBySymbolPositions.
 type GetPerpsMarketsBySymbolPositionsParamsSide string
+
+// GetPerpsMarketsBySymbolPositionsParamsScope defines parameters for GetPerpsMarketsBySymbolPositions.
+type GetPerpsMarketsBySymbolPositionsParamsScope string
 
 // GetPerpsMarketsBySymbolPositionsParamsSort defines parameters for GetPerpsMarketsBySymbolPositions.
 type GetPerpsMarketsBySymbolPositionsParamsSort string
@@ -8791,6 +9007,9 @@ type GetPerpsMarketsBySymbolTradesParams struct {
 
 	// Side Side of the position the trade moved
 	Side *GetPerpsMarketsBySymbolTradesParamsSide `form:"side,omitempty" json:"side,omitempty"`
+
+	// Trader Only these wallets, repeated or comma-separated
+	Trader *string `form:"trader,omitempty" json:"trader,omitempty"`
 
 	// MinUsd Smallest trade, in dollars; the list then goes back 30 days
 	MinUsd *float32 `form:"min_usd,omitempty" json:"min_usd,omitempty"`
@@ -8843,8 +9062,11 @@ type GetPerpsPositioningParamsVenue string
 
 // GetPerpsTradersParams defines parameters for GetPerpsTraders.
 type GetPerpsTradersParams struct {
-	// Period Period
+	// Period Period the traders are ranked and filtered over
 	Period *GetPerpsTradersParamsPeriod `form:"period,omitempty" json:"period,omitempty"`
+
+	// ExtraPeriods Other periods to state each trader's figures over, in the `extra_periods` of its row (repeatable or comma-separated)
+	ExtraPeriods *[]GetPerpsTradersParamsExtraPeriods `form:"extra_periods,omitempty" json:"extra_periods,omitempty"`
 
 	// Venue One venue; all of them together when absent
 	Venue *GetPerpsTradersParamsVenue `form:"venue,omitempty" json:"venue,omitempty"`
@@ -8870,7 +9092,7 @@ type GetPerpsTradersParams struct {
 	// Sort Figure the traders are ranked on; return leaves out those whose margin is not known
 	Sort *GetPerpsTradersParamsSort `form:"sort,omitempty" json:"sort,omitempty"`
 
-	// Order Order; the nearest liquidation comes first when it is absent, the largest figure otherwise
+	// Order Order. When absent, the lowest first for `worst` and `nearest_liquidation`, the highest first for the rest.
 	Order *GetPerpsTradersParamsOrder `form:"order,omitempty" json:"order,omitempty"`
 
 	// MinNetPnl Min net PnL, whole `unit`, may be negative
@@ -8996,6 +9218,9 @@ type GetPerpsTradersParams struct {
 
 // GetPerpsTradersParamsPeriod defines parameters for GetPerpsTraders.
 type GetPerpsTradersParamsPeriod string
+
+// GetPerpsTradersParamsExtraPeriods defines parameters for GetPerpsTraders.
+type GetPerpsTradersParamsExtraPeriods string
 
 // GetPerpsTradersParamsVenue defines parameters for GetPerpsTraders.
 type GetPerpsTradersParamsVenue string
@@ -9338,6 +9563,15 @@ type GetTokenFiltersParams struct {
 
 // GetTokenFiltersParamsScope defines parameters for GetTokenFilters.
 type GetTokenFiltersParamsScope string
+
+// GetTraderFiltersParams defines parameters for GetTraderFilters.
+type GetTraderFiltersParams struct {
+	// Scope The traders board the presets are for: spot trades or perpetuals
+	Scope *GetTraderFiltersParamsScope `form:"scope,omitempty" json:"scope,omitempty"`
+}
+
+// GetTraderFiltersParamsScope defines parameters for GetTraderFilters.
+type GetTraderFiltersParamsScope string
 
 // GetTradersParams defines parameters for GetTraders.
 type GetTradersParams struct {
@@ -9955,7 +10189,7 @@ type ClientInterface interface {
 
 	// GetPerpsMarketsBySymbolCandles Candles of a perps market
 	//
-	// Candles of a market, oldest first. The price is one venue's, named in `price_venue`: pass it back to keep a chart on that venue. The other figures add up every venue asked for. An interval in which nothing happened has no candle. To page back, pass the oldest `time` as `to` until `at_start` is true.
+	// Candles of a market, oldest first. The price is one venue's, named in `price_venue`: pass it back to keep a chart on that venue. The other figures add up every venue asked for. A `mark` or `index` candle opens at the last price before it, a `trade` candle at its first trade. An interval in which nothing happened has no candle. To page back, pass the oldest `time` as `to` until `at_start` is true.
 	//
 	// Corresponds with GET /api/perps/markets/{symbol}/candles (the `GetPerpsMarketsBySymbolCandles` operationId).
 	GetPerpsMarketsBySymbolCandles(ctx context.Context, symbol string, params *GetPerpsMarketsBySymbolCandlesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -9983,14 +10217,14 @@ type ClientInterface interface {
 
 	// GetPerpsMarketsBySymbolOrders Orders of a perps market
 	//
-	// The orders placed on a market over the last 90 days, the last placed first, each with what became of it. Orders that never wait (market, immediate or cancel), market makers, and accounts with more than 1,000 orders or trades a day are left out. Page by passing `next_before` as `before` until it is null.
+	// The orders placed on a market over the last 90 days, the last placed first, each with what became of it. Orders that never wait (market, immediate or cancel), market makers, and accounts with more than 1,000 orders or trades a day are left out, unless `trader` or `tracked_only` names their wallets: the list is then every order of these wallets. Page by passing `next_before` as `before` until it is null.
 	//
 	// Corresponds with GET /api/perps/markets/{symbol}/orders (the `GetPerpsMarketsBySymbolOrders` operationId).
 	GetPerpsMarketsBySymbolOrders(ctx context.Context, symbol string, params *GetPerpsMarketsBySymbolOrdersParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetPerpsMarketsBySymbolPositions Open positions of a perps market
 	//
-	// The positions open now on a market, valued at its last mark, with how they split between longs and shorts. Market makers are left out.
+	// The positions open now on a market, valued at its last mark, with how they split between longs and shorts. Market makers are left out, unless `trader` or `tracked_only` names their wallets.
 	//
 	// Corresponds with GET /api/perps/markets/{symbol}/positions (the `GetPerpsMarketsBySymbolPositions` operationId).
 	GetPerpsMarketsBySymbolPositions(ctx context.Context, symbol string, params *GetPerpsMarketsBySymbolPositionsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -10004,7 +10238,7 @@ type ClientInterface interface {
 
 	// GetPerpsMarketsBySymbolTrades Trades of a perps market
 	//
-	// The trades of a market over the last 90 days, newest first. A row is all a transaction did to its trader's position; the makers on the other side are not listed. Page by passing `next_before` as `before` until it is null.
+	// The trades of a market over the last 90 days, newest first. A row is all a transaction did to its trader's position. The makers on the other side are listed only when `trader` or `tracked_only` names them: the list is then all these wallets did. Page by passing `next_before` as `before` until it is null.
 	//
 	// Corresponds with GET /api/perps/markets/{symbol}/trades (the `GetPerpsMarketsBySymbolTrades` operationId).
 	GetPerpsMarketsBySymbolTrades(ctx context.Context, symbol string, params *GetPerpsMarketsBySymbolTradesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -10336,14 +10570,14 @@ type ClientInterface interface {
 
 	// GetTraderFilters List Trader Filters
 	//
-	// Returns your trader filter presets.
+	// Returns your trader filter presets for one of the two traders boards.
 	//
 	// Corresponds with GET /api/trader-filters/ (the `GetTraderFilters` operationId).
-	GetTraderFilters(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+	GetTraderFilters(ctx context.Context, params *GetTraderFiltersParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PostTraderFiltersWithBody Create Trader Filter
 	//
-	// Creates a trader filter preset.
+	// Creates a trader filter preset for one of the two traders boards. Each has its own default preset and its own limit, set by your plan.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -10352,7 +10586,7 @@ type ClientInterface interface {
 
 	// PostTraderFilters Create Trader Filter
 	//
-	// Creates a trader filter preset.
+	// Creates a trader filter preset for one of the two traders boards. Each has its own default preset and its own limit, set by your plan.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -11393,7 +11627,7 @@ func (c *Client) GetPerpsMarketsBySymbolBook(ctx context.Context, symbol string,
 
 // GetPerpsMarketsBySymbolCandles Candles of a perps market
 //
-// Candles of a market, oldest first. The price is one venue's, named in `price_venue`: pass it back to keep a chart on that venue. The other figures add up every venue asked for. An interval in which nothing happened has no candle. To page back, pass the oldest `time` as `to` until `at_start` is true.
+// Candles of a market, oldest first. The price is one venue's, named in `price_venue`: pass it back to keep a chart on that venue. The other figures add up every venue asked for. A `mark` or `index` candle opens at the last price before it, a `trade` candle at its first trade. An interval in which nothing happened has no candle. To page back, pass the oldest `time` as `to` until `at_start` is true.
 //
 // Corresponds with GET /api/perps/markets/{symbol}/candles (the `GetPerpsMarketsBySymbolCandles` operationId).
 func (c *Client) GetPerpsMarketsBySymbolCandles(ctx context.Context, symbol string, params *GetPerpsMarketsBySymbolCandlesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -11461,7 +11695,7 @@ func (c *Client) GetPerpsMarketsBySymbolLiquidations(ctx context.Context, symbol
 
 // GetPerpsMarketsBySymbolOrders Orders of a perps market
 //
-// The orders placed on a market over the last 90 days, the last placed first, each with what became of it. Orders that never wait (market, immediate or cancel), market makers, and accounts with more than 1,000 orders or trades a day are left out. Page by passing `next_before` as `before` until it is null.
+// The orders placed on a market over the last 90 days, the last placed first, each with what became of it. Orders that never wait (market, immediate or cancel), market makers, and accounts with more than 1,000 orders or trades a day are left out, unless `trader` or `tracked_only` names their wallets: the list is then every order of these wallets. Page by passing `next_before` as `before` until it is null.
 //
 // Corresponds with GET /api/perps/markets/{symbol}/orders (the `GetPerpsMarketsBySymbolOrders` operationId).
 func (c *Client) GetPerpsMarketsBySymbolOrders(ctx context.Context, symbol string, params *GetPerpsMarketsBySymbolOrdersParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -11478,7 +11712,7 @@ func (c *Client) GetPerpsMarketsBySymbolOrders(ctx context.Context, symbol strin
 
 // GetPerpsMarketsBySymbolPositions Open positions of a perps market
 //
-// The positions open now on a market, valued at its last mark, with how they split between longs and shorts. Market makers are left out.
+// The positions open now on a market, valued at its last mark, with how they split between longs and shorts. Market makers are left out, unless `trader` or `tracked_only` names their wallets.
 //
 // Corresponds with GET /api/perps/markets/{symbol}/positions (the `GetPerpsMarketsBySymbolPositions` operationId).
 func (c *Client) GetPerpsMarketsBySymbolPositions(ctx context.Context, symbol string, params *GetPerpsMarketsBySymbolPositionsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -11512,7 +11746,7 @@ func (c *Client) GetPerpsMarketsBySymbolTopTraders(ctx context.Context, symbol s
 
 // GetPerpsMarketsBySymbolTrades Trades of a perps market
 //
-// The trades of a market over the last 90 days, newest first. A row is all a transaction did to its trader's position; the makers on the other side are not listed. Page by passing `next_before` as `before` until it is null.
+// The trades of a market over the last 90 days, newest first. A row is all a transaction did to its trader's position. The makers on the other side are listed only when `trader` or `tracked_only` names them: the list is then all these wallets did. Page by passing `next_before` as `before` until it is null.
 //
 // Corresponds with GET /api/perps/markets/{symbol}/trades (the `GetPerpsMarketsBySymbolTrades` operationId).
 func (c *Client) GetPerpsMarketsBySymbolTrades(ctx context.Context, symbol string, params *GetPerpsMarketsBySymbolTradesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12324,11 +12558,11 @@ func (c *Client) PutTokenFiltersById(ctx context.Context, id string, body PutTok
 
 // GetTraderFilters List Trader Filters
 //
-// Returns your trader filter presets.
+// Returns your trader filter presets for one of the two traders boards.
 //
 // Corresponds with GET /api/trader-filters/ (the `GetTraderFilters` operationId).
-func (c *Client) GetTraderFilters(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetTraderFiltersRequest(c.Server)
+func (c *Client) GetTraderFilters(ctx context.Context, params *GetTraderFiltersParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetTraderFiltersRequest(c.Server, params)
 	if err != nil {
 		return nil, err
 	}
@@ -12341,7 +12575,7 @@ func (c *Client) GetTraderFilters(ctx context.Context, reqEditors ...RequestEdit
 
 // PostTraderFiltersWithBody Create Trader Filter
 //
-// Creates a trader filter preset.
+// Creates a trader filter preset for one of the two traders boards. Each has its own default preset and its own limit, set by your plan.
 //
 // Takes any type of body and a specified content type.
 //
@@ -12360,7 +12594,7 @@ func (c *Client) PostTraderFiltersWithBody(ctx context.Context, contentType stri
 
 // PostTraderFilters Create Trader Filter
 //
-// Creates a trader filter preset.
+// Creates a trader filter preset for one of the two traders boards. Each has its own default preset and its own limit, set by your plan.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -16476,6 +16710,18 @@ func NewGetPerpsMarketsBySymbolLiquidationsRequest(server string, symbol string,
 
 		}
 
+		if params.Trader != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "trader", *params.Trader, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.MinUsd != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "min_usd", *params.MinUsd, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
@@ -16609,6 +16855,42 @@ func NewGetPerpsMarketsBySymbolOrdersRequest(server string, symbol string, param
 
 		}
 
+		if params.Trader != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "trader", *params.Trader, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Scope != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "scope", *params.Scope, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.TrackedOnly != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "tracked_only", *params.TrackedOnly, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Before != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "before", *params.Before, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
@@ -16697,6 +16979,42 @@ func NewGetPerpsMarketsBySymbolPositionsRequest(server string, symbol string, pa
 		if params.Side != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "side", *params.Side, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Trader != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "trader", *params.Trader, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Scope != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "scope", *params.Scope, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.TrackedOnly != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "tracked_only", *params.TrackedOnly, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -16915,6 +17233,18 @@ func NewGetPerpsMarketsBySymbolTradesRequest(server string, symbol string, param
 		if params.Side != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "side", *params.Side, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Trader != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "trader", *params.Trader, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -17149,6 +17479,18 @@ func NewGetPerpsTradersRequest(server string, params *GetPerpsTradersParams) (*h
 		if params.Period != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "period", *params.Period, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ExtraPeriods != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "extra_periods", *params.ExtraPeriods, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -20119,7 +20461,7 @@ func NewPutTokenFiltersByIdRequestWithBody(server string, id string, contentType
 }
 
 // NewGetTraderFiltersRequest constructs an http.Request for the GetTraderFilters method
-func NewGetTraderFiltersRequest(server string) (*http.Request, error) {
+func NewGetTraderFiltersRequest(server string, params *GetTraderFiltersParams) (*http.Request, error) {
 	var err error
 
 	serverURL, err := url.Parse(server)
@@ -20135,6 +20477,33 @@ func NewGetTraderFiltersRequest(server string) (*http.Request, error) {
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Scope != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "scope", *params.Scope, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
 	}
 
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
@@ -22063,7 +22432,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetPerpsMarketsBySymbolCandlesWithResponse Candles of a perps market
 	//
-	// Candles of a market, oldest first. The price is one venue's, named in `price_venue`: pass it back to keep a chart on that venue. The other figures add up every venue asked for. An interval in which nothing happened has no candle. To page back, pass the oldest `time` as `to` until `at_start` is true.
+	// Candles of a market, oldest first. The price is one venue's, named in `price_venue`: pass it back to keep a chart on that venue. The other figures add up every venue asked for. A `mark` or `index` candle opens at the last price before it, a `trade` candle at its first trade. An interval in which nothing happened has no candle. To page back, pass the oldest `time` as `to` until `at_start` is true.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -22099,7 +22468,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetPerpsMarketsBySymbolOrdersWithResponse Orders of a perps market
 	//
-	// The orders placed on a market over the last 90 days, the last placed first, each with what became of it. Orders that never wait (market, immediate or cancel), market makers, and accounts with more than 1,000 orders or trades a day are left out. Page by passing `next_before` as `before` until it is null.
+	// The orders placed on a market over the last 90 days, the last placed first, each with what became of it. Orders that never wait (market, immediate or cancel), market makers, and accounts with more than 1,000 orders or trades a day are left out, unless `trader` or `tracked_only` names their wallets: the list is then every order of these wallets. Page by passing `next_before` as `before` until it is null.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -22108,7 +22477,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetPerpsMarketsBySymbolPositionsWithResponse Open positions of a perps market
 	//
-	// The positions open now on a market, valued at its last mark, with how they split between longs and shorts. Market makers are left out.
+	// The positions open now on a market, valued at its last mark, with how they split between longs and shorts. Market makers are left out, unless `trader` or `tracked_only` names their wallets.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -22126,7 +22495,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetPerpsMarketsBySymbolTradesWithResponse Trades of a perps market
 	//
-	// The trades of a market over the last 90 days, newest first. A row is all a transaction did to its trader's position; the makers on the other side are not listed. Page by passing `next_before` as `before` until it is null.
+	// The trades of a market over the last 90 days, newest first. A row is all a transaction did to its trader's position. The makers on the other side are listed only when `trader` or `tracked_only` names them: the list is then all these wallets did. Page by passing `next_before` as `before` until it is null.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -22526,16 +22895,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetTraderFiltersWithResponse List Trader Filters
 	//
-	// Returns your trader filter presets.
+	// Returns your trader filter presets for one of the two traders boards.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /api/trader-filters/ (the `GetTraderFilters` operationId).
-	GetTraderFiltersWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetTraderFiltersResponse, error)
+	GetTraderFiltersWithResponse(ctx context.Context, params *GetTraderFiltersParams, reqEditors ...RequestEditorFn) (*GetTraderFiltersResponse, error)
 
 	// PostTraderFiltersWithBodyWithResponse Create Trader Filter
 	//
-	// Creates a trader filter preset.
+	// Creates a trader filter preset for one of the two traders boards. Each has its own default preset and its own limit, set by your plan.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -22544,7 +22913,7 @@ type ClientWithResponsesInterface interface {
 
 	// PostTraderFiltersWithResponse Create Trader Filter
 	//
-	// Creates a trader filter preset.
+	// Creates a trader filter preset for one of the two traders boards. Each has its own default preset and its own limit, set by your plan.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25671,6 +26040,8 @@ type GetPerpsMarketsBySymbolOrdersResponse struct {
 	JSON200 *PulsightInternalCoreDomainPerpsOrderPage
 	// JSON400 the response for an HTTP 400 `application/json` response
 	JSON400 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *InternalAdaptersPrimaryHttpHandlerErrorResponse
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *InternalAdaptersPrimaryHttpHandlerErrorResponse
 	// JSON500 the response for an HTTP 500 `application/json` response
@@ -25685,6 +26056,11 @@ func (r GetPerpsMarketsBySymbolOrdersResponse) GetJSON200() *PulsightInternalCor
 // GetJSON400 returns the response for an HTTP 400 `application/json` response
 func (r GetPerpsMarketsBySymbolOrdersResponse) GetJSON400() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
 	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetPerpsMarketsBySymbolOrdersResponse) GetJSON401() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON401
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -25733,6 +26109,8 @@ type GetPerpsMarketsBySymbolPositionsResponse struct {
 	JSON200 *PulsightInternalCoreDomainPerpsPositionPage
 	// JSON400 the response for an HTTP 400 `application/json` response
 	JSON400 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *InternalAdaptersPrimaryHttpHandlerErrorResponse
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *InternalAdaptersPrimaryHttpHandlerErrorResponse
 	// JSON500 the response for an HTTP 500 `application/json` response
@@ -25747,6 +26125,11 @@ func (r GetPerpsMarketsBySymbolPositionsResponse) GetJSON200() *PulsightInternal
 // GetJSON400 returns the response for an HTTP 400 `application/json` response
 func (r GetPerpsMarketsBySymbolPositionsResponse) GetJSON400() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
 	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetPerpsMarketsBySymbolPositionsResponse) GetJSON401() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON401
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -28075,6 +28458,8 @@ type GetTraderFiltersResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *[]PulsightInternalCoreDomainTraderFilter
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *InternalAdaptersPrimaryHttpHandlerErrorResponse
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *InternalAdaptersPrimaryHttpHandlerErrorResponse
 	// JSON500 the response for an HTTP 500 `application/json` response
@@ -28084,6 +28469,11 @@ type GetTraderFiltersResponse struct {
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r GetTraderFiltersResponse) GetJSON200() *[]PulsightInternalCoreDomainTraderFilter {
 	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetTraderFiltersResponse) GetJSON400() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON400
 }
 
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
@@ -30307,7 +30697,7 @@ func (c *ClientWithResponses) GetPerpsMarketsBySymbolBookWithResponse(ctx contex
 
 // GetPerpsMarketsBySymbolCandlesWithResponse Candles of a perps market
 //
-// Candles of a market, oldest first. The price is one venue's, named in `price_venue`: pass it back to keep a chart on that venue. The other figures add up every venue asked for. An interval in which nothing happened has no candle. To page back, pass the oldest `time` as `to` until `at_start` is true.
+// Candles of a market, oldest first. The price is one venue's, named in `price_venue`: pass it back to keep a chart on that venue. The other figures add up every venue asked for. A `mark` or `index` candle opens at the last price before it, a `trade` candle at its first trade. An interval in which nothing happened has no candle. To page back, pass the oldest `time` as `to` until `at_start` is true.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -30367,7 +30757,7 @@ func (c *ClientWithResponses) GetPerpsMarketsBySymbolLiquidationsWithResponse(ct
 
 // GetPerpsMarketsBySymbolOrdersWithResponse Orders of a perps market
 //
-// The orders placed on a market over the last 90 days, the last placed first, each with what became of it. Orders that never wait (market, immediate or cancel), market makers, and accounts with more than 1,000 orders or trades a day are left out. Page by passing `next_before` as `before` until it is null.
+// The orders placed on a market over the last 90 days, the last placed first, each with what became of it. Orders that never wait (market, immediate or cancel), market makers, and accounts with more than 1,000 orders or trades a day are left out, unless `trader` or `tracked_only` names their wallets: the list is then every order of these wallets. Page by passing `next_before` as `before` until it is null.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -30382,7 +30772,7 @@ func (c *ClientWithResponses) GetPerpsMarketsBySymbolOrdersWithResponse(ctx cont
 
 // GetPerpsMarketsBySymbolPositionsWithResponse Open positions of a perps market
 //
-// The positions open now on a market, valued at its last mark, with how they split between longs and shorts. Market makers are left out.
+// The positions open now on a market, valued at its last mark, with how they split between longs and shorts. Market makers are left out, unless `trader` or `tracked_only` names their wallets.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -30412,7 +30802,7 @@ func (c *ClientWithResponses) GetPerpsMarketsBySymbolTopTradersWithResponse(ctx 
 
 // GetPerpsMarketsBySymbolTradesWithResponse Trades of a perps market
 //
-// The trades of a market over the last 90 days, newest first. A row is all a transaction did to its trader's position; the makers on the other side are not listed. Page by passing `next_before` as `before` until it is null.
+// The trades of a market over the last 90 days, newest first. A row is all a transaction did to its trader's position. The makers on the other side are listed only when `trader` or `tracked_only` names them: the list is then all these wallets did. Page by passing `next_before` as `before` until it is null.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -31100,13 +31490,13 @@ func (c *ClientWithResponses) PutTokenFiltersByIdWithResponse(ctx context.Contex
 
 // GetTraderFiltersWithResponse List Trader Filters
 //
-// Returns your trader filter presets.
+// Returns your trader filter presets for one of the two traders boards.
 //
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /api/trader-filters/ (the `GetTraderFilters` operationId).
-func (c *ClientWithResponses) GetTraderFiltersWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetTraderFiltersResponse, error) {
-	rsp, err := c.GetTraderFilters(ctx, reqEditors...)
+func (c *ClientWithResponses) GetTraderFiltersWithResponse(ctx context.Context, params *GetTraderFiltersParams, reqEditors ...RequestEditorFn) (*GetTraderFiltersResponse, error) {
+	rsp, err := c.GetTraderFilters(ctx, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -31115,7 +31505,7 @@ func (c *ClientWithResponses) GetTraderFiltersWithResponse(ctx context.Context, 
 
 // PostTraderFiltersWithBodyWithResponse Create Trader Filter
 //
-// Creates a trader filter preset.
+// Creates a trader filter preset for one of the two traders boards. Each has its own default preset and its own limit, set by your plan.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -31130,7 +31520,7 @@ func (c *ClientWithResponses) PostTraderFiltersWithBodyWithResponse(ctx context.
 
 // PostTraderFiltersWithResponse Create Trader Filter
 //
-// Creates a trader filter preset.
+// Creates a trader filter preset for one of the two traders boards. Each has its own default preset and its own limit, set by your plan.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -33674,6 +34064,13 @@ func ParseGetPerpsMarketsBySymbolOrdersResponse(rsp *http.Response) (*GetPerpsMa
 		}
 		response.JSON400 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
@@ -33720,6 +34117,13 @@ func ParseGetPerpsMarketsBySymbolPositionsResponse(rsp *http.Response) (*GetPerp
 			return nil, err
 		}
 		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
@@ -35409,6 +35813,13 @@ func ParseGetTraderFiltersResponse(rsp *http.Response) (*GetTraderFiltersRespons
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
 		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
