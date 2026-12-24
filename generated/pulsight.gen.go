@@ -7799,7 +7799,7 @@ type PulsightInternalCoreUsecasesBacktestEquityPoint struct {
 // PulsightInternalCoreUsecasesBacktestExecutionCosts defines model for pulsight_internal_core_usecases_backtest.ExecutionCosts.
 type PulsightInternalCoreUsecasesBacktestExecutionCosts struct {
 	// AtaRentLamports The deposit of the token account a position opens, in lamports. It leaves the cash when the
-	// position opens and comes back when it is entirely sold. Default 2039280.
+	// position opens and comes back when it is entirely sold. Default 754475.
 	AtaRentLamports *int `json:"ata_rent_lamports,omitempty"`
 
 	// BaseFeeLamports The network fee of each transaction, in lamports. Default 5000.
@@ -7835,7 +7835,7 @@ type PulsightInternalCoreUsecasesBacktestExecutionCosts struct {
 	TipSubmission *PulsightInternalCoreUsecasesBacktestTipSubmission `json:"tip_submission,omitempty"`
 
 	// WsolRentLamports The deposit of the run's WSOL account, in lamports, taken at its first buy and locked until
-	// the end. Default 2039280.
+	// the end. Default 754475.
 	WsolRentLamports *int `json:"wsol_rent_lamports,omitempty"`
 }
 
