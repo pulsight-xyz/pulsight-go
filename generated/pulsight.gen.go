@@ -4250,8 +4250,8 @@ type PulsightInternalCoreDomainAggregatorMintRow struct {
 	// under 20 trades.
 	TippedSharePct *float32 `json:"tipped_share_pct,omitempty"`
 
-	// Top10Pct The share of the circulating supply the 10 largest holders have, in percent. Null until it is
-	// known.
+	// Top10Pct The share of the circulating supply the 10 largest holders have, in percent, the accounts of
+	// programs and the Mayhem agent left out. Null until it is known.
 	Top10Pct *float32 `json:"top10_pct,omitempty"`
 
 	// TopDex The DEX the token mostly trades on, with the same values as `dex`. After a graduation, it is
@@ -4540,6 +4540,7 @@ type PulsightInternalCoreDomainAggregatorProgramBoardCounts struct {
 	All       *int `json:"all,omitempty"`
 	Amm       *int `json:"amm,omitempty"`
 	Arbitrage *int `json:"arbitrage,omitempty"`
+	Other     *int `json:"other,omitempty"`
 	Router    *int `json:"router,omitempty"`
 	Unknown   *int `json:"unknown,omitempty"`
 }
@@ -4559,7 +4560,8 @@ type PulsightInternalCoreDomainAggregatorProgramBoardPage struct {
 type PulsightInternalCoreDomainAggregatorProgramBoardRow struct {
 	ArbTxs *int `json:"arb_txs,omitempty"`
 
-	// Category The program's category. "unknown" when Pulsight has none for it.
+	// Category The program's category. "other" when Pulsight knows the program but has no category for it,
+	// "unknown" when it does not know the program.
 	Category    *string `json:"category,omitempty"`
 	Censored    *bool   `json:"censored,omitempty"`
 	FailedTxs   *int    `json:"failed_txs,omitempty"`
@@ -4594,7 +4596,11 @@ type PulsightInternalCoreDomainAggregatorProgramBoardRow struct {
 
 // PulsightInternalCoreDomainAggregatorProgramBoardSummary defines model for pulsight_internal_core_domain_aggregator.ProgramBoardSummary.
 type PulsightInternalCoreDomainAggregatorProgramBoardSummary struct {
-	Board         *string                                                           `json:"board,omitempty"`
+	Board *string `json:"board,omitempty"`
+
+	// Categories How many programs of the board each category holds, the largest first. "amm" counts "dex" too,
+	// and "router" counts "aggregator" too.
+	Categories    *[]PulsightInternalCoreDomainAggregatorProgramCategoryCount       `json:"categories,omitempty"`
 	Counts        *PulsightInternalCoreDomainAggregatorProgramBoardCounts           `json:"counts,omitempty"`
 	Earners       *int                                                              `json:"earners,omitempty"`
 	FailedTotal   *int                                                              `json:"failed_total,omitempty"`
@@ -4610,6 +4616,12 @@ type PulsightInternalCoreDomainAggregatorProgramBoardSummary struct {
 	TxsTotal             *int                                        `json:"txs_total,omitempty"`
 	VolumeTotalLamports  *int                                        `json:"volume_total_lamports,omitempty"`
 	Window               *PulsightInternalCoreDomainAggregatorWindow `json:"window,omitempty"`
+}
+
+// PulsightInternalCoreDomainAggregatorProgramCategoryCount defines model for pulsight_internal_core_domain_aggregator.ProgramCategoryCount.
+type PulsightInternalCoreDomainAggregatorProgramCategoryCount struct {
+	Category *string `json:"category,omitempty"`
+	Programs *int    `json:"programs,omitempty"`
 }
 
 // PulsightInternalCoreDomainAggregatorProgramDailySeries defines model for pulsight_internal_core_domain_aggregator.ProgramDailySeries.
@@ -4709,7 +4721,7 @@ type PulsightInternalCoreDomainAggregatorRiskReport struct {
 	Snipers         *PulsightInternalCoreDomainAggregatorCohortStat `json:"snipers,omitempty"`
 	SupplyKnown     *bool                                           `json:"supply_known,omitempty"`
 
-	// Top10 % of circulating
+	// Top10 % of circulating, accounts of programs and the Mayhem agent left out
 	Top10 *float32 `json:"top10,omitempty"`
 
 	// TraderQuality Who trades the token, by class of wallet, as in the listing. Null when unknown.
@@ -5614,6 +5626,9 @@ type PulsightInternalCoreDomainPerpsClosedPosition struct {
 	Return *float32                             `json:"return"`
 	Side   *PulsightInternalCoreDomainPerpsSide `json:"side,omitempty"`
 
+	// Signature The transaction that closed it. Empty when it is not on record.
+	Signature *string `json:"signature,omitempty"`
+
 	// Size The most the position reached, like `value_usd`.
 	Size     *float32                              `json:"size,omitempty"`
 	ValueUsd *int                                  `json:"value_usd,omitempty"`
@@ -5815,9 +5830,16 @@ type PulsightInternalCoreDomainPerpsFundingPayment struct {
 	At     *string                               `json:"at,omitempty"`
 	Id     *string                               `json:"id,omitempty"`
 	Market *string                               `json:"market,omitempty"`
-	Side   *PulsightInternalCoreDomainPerpsSide  `json:"side,omitempty"`
-	Size   *float32                              `json:"size,omitempty"`
-	Venue  *PulsightInternalCoreDomainPerpsVenue `json:"venue,omitempty"`
+
+	// Side Empty when the position it was paid on is not known.
+	Side *PulsightInternalCoreDomainPerpsSide `json:"side,omitempty"`
+
+	// Signature Empty when the transaction is not on record.
+	Signature *string `json:"signature,omitempty"`
+
+	// Size Null when the position it was paid on is not known.
+	Size  *float32                              `json:"size"`
+	Venue *PulsightInternalCoreDomainPerpsVenue `json:"venue,omitempty"`
 }
 
 // PulsightInternalCoreDomainPerpsHeld defines model for pulsight_internal_core_domain_perps.Held.
@@ -9404,7 +9426,7 @@ type GetPerpsTradersByWalletPositionsParamsVenue string
 
 // GetProgramsLeaderboardParams defines parameters for GetProgramsLeaderboard.
 type GetProgramsLeaderboardParams struct {
-	// Board arbitrage, amm, router, unknown (none of the other three) or all. Default arbitrage
+	// Board arbitrage, amm, router, other (every other program Pulsight knows), unknown (the programs it does not know) or all. Default arbitrage
 	Board *string `form:"board,omitempty" json:"board,omitempty"`
 
 	// Window 1d|7d|30d|3m (default 7d)
@@ -9421,6 +9443,9 @@ type GetProgramsLeaderboardParams struct {
 
 	// Offset Page offset
 	Offset *int `form:"offset,omitempty" json:"offset,omitempty"`
+
+	// Category Only programs of these categories (repeatable or comma-separated), each one of `categories` in the answer, or unknown. amm keeps dex too, and router keeps aggregator too
+	Category *[]string `form:"category,omitempty" json:"category,omitempty"`
 
 	// Search Substring match on program id or name
 	Search *string `form:"search,omitempty" json:"search,omitempty"`
@@ -9470,7 +9495,7 @@ type GetProgramsLeaderboardParams struct {
 
 // GetProgramsSummaryParams defines parameters for GetProgramsSummary.
 type GetProgramsSummaryParams struct {
-	// Board arbitrage, amm, router, unknown (none of the other three) or all. Default arbitrage
+	// Board arbitrage, amm, router, other (every other program Pulsight knows), unknown (the programs it does not know) or all. Default arbitrage
 	Board *string `form:"board,omitempty" json:"board,omitempty"`
 
 	// Window 1d|7d|30d|3m (default 7d)
@@ -19013,6 +19038,18 @@ func NewGetProgramsLeaderboardRequest(server string, params *GetProgramsLeaderbo
 		if params.Offset != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "offset", *params.Offset, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Category != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "category", *params.Category, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
