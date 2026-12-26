@@ -784,16 +784,22 @@ func (e PulsightInternalCoreDomainPerpsWindow) Valid() bool {
 
 // Defines values for PulsightInternalCoreDomainStrategyComparisonOp.
 const (
-	ComparisonEq  PulsightInternalCoreDomainStrategyComparisonOp = "eq"
-	ComparisonGt  PulsightInternalCoreDomainStrategyComparisonOp = "gt"
-	ComparisonGte PulsightInternalCoreDomainStrategyComparisonOp = "gte"
-	ComparisonLt  PulsightInternalCoreDomainStrategyComparisonOp = "lt"
-	ComparisonLte PulsightInternalCoreDomainStrategyComparisonOp = "lte"
+	ComparisonCrossesAbove PulsightInternalCoreDomainStrategyComparisonOp = "crosses_above"
+	ComparisonCrossesBelow PulsightInternalCoreDomainStrategyComparisonOp = "crosses_below"
+	ComparisonEq           PulsightInternalCoreDomainStrategyComparisonOp = "eq"
+	ComparisonGt           PulsightInternalCoreDomainStrategyComparisonOp = "gt"
+	ComparisonGte          PulsightInternalCoreDomainStrategyComparisonOp = "gte"
+	ComparisonLt           PulsightInternalCoreDomainStrategyComparisonOp = "lt"
+	ComparisonLte          PulsightInternalCoreDomainStrategyComparisonOp = "lte"
 )
 
 // Valid indicates whether the value is a known member of the PulsightInternalCoreDomainStrategyComparisonOp enum.
 func (e PulsightInternalCoreDomainStrategyComparisonOp) Valid() bool {
 	switch e {
+	case ComparisonCrossesAbove:
+		return true
+	case ComparisonCrossesBelow:
+		return true
 	case ComparisonEq:
 		return true
 	case ComparisonGt:
@@ -866,6 +872,27 @@ func (e PulsightInternalCoreDomainStrategyEdgePort) Valid() bool {
 	case EdgePortElse:
 		return true
 	case EdgePortThen:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PulsightInternalCoreDomainStrategyPerpSide.
+const (
+	PerpLong   PulsightInternalCoreDomainStrategyPerpSide = "long"
+	PerpShort  PulsightInternalCoreDomainStrategyPerpSide = "short"
+	PerpTheirs PulsightInternalCoreDomainStrategyPerpSide = "theirs"
+)
+
+// Valid indicates whether the value is a known member of the PulsightInternalCoreDomainStrategyPerpSide enum.
+func (e PulsightInternalCoreDomainStrategyPerpSide) Valid() bool {
+	switch e {
+	case PerpLong:
+		return true
+	case PerpShort:
+		return true
+	case PerpTheirs:
 		return true
 	default:
 		return false
@@ -1067,6 +1094,27 @@ func (e PulsightInternalCorePortsInputTokenFilterCreateRequestScope) Valid() boo
 	}
 }
 
+// Defines values for PulsightInternalCoreUsecasesBacktestBacktestActKind.
+const (
+	ActAlert        PulsightInternalCoreUsecasesBacktestBacktestActKind = "alert"
+	ActPauseToken   PulsightInternalCoreUsecasesBacktestBacktestActKind = "pause_token"
+	ActStopStrategy PulsightInternalCoreUsecasesBacktestBacktestActKind = "stop_strategy"
+)
+
+// Valid indicates whether the value is a known member of the PulsightInternalCoreUsecasesBacktestBacktestActKind enum.
+func (e PulsightInternalCoreUsecasesBacktestBacktestActKind) Valid() bool {
+	switch e {
+	case ActAlert:
+		return true
+	case ActPauseToken:
+		return true
+	case ActStopStrategy:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for PulsightInternalCoreUsecasesBacktestBacktestStatus.
 const (
 	BacktestStatusCancelled PulsightInternalCoreUsecasesBacktestBacktestStatus = "cancelled"
@@ -1114,29 +1162,43 @@ func (e PulsightInternalCoreUsecasesBacktestCapitalModel) Valid() bool {
 
 // Defines values for PulsightInternalCoreUsecasesBacktestDeclineReason.
 const (
+	DeclineBudget              PulsightInternalCoreUsecasesBacktestDeclineReason = "budget"
 	DeclineCooldown            PulsightInternalCoreUsecasesBacktestDeclineReason = "cooldown"
 	DeclineCurveComplete       PulsightInternalCoreUsecasesBacktestDeclineReason = "curve_complete"
+	DeclineDailyLoss           PulsightInternalCoreUsecasesBacktestDeclineReason = "daily_loss"
 	DeclineExposureCap         PulsightInternalCoreUsecasesBacktestDeclineReason = "exposure_cap"
 	DeclineInsufficientBalance PulsightInternalCoreUsecasesBacktestDeclineReason = "insufficient_balance"
 	DeclineMaxBuysPerPosition  PulsightInternalCoreUsecasesBacktestDeclineReason = "max_buys_per_position"
+	DeclineMaxPositions        PulsightInternalCoreUsecasesBacktestDeclineReason = "max_positions"
+	DeclineNoAmount            PulsightInternalCoreUsecasesBacktestDeclineReason = "no_amount"
 	DeclineNoBracket           PulsightInternalCoreUsecasesBacktestDeclineReason = "no_bracket"
+	DeclineNoFreeSlot          PulsightInternalCoreUsecasesBacktestDeclineReason = "no_free_slot"
 	DeclineNonSolQuote         PulsightInternalCoreUsecasesBacktestDeclineReason = "non_sol_quote"
 	DeclineNotLanded           PulsightInternalCoreUsecasesBacktestDeclineReason = "not_landed"
+	DeclineNotSelected         PulsightInternalCoreUsecasesBacktestDeclineReason = "not_selected"
+	DeclinePaused              PulsightInternalCoreUsecasesBacktestDeclineReason = "paused"
 	DeclinePoolNotSimulated    PulsightInternalCoreUsecasesBacktestDeclineReason = "pool_not_simulated"
+	DeclinePriceMoved          PulsightInternalCoreUsecasesBacktestDeclineReason = "price_moved"
 	DeclineRateLimited         PulsightInternalCoreUsecasesBacktestDeclineReason = "rate_limited"
 	DeclineReverted            PulsightInternalCoreUsecasesBacktestDeclineReason = "reverted"
 	DeclineSizeOutOfRange      PulsightInternalCoreUsecasesBacktestDeclineReason = "size_out_of_range"
+	DeclineTotalExposureCap    PulsightInternalCoreUsecasesBacktestDeclineReason = "total_exposure_cap"
 	DeclineUnmirrored          PulsightInternalCoreUsecasesBacktestDeclineReason = "unmirrored"
 	DeclineUnpriced            PulsightInternalCoreUsecasesBacktestDeclineReason = "unpriced"
+	DeclineUntradable          PulsightInternalCoreUsecasesBacktestDeclineReason = "untradable"
 	DeclineZeroSize            PulsightInternalCoreUsecasesBacktestDeclineReason = "zero_size"
 )
 
 // Valid indicates whether the value is a known member of the PulsightInternalCoreUsecasesBacktestDeclineReason enum.
 func (e PulsightInternalCoreUsecasesBacktestDeclineReason) Valid() bool {
 	switch e {
+	case DeclineBudget:
+		return true
 	case DeclineCooldown:
 		return true
 	case DeclineCurveComplete:
+		return true
+	case DeclineDailyLoss:
 		return true
 	case DeclineExposureCap:
 		return true
@@ -1144,13 +1206,25 @@ func (e PulsightInternalCoreUsecasesBacktestDeclineReason) Valid() bool {
 		return true
 	case DeclineMaxBuysPerPosition:
 		return true
+	case DeclineMaxPositions:
+		return true
+	case DeclineNoAmount:
+		return true
 	case DeclineNoBracket:
+		return true
+	case DeclineNoFreeSlot:
 		return true
 	case DeclineNonSolQuote:
 		return true
 	case DeclineNotLanded:
 		return true
+	case DeclineNotSelected:
+		return true
+	case DeclinePaused:
+		return true
 	case DeclinePoolNotSimulated:
+		return true
+	case DeclinePriceMoved:
 		return true
 	case DeclineRateLimited:
 		return true
@@ -1158,11 +1232,114 @@ func (e PulsightInternalCoreUsecasesBacktestDeclineReason) Valid() bool {
 		return true
 	case DeclineSizeOutOfRange:
 		return true
+	case DeclineTotalExposureCap:
+		return true
 	case DeclineUnmirrored:
 		return true
 	case DeclineUnpriced:
 		return true
+	case DeclineUntradable:
+		return true
 	case DeclineZeroSize:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PulsightInternalCoreUsecasesBacktestPerpAct.
+const (
+	PerpActAdd       PulsightInternalCoreUsecasesBacktestPerpAct = "add"
+	PerpActClose     PulsightInternalCoreUsecasesBacktestPerpAct = "close"
+	PerpActLiquidate PulsightInternalCoreUsecasesBacktestPerpAct = "liquidate"
+	PerpActOpen      PulsightInternalCoreUsecasesBacktestPerpAct = "open"
+	PerpActReduce    PulsightInternalCoreUsecasesBacktestPerpAct = "reduce"
+)
+
+// Valid indicates whether the value is a known member of the PulsightInternalCoreUsecasesBacktestPerpAct enum.
+func (e PulsightInternalCoreUsecasesBacktestPerpAct) Valid() bool {
+	switch e {
+	case PerpActAdd:
+		return true
+	case PerpActClose:
+		return true
+	case PerpActLiquidate:
+		return true
+	case PerpActOpen:
+		return true
+	case PerpActReduce:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PulsightInternalCoreUsecasesBacktestPerpDeclineReason.
+const (
+	PerpDeclineCooldown         PulsightInternalCoreUsecasesBacktestPerpDeclineReason = "cooldown"
+	PerpDeclineDailyLoss        PulsightInternalCoreUsecasesBacktestPerpDeclineReason = "daily_loss"
+	PerpDeclineMarginCap        PulsightInternalCoreUsecasesBacktestPerpDeclineReason = "margin_cap"
+	PerpDeclineMaxPositions     PulsightInternalCoreUsecasesBacktestPerpDeclineReason = "max_positions"
+	PerpDeclineNotEnoughMargin  PulsightInternalCoreUsecasesBacktestPerpDeclineReason = "not_enough_margin"
+	PerpDeclineNothingToClose   PulsightInternalCoreUsecasesBacktestPerpDeclineReason = "nothing_to_close"
+	PerpDeclineOpensPerHour     PulsightInternalCoreUsecasesBacktestPerpDeclineReason = "opens_per_hour"
+	PerpDeclineOpensPerPosition PulsightInternalCoreUsecasesBacktestPerpDeclineReason = "opens_per_position"
+	PerpDeclineOtherSide        PulsightInternalCoreUsecasesBacktestPerpDeclineReason = "other_side"
+	PerpDeclineOverLeverage     PulsightInternalCoreUsecasesBacktestPerpDeclineReason = "over_leverage"
+	PerpDeclinePriceLimit       PulsightInternalCoreUsecasesBacktestPerpDeclineReason = "price_limit"
+	PerpDeclineThinBook         PulsightInternalCoreUsecasesBacktestPerpDeclineReason = "thin_book"
+	PerpDeclineUnpriced         PulsightInternalCoreUsecasesBacktestPerpDeclineReason = "unpriced"
+	PerpDeclineZeroSize         PulsightInternalCoreUsecasesBacktestPerpDeclineReason = "zero_size"
+)
+
+// Valid indicates whether the value is a known member of the PulsightInternalCoreUsecasesBacktestPerpDeclineReason enum.
+func (e PulsightInternalCoreUsecasesBacktestPerpDeclineReason) Valid() bool {
+	switch e {
+	case PerpDeclineCooldown:
+		return true
+	case PerpDeclineDailyLoss:
+		return true
+	case PerpDeclineMarginCap:
+		return true
+	case PerpDeclineMaxPositions:
+		return true
+	case PerpDeclineNotEnoughMargin:
+		return true
+	case PerpDeclineNothingToClose:
+		return true
+	case PerpDeclineOpensPerHour:
+		return true
+	case PerpDeclineOpensPerPosition:
+		return true
+	case PerpDeclineOtherSide:
+		return true
+	case PerpDeclineOverLeverage:
+		return true
+	case PerpDeclinePriceLimit:
+		return true
+	case PerpDeclineThinBook:
+		return true
+	case PerpDeclineUnpriced:
+		return true
+	case PerpDeclineZeroSize:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PulsightInternalCoreUsecasesBacktestRunCurrency.
+const (
+	RunInSol PulsightInternalCoreUsecasesBacktestRunCurrency = "SOL"
+	RunInUsd PulsightInternalCoreUsecasesBacktestRunCurrency = "USD"
+)
+
+// Valid indicates whether the value is a known member of the PulsightInternalCoreUsecasesBacktestRunCurrency enum.
+func (e PulsightInternalCoreUsecasesBacktestRunCurrency) Valid() bool {
+	switch e {
+	case RunInSol:
+		return true
+	case RunInUsd:
 		return true
 	default:
 		return false
@@ -1256,6 +1433,51 @@ func (e PulsightInternalCoreUsecasesBacktestTradeSource) Valid() bool {
 	case TradeSourceEmitSell:
 		return true
 	case TradeSourceScopeExit:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetBacktestsOverviewParamsOutcome.
+const (
+	Failed  GetBacktestsOverviewParamsOutcome = "failed"
+	Gain    GetBacktestsOverviewParamsOutcome = "gain"
+	Loss    GetBacktestsOverviewParamsOutcome = "loss"
+	Running GetBacktestsOverviewParamsOutcome = "running"
+)
+
+// Valid indicates whether the value is a known member of the GetBacktestsOverviewParamsOutcome enum.
+func (e GetBacktestsOverviewParamsOutcome) Valid() bool {
+	switch e {
+	case Failed:
+		return true
+	case Gain:
+		return true
+	case Loss:
+		return true
+	case Running:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetBacktestsOverviewParamsSort.
+const (
+	GetBacktestsOverviewParamsSortBest   GetBacktestsOverviewParamsSort = "best"
+	GetBacktestsOverviewParamsSortLatest GetBacktestsOverviewParamsSort = "latest"
+	GetBacktestsOverviewParamsSortWorst  GetBacktestsOverviewParamsSort = "worst"
+)
+
+// Valid indicates whether the value is a known member of the GetBacktestsOverviewParamsSort enum.
+func (e GetBacktestsOverviewParamsSort) Valid() bool {
+	switch e {
+	case GetBacktestsOverviewParamsSortBest:
+		return true
+	case GetBacktestsOverviewParamsSortLatest:
+		return true
+	case GetBacktestsOverviewParamsSortWorst:
 		return true
 	default:
 		return false
@@ -3051,8 +3273,13 @@ type InternalAdaptersPrimaryHttpHandlerConfluencePreviewRequest struct {
 
 // InternalAdaptersPrimaryHttpHandlerDashboardStats defines model for internal_adapters_primary_http_handler.DashboardStats.
 type InternalAdaptersPrimaryHttpHandlerDashboardStats struct {
-	AggregateSimPnlSol *float32                                      `json:"aggregate_sim_pnl_sol,omitempty"`
-	BacktestedTrades   *int                                          `json:"backtested_trades,omitempty"`
+	// AggregateSimPnlSol The runs on tokens only.
+	AggregateSimPnlSol *float32 `json:"aggregate_sim_pnl_sol,omitempty"`
+
+	// BacktestedTrades The fills of every run on tokens, and the positions every run on perpetual markets closed.
+	BacktestedTrades *int `json:"backtested_trades,omitempty"`
+
+	// BestRun Among the runs on tokens.
 	BestRun            *InternalAdaptersPrimaryHttpHandlerBestRunRef `json:"best_run,omitempty"`
 	RunningBacktests   *int                                          `json:"running_backtests,omitempty"`
 	StrategiesWithRuns *int                                          `json:"strategies_with_runs,omitempty"`
@@ -3069,6 +3296,10 @@ type InternalAdaptersPrimaryHttpHandlerPaginatedCreditLedger struct {
 
 // InternalAdaptersPrimaryHttpHandlerSimulationAssumptionsResponse defines model for internal_adapters_primary_http_handler.SimulationAssumptionsResponse.
 type InternalAdaptersPrimaryHttpHandlerSimulationAssumptionsResponse struct {
+	// PerpSimulationAssumptions The same for a backtest on perpetual markets, as in its
+	// `perp_summary.simulation_assumptions`.
+	PerpSimulationAssumptions *[]string `json:"perp_simulation_assumptions,omitempty"`
+
 	// SimulationAssumptions What a backtest leaves out, in plain sentences. It is the same list as in each run's
 	// `summary.simulation_assumptions`.
 	SimulationAssumptions *[]string `json:"simulation_assumptions,omitempty"`
@@ -3092,24 +3323,34 @@ type InternalAdaptersPrimaryHttpHandlerStrategyRunPoint struct {
 	TimeFrom *string `json:"time_from,omitempty"`
 	TimeTo   *string `json:"time_to,omitempty"`
 
-	// TotalPnlSol The run's own `summary.total_pnl_sol`.
+	// TotalPnlSol The run's own `summary.total_pnl_sol`. 0 on perpetual markets.
 	TotalPnlSol *float32 `json:"total_pnl_sol,omitempty"`
+
+	// TotalPnlUsd The run's own `perp_summary.result_usd`. Absent on tokens.
+	TotalPnlUsd *float32 `json:"total_pnl_usd,omitempty"`
 }
 
 // InternalAdaptersPrimaryHttpHandlerStrategyStats defines model for internal_adapters_primary_http_handler.StrategyStats.
 type InternalAdaptersPrimaryHttpHandlerStrategyStats struct {
 	Draft *bool `json:"draft,omitempty"`
 
+	// LastRun The newest run, with its curve. Absent when the strategy was never run.
+	LastRun *PulsightInternalCoreUsecasesBacktestRunOverview `json:"last_run,omitempty"`
+
 	// LastRunAt When that run finished, or when it was submitted if it has not.
 	LastRunAt *string `json:"last_run_at,omitempty"`
 
-	// LastRunPnlSol That run's `summary.total_pnl_sol`. Null until the run has a summary.
+	// LastRunPnlSol That run's `summary.total_pnl_sol`. Null until the run has a summary, and on perpetual markets.
 	LastRunPnlSol *float32 `json:"last_run_pnl_sol,omitempty"`
+
+	// LastRunPnlUsd That run's `perp_summary.result_usd`. Absent on a strategy that trades tokens.
+	LastRunPnlUsd *float32 `json:"last_run_pnl_usd,omitempty"`
 
 	// LastRunStatus The status of the newest run.
 	LastRunStatus *string `json:"last_run_status,omitempty"`
 
-	// LastRunTrades That run's `summary.trades`: every fill, buys included.
+	// LastRunTrades That run's `summary.trades`: every fill, buys included. On perpetual markets, the positions it
+	// closed.
 	LastRunTrades *int `json:"last_run_trades,omitempty"`
 
 	// LastRunWinRatePct That run's win rate, in percent: wins / (wins + losses). Null until the run has closed a
@@ -3458,8 +3699,12 @@ type InternalAdaptersPrimaryHttpHandlerTraderTipStatsResponse struct {
 
 // InternalAdaptersPrimaryHttpHandlerValidateStrategyRequest defines model for internal_adapters_primary_http_handler.validateStrategyRequest.
 type InternalAdaptersPrimaryHttpHandlerValidateStrategyRequest struct {
-	Def   *PulsightInternalCoreDomainStrategyStrategyDef `json:"def,omitempty"`
-	Venue *PulsightInternalCoreDomainStrategyVenueID     `json:"venue,omitempty"`
+	// Def The strategy definition. Its format is described at
+	// https://pulsight.xyz/docs/ai/strategy-json
+	Def *PulsightInternalCoreDomainStrategyStrategyDef `json:"def,omitempty"`
+
+	// Venue The venue it has to run on. Defaults to `solana`.
+	Venue *PulsightInternalCoreDomainStrategyVenueID `json:"venue,omitempty"`
 }
 
 // PulsightInternalCoreDomainAggregatorArb defines model for pulsight_internal_core_domain_aggregator.Arb.
@@ -3962,9 +4207,31 @@ type PulsightInternalCoreDomainAggregatorMintActivityBase struct {
 
 // PulsightInternalCoreDomainAggregatorMintActivityPoint defines model for pulsight_internal_core_domain_aggregator.MintActivityPoint.
 type PulsightInternalCoreDomainAggregatorMintActivityPoint struct {
+	// Apart True on the point of the wallets named in `apart`. A minute then has up to two points: theirs,
+	// and everyone else's.
+	Apart *bool `json:"apart,omitempty"`
+
+	// BuyLamports What the buys and the sells were worth, in lamports. Served with the `volumes` field.
+	BuyLamports *int `json:"buy_lamports,omitempty"`
+
+	// Buyers The wallets that bought in the minute, packed as in `traders`. Served with the `buyers` field.
+	Buyers *[]byte `json:"buyers,omitempty"`
+
+	// Buys The minute's buys and sells, counted apart. Served with the `volumes` field.
+	Buys         *int `json:"buys,omitempty"`
 	FeesLamports *int `json:"fees_lamports,omitempty"`
 	FeesMicroUsd *int `json:"fees_micro_usd,omitempty"`
-	Swaps        *int `json:"swaps,omitempty"`
+
+	// LastBuyTs The minute's last buy and last sell, in unix seconds. Absent when there was none. Served with
+	// the `volumes` field.
+	LastBuyTs    *int `json:"last_buy_ts,omitempty"`
+	LastSellTs   *int `json:"last_sell_ts,omitempty"`
+	SellLamports *int `json:"sell_lamports,omitempty"`
+
+	// Sellers The wallets that sold in the minute, packed as in `traders`. Served with the `sellers` field.
+	Sellers *[]byte `json:"sellers,omitempty"`
+	Sells   *int    `json:"sells,omitempty"`
+	Swaps   *int    `json:"swaps,omitempty"`
 
 	// TipTrades The minute's buys and sells whose landing tip is known, arbitrage left out: what the tipped
 	// share is counted over. Served with the `tips` field.
@@ -3978,6 +4245,10 @@ type PulsightInternalCoreDomainAggregatorMintActivityPoint struct {
 	// Served with the `traders` field.
 	Traders *[]byte `json:"traders,omitempty"`
 	Ts      *int    `json:"ts,omitempty"`
+
+	// VolumeMicroUsd What the buys and the sells were worth together, in micro-USD. Served with the `volumes`
+	// field.
+	VolumeMicroUsd *int `json:"volume_micro_usd,omitempty"`
 }
 
 // PulsightInternalCoreDomainAggregatorMintActivitySeed defines model for pulsight_internal_core_domain_aggregator.MintActivitySeed.
@@ -6594,7 +6865,18 @@ type PulsightInternalCoreDomainStrategyEdgePort string
 
 // PulsightInternalCoreDomainStrategyGlobalConstraints defines model for pulsight_internal_core_domain_strategy.GlobalConstraints.
 type PulsightInternalCoreDomainStrategyGlobalConstraints struct {
-	MaxBuySol *float32 `json:"max_buy_sol,omitempty"`
+	// BudgetSol The most SOL the strategy can have spent, over all its tokens. What sales bring back can be
+	// spent again, and a loss stays spent. Absent means the whole balance.
+	BudgetSol *float32 `json:"budget_sol,omitempty"`
+
+	// DailyLossStopSol The loss of one day, in SOL and fees included, after which the strategy stops buying until
+	// midnight UTC. Its sales go on. Absent means never.
+	DailyLossStopSol *float32 `json:"daily_loss_stop_sol,omitempty"`
+
+	// DailyLossStopUsd The loss of one day, in dollars, after which the strategy opens nothing until midnight UTC. It
+	// still closes. Absent means never.
+	DailyLossStopUsd *float32 `json:"daily_loss_stop_usd,omitempty"`
+	MaxBuySol        *float32 `json:"max_buy_sol,omitempty"`
 
 	// MaxBuysPerOpenPosition The most buys one position can take, the first included. When absent, an `emit_buy` action
 	// never adds to an open position, and a `copy_buy` one has no limit.
@@ -6602,14 +6884,34 @@ type PulsightInternalCoreDomainStrategyGlobalConstraints struct {
 	MaxBuysPerTokenPerHour   *int `json:"max_buys_per_token_per_hour,omitempty"`
 	MaxBuysPerTokenPerMinute *int `json:"max_buys_per_token_per_minute,omitempty"`
 
-	// MaxConcurrentTokens The most tokens the strategy may hold at once. Absent keeps the limit of the Token Selection,
-	// 0 means unlimited, and any other number replaces that limit.
+	// MaxConcurrentTokens The most tokens the strategy may hold at once. Absent means 10 and 0 means no limit. A
+	// strategy that scans the market holds 100 at most.
 	MaxConcurrentTokens *int `json:"max_concurrent_tokens,omitempty"`
+
+	// MaxMarginUsd The most margin in one market, in dollars. Absent means unlimited.
+	MaxMarginUsd *float32 `json:"max_margin_usd,omitempty"`
+
+	// MaxOpenPositions The most positions open at once. Absent means unlimited.
+	MaxOpenPositions *int `json:"max_open_positions,omitempty"`
+
+	// MaxOpensPerMarketPerHour The most orders that open or add in one market over an hour. Absent means unlimited.
+	MaxOpensPerMarketPerHour *int `json:"max_opens_per_market_per_hour,omitempty"`
+
+	// MaxOpensPerPosition On perpetual markets, the most orders that open or add to one position. Absent means one, or
+	// no limit when the rule follows a trader. The limits below are for perpetual markets too, and
+	// the ones in SOL are for tokens.
+	MaxOpensPerPosition *int `json:"max_opens_per_position,omitempty"`
 
 	// MaxPositionExposureSol The most SOL one position can cost. 0 means unlimited. A buy that would go past it is
 	// skipped.
 	MaxPositionExposureSol *float32 `json:"max_position_exposure_sol,omitempty"`
-	MinBuySol              *float32 `json:"min_buy_sol,omitempty"`
+
+	// MaxTotalExposureSol The most SOL all open positions can cost together. Absent means unlimited.
+	MaxTotalExposureSol *float32 `json:"max_total_exposure_sol,omitempty"`
+
+	// MaxTotalMarginUsd The most margin in all markets together, in dollars. Absent means unlimited.
+	MaxTotalMarginUsd *float32 `json:"max_total_margin_usd,omitempty"`
+	MinBuySol         *float32 `json:"min_buy_sol,omitempty"`
 }
 
 // PulsightInternalCoreDomainStrategyNode defines model for pulsight_internal_core_domain_strategy.Node.
@@ -6621,6 +6923,9 @@ type PulsightInternalCoreDomainStrategyNode struct {
 
 // PulsightInternalCoreDomainStrategyNodeKind defines model for pulsight_internal_core_domain_strategy.NodeKind.
 type PulsightInternalCoreDomainStrategyNodeKind = map[string]any
+
+// PulsightInternalCoreDomainStrategyPerpSide defines model for pulsight_internal_core_domain_strategy.PerpSide.
+type PulsightInternalCoreDomainStrategyPerpSide string
 
 // PulsightInternalCoreDomainStrategyRecord defines model for pulsight_internal_core_domain_strategy.Record.
 type PulsightInternalCoreDomainStrategyRecord struct {
@@ -6636,9 +6941,16 @@ type PulsightInternalCoreDomainStrategyRecord struct {
 	DeletedAt   *string                                        `json:"deleted_at,omitempty"`
 	Description *string                                        `json:"description,omitempty"`
 	Id          *string                                        `json:"id,omitempty"`
-	Name        *string                                        `json:"name,omitempty"`
-	UpdatedAt   *string                                        `json:"updated_at,omitempty"`
-	UserId      *string                                        `json:"user_id,omitempty"`
+
+	// Layout The strategy builder's own page: where it shows each block. Nothing else reads it.
+	Layout    *map[string]any `json:"layout,omitempty"`
+	Name      *string         `json:"name,omitempty"`
+	UpdatedAt *string         `json:"updated_at,omitempty"`
+	UserId    *string         `json:"user_id,omitempty"`
+
+	// Warnings What the last write left out, such as a field that does not exist. Absent when nothing was, and
+	// on a read.
+	Warnings *[]string `json:"warnings,omitempty"`
 }
 
 // PulsightInternalCoreDomainStrategySameOperatorPair defines model for pulsight_internal_core_domain_strategy.SameOperatorPair.
@@ -6668,13 +6980,17 @@ type PulsightInternalCoreDomainStrategyStrategyDef struct {
 	Entry       *PulsightInternalCoreDomainStrategySubGraph          `json:"entry,omitempty"`
 	Exit        *PulsightInternalCoreDomainStrategySubGraph          `json:"exit,omitempty"`
 
-	// Selection The Token Selection: the conditions a token must meet for the strategy to trade it. Absent on
-	// a strategy that follows its wallets' tokens or is given tokens at each run.
+	// Selection Where the tokens come from: one `token_source` block. Absent on a strategy that follows the
+	// tokens of the traders it copies, or is given tokens at each run.
 	Selection *PulsightInternalCoreDomainStrategySubGraph `json:"selection,omitempty"`
 
 	// Timeframe The timeframe the strategy was built for. Empty when it names none. A run still takes its
 	// own.
 	Timeframe *string `json:"timeframe,omitempty"`
+
+	// Version The version of the format the strategy needs. Absent for the first one. Set when a strategy is
+	// saved.
+	Version *int `json:"version,omitempty"`
 }
 
 // PulsightInternalCoreDomainStrategySubGraph defines model for pulsight_internal_core_domain_strategy.SubGraph.
@@ -7269,8 +7585,12 @@ type PulsightInternalCorePortsInputPlanLimitsRead struct {
 
 // PulsightInternalCorePortsInputStrategyValidation defines model for pulsight_internal_core_ports_input.StrategyValidation.
 type PulsightInternalCorePortsInputStrategyValidation struct {
+	// Errors Everything to fix, each with the block and the field it is about.
 	Errors *[]string `json:"errors,omitempty"`
 	Valid  *bool     `json:"valid,omitempty"`
+
+	// Warnings What a save would leave out, such as a field that does not exist.
+	Warnings *[]string `json:"warnings,omitempty"`
 }
 
 // PulsightInternalCorePortsInputStreamMultipliers defines model for pulsight_internal_core_ports_input.StreamMultipliers.
@@ -7365,6 +7685,33 @@ type PulsightInternalCorePortsInputUserPoolCredits struct {
 	Used *int `json:"used,omitempty"`
 }
 
+// PulsightInternalCoreUsecasesBacktestBacktestAct defines model for pulsight_internal_core_usecases_backtest.BacktestAct.
+type PulsightInternalCoreUsecasesBacktestBacktestAct struct {
+	// Act `pause_token`, `stop_strategy` or `alert`.
+	Act *PulsightInternalCoreUsecasesBacktestBacktestActKind `json:"act,omitempty"`
+
+	// Mint The token whose rule acted.
+	Mint *string `json:"mint,omitempty"`
+
+	// Rule The block that acted and what made it act.
+	Rule *PulsightInternalCoreUsecasesBacktestOrderRule `json:"rule,omitempty"`
+
+	// SellsFirst Whether a stop sold every open position first.
+	SellsFirst *bool `json:"sells_first,omitempty"`
+
+	// Text The message of an alert.
+	Text *string `json:"text,omitempty"`
+
+	// Ts When it happened, in epoch seconds.
+	Ts *int `json:"ts,omitempty"`
+
+	// Until The end of a pause, in epoch seconds.
+	Until *int `json:"until,omitempty"`
+}
+
+// PulsightInternalCoreUsecasesBacktestBacktestActKind defines model for pulsight_internal_core_usecases_backtest.BacktestActKind.
+type PulsightInternalCoreUsecasesBacktestBacktestActKind string
+
 // PulsightInternalCoreUsecasesBacktestBacktestBreakdown defines model for pulsight_internal_core_usecases_backtest.BacktestBreakdown.
 type PulsightInternalCoreUsecasesBacktestBacktestBreakdown struct {
 	BacktestId       *string                                                     `json:"backtest_id,omitempty"`
@@ -7402,8 +7749,11 @@ type PulsightInternalCoreUsecasesBacktestBacktestDecline struct {
 	Reason *PulsightInternalCoreUsecasesBacktestDeclineReason `json:"reason,omitempty"`
 
 	// RequestedSol The SOL the trade would have spent or brought. 0 when its size could not be computed.
-	RequestedSol *float32                                  `json:"requested_sol,omitempty"`
-	Side         *PulsightInternalCoreUsecasesBacktestSide `json:"side,omitempty"`
+	RequestedSol *float32 `json:"requested_sol,omitempty"`
+
+	// Rule The block that wanted to trade and what made it act. Absent on an older run.
+	Rule *PulsightInternalCoreUsecasesBacktestOrderRule `json:"rule,omitempty"`
+	Side *PulsightInternalCoreUsecasesBacktestSide      `json:"side,omitempty"`
 
 	// Source The kind of action that wanted to trade.
 	Source            *PulsightInternalCoreUsecasesBacktestTradeSource `json:"source,omitempty"`
@@ -7419,8 +7769,8 @@ type PulsightInternalCoreUsecasesBacktestBacktestDecline struct {
 // PulsightInternalCoreUsecasesBacktestBacktestEstimate defines model for pulsight_internal_core_usecases_backtest.BacktestEstimate.
 type PulsightInternalCoreUsecasesBacktestBacktestEstimate struct {
 	// Credits What the run should cost, in api credits: 10 per token and day, 20 below a one-minute
-	// timeframe, doubled when each pool is simulated. At least 100, and never more than
-	// `credits_hold`.
+	// timeframe, doubled when each pool is simulated, and doubled again when the strategy uses an
+	// `any_trade` block. At least 100, and never more than `credits_hold`.
 	Credits *int `json:"credits,omitempty"`
 
 	// CreditsHold The credits taken before the run starts, for the most tokens it can have. What is above the
@@ -7481,21 +7831,29 @@ type PulsightInternalCoreUsecasesBacktestBacktestRecord struct {
 	Error          *string `json:"error,omitempty"`
 
 	// ExecutionCosts The execution costs the run charged. Absent on some older runs.
-	ExecutionCosts   *PulsightInternalCoreUsecasesBacktestExecutionCosts `json:"execution_costs,omitempty"`
-	FinishedAt       *string                                             `json:"finished_at,omitempty"`
-	Id               *string                                             `json:"id,omitempty"`
-	LatencySlots     *int                                                `json:"latency_slots,omitempty"`
-	NativeReservePct *float32                                            `json:"native_reserve_pct,omitempty"`
-	PerPool          *bool                                               `json:"per_pool,omitempty"`
-	ProgressNote     *string                                             `json:"progress_note,omitempty"`
-	ProgressPct      *int                                                `json:"progress_pct,omitempty"`
+	ExecutionCosts *PulsightInternalCoreUsecasesBacktestExecutionCosts `json:"execution_costs,omitempty"`
+	FinishedAt     *string                                             `json:"finished_at,omitempty"`
+	Id             *string                                             `json:"id,omitempty"`
+	LatencySlots   *int                                                `json:"latency_slots,omitempty"`
+
+	// NativeReservePct The share of the cash the run keeps away from buys, in percent.
+	NativeReservePct *float32 `json:"native_reserve_pct,omitempty"`
+	PerPool          *bool    `json:"per_pool,omitempty"`
+
+	// PerpSummary The result of a run on perpetual markets, which has no `summary`.
+	PerpSummary  *PulsightInternalCoreUsecasesBacktestPerpSummary `json:"perp_summary,omitempty"`
+	ProgressNote *string                                          `json:"progress_note,omitempty"`
+	ProgressPct  *int                                             `json:"progress_pct,omitempty"`
 
 	// Restarts How many times the run started again by itself after an interruption on our side, at no extra
 	// cost. Absent when it never did.
-	Restarts           *int                                                `json:"restarts,omitempty"`
-	Scope              *PulsightInternalCoreUsecasesBacktestTokenScope     `json:"scope,omitempty"`
-	StartedAt          *string                                             `json:"started_at,omitempty"`
-	StartingBalanceSol *float32                                            `json:"starting_balance_sol,omitempty"`
+	Restarts           *int                                            `json:"restarts,omitempty"`
+	Scope              *PulsightInternalCoreUsecasesBacktestTokenScope `json:"scope,omitempty"`
+	StartedAt          *string                                         `json:"started_at,omitempty"`
+	StartingBalanceSol *float32                                        `json:"starting_balance_sol,omitempty"`
+
+	// StartingBalanceUsd The starting balance of a run on perpetual markets, in dollars. Absent on a run on tokens.
+	StartingBalanceUsd *float32                                            `json:"starting_balance_usd,omitempty"`
 	Status             *PulsightInternalCoreUsecasesBacktestBacktestStatus `json:"status,omitempty"`
 	StrategyId         *string                                             `json:"strategy_id,omitempty"`
 
@@ -7523,11 +7881,12 @@ type PulsightInternalCoreUsecasesBacktestBacktestRequest struct {
 	// LatencySlots How many blocks late the copies land, 0 to 3. At 0, the default, a copy fills at the price
 	// the copied swap left, and slippage is always charged. From 1 to 3, it fills at the pool's
 	// real price that many blocks later, and `slippage_bps` becomes a limit: past it, the buy fails
-	// and pays its fees. Trades driven by candles are not affected.
+	// and pays its fees. A trade driven by a candle fills at its close at 0, with slippage. From 1
+	// to 3, it fills at the pool's real price one second later, without slippage or limit.
 	LatencySlots *int `json:"latency_slots,omitempty"`
 
 	// NativeReservePct The share of the cash buys cannot use, in percent, 0 to 50, and at least 0.01 SOL when above
-	// 0. Default 0. Refused with `unlimited_capital`.
+	// 0. Default 5. Refused with `unlimited_capital`, which keeps nothing aside.
 	NativeReservePct *float32 `json:"native_reserve_pct,omitempty"`
 
 	// PerPool Simulates each important market of a token on its own, with its own candles and positions, up
@@ -7536,9 +7895,13 @@ type PulsightInternalCoreUsecasesBacktestBacktestRequest struct {
 	PerPool            *bool                                           `json:"per_pool,omitempty"`
 	Scope              *PulsightInternalCoreUsecasesBacktestTokenScope `json:"scope,omitempty"`
 	StartingBalanceSol *float32                                        `json:"starting_balance_sol,omitempty"`
-	StrategyId         *string                                         `json:"strategy_id,omitempty"`
-	TimeRange          *PulsightInternalCoreUsecasesBacktestTimeRange  `json:"time_range,omitempty"`
-	Timeframe          *PulsightInternalCoreDomainAggregatorTimeframe  `json:"timeframe,omitempty"`
+
+	// StartingBalanceUsd The balance of a strategy on perpetual markets, in dollars. It takes the place of
+	// `starting_balance_sol`, and the options of tokens are left out.
+	StartingBalanceUsd *float32                                       `json:"starting_balance_usd,omitempty"`
+	StrategyId         *string                                        `json:"strategy_id,omitempty"`
+	TimeRange          *PulsightInternalCoreUsecasesBacktestTimeRange `json:"time_range,omitempty"`
+	Timeframe          *PulsightInternalCoreDomainAggregatorTimeframe `json:"timeframe,omitempty"`
 
 	// UnlimitedCapital Lets buys go past the cash, which can then be negative. Off by default: a buy the cash cannot
 	// pay is declined as `insufficient_balance`.
@@ -7553,6 +7916,12 @@ type PulsightInternalCoreUsecasesBacktestBacktestStatus string
 
 // PulsightInternalCoreUsecasesBacktestBacktestSummary defines model for pulsight_internal_core_usecases_backtest.BacktestSummary.
 type PulsightInternalCoreUsecasesBacktestBacktestSummary struct {
+	// Acts The pauses, alerts and stop of the run, in order. The first 200 only.
+	Acts *[]PulsightInternalCoreUsecasesBacktestBacktestAct `json:"acts,omitempty"`
+
+	// Alerts How many alerts the rules sent.
+	Alerts *int `json:"alerts,omitempty"`
+
 	// AtaRentLockedSol The deposits of token accounts still open at the end of the run, one per open position. They
 	// are not a cost: each comes back when its position closes.
 	AtaRentLockedSol *float32 `json:"ata_rent_locked_sol,omitempty"`
@@ -7661,6 +8030,9 @@ type PulsightInternalCoreUsecasesBacktestBacktestSummary struct {
 	OurAvgPriceImpactPct    *float32 `json:"our_avg_price_impact_pct,omitempty"`
 	OurMedianPriceImpactPct *float32 `json:"our_median_price_impact_pct,omitempty"`
 
+	// Pauses How many times a rule paused a token.
+	Pauses *int `json:"pauses,omitempty"`
+
 	// PerPool Whether the run simulated each market of a token on its own.
 	PerPool *bool `json:"per_pool,omitempty"`
 
@@ -7689,19 +8061,25 @@ type PulsightInternalCoreUsecasesBacktestBacktestSummary struct {
 
 	// SimulationAssumptions What the simulation leaves out, in plain sentences. A list of runs carries it only with
 	// `include=assumptions`.
-	SimulationAssumptions      *[]string `json:"simulation_assumptions,omitempty"`
-	StartingBalanceSol         *float32  `json:"starting_balance_sol,omitempty"`
-	TargetAvgPriceImpactPct    *float32  `json:"target_avg_price_impact_pct,omitempty"`
-	TargetMedianPriceImpactPct *float32  `json:"target_median_price_impact_pct,omitempty"`
-	TipsPaidSol                *float32  `json:"tips_paid_sol,omitempty"`
-	TotalPnlSol                *float32  `json:"total_pnl_sol,omitempty"`
-	Trades                     *int      `json:"trades,omitempty"`
+	SimulationAssumptions *[]string `json:"simulation_assumptions,omitempty"`
+	StartingBalanceSol    *float32  `json:"starting_balance_sol,omitempty"`
+
+	// StoppedAt When the strategy stopped itself, in epoch seconds. Absent when it ran to the end.
+	StoppedAt                  *int     `json:"stopped_at,omitempty"`
+	TargetAvgPriceImpactPct    *float32 `json:"target_avg_price_impact_pct,omitempty"`
+	TargetMedianPriceImpactPct *float32 `json:"target_median_price_impact_pct,omitempty"`
+	TipsPaidSol                *float32 `json:"tips_paid_sol,omitempty"`
+
+	// TokensTraded How many tokens it traded. Absent when it traded none.
+	TokensTraded *int     `json:"tokens_traded,omitempty"`
+	TotalPnlSol  *float32 `json:"total_pnl_sol,omitempty"`
+	Trades       *int     `json:"trades,omitempty"`
 
 	// TransferFeesPaidSol What the tokens' transfer fees took over every fill, in SOL. Already in the fill prices.
 	TransferFeesPaidSol *float32 `json:"transfer_fees_paid_sol,omitempty"`
 	UnrealizedPnlSol    *float32 `json:"unrealized_pnl_sol,omitempty"`
 
-	// Warnings What to know about this run's data, such as a token selection that stopped at its limit.
+	// Warnings What to know about this run's data, such as a search for tokens that stopped at its limit.
 	Warnings *[]string `json:"warnings,omitempty"`
 	Wins     *int      `json:"wins,omitempty"`
 
@@ -7718,17 +8096,17 @@ type PulsightInternalCoreUsecasesBacktestBacktestTrade struct {
 	FeeSol     *float32 `json:"fee_sol,omitempty"`
 	Idx        *int     `json:"idx,omitempty"`
 
-	// LandingDriftBps How far the price moved against you between the copied swap and your copy, in basis points.
-	// Positive means it cost you, on a buy or a sale. 0 means nobody traded in between. Absent on a
-	// run without latency and on trades driven by candles.
+	// LandingDriftBps How far the price moved against you before your trade landed, in basis points. It starts from
+	// the copied swap, or from the candle's close on a trade driven by candles. Positive means it
+	// cost you, on a buy or a sale. 0 means nobody traded in between. Absent on a run without
+	// latency.
 	LandingDriftBps *float32 `json:"landing_drift_bps,omitempty"`
 	Mint            *string  `json:"mint,omitempty"`
 
 	// PlatformFeeSol The platform fee of this trade, in SOL.
 	PlatformFeeSol *float32 `json:"platform_fee_sol,omitempty"`
 
-	// Pool The pool the trade executed in: the one the copied wallet used for a copy, or the one you
-	// chose. Absent when the run took the token's main pool.
+	// Pool The pool that set the trade's price: the copied trade's own, else the token's market.
 	Pool             *string  `json:"pool,omitempty"`
 	PoolSolAtTrigger *float32 `json:"pool_sol_at_trigger,omitempty"`
 
@@ -7741,7 +8119,11 @@ type PulsightInternalCoreUsecasesBacktestBacktestTrade struct {
 	// RentSol The account deposits this trade moved out of the cash: the token account's when a position
 	// opens, plus one for the run on its first buy. Negative when the position closes and the
 	// deposit comes back. It is not a cost.
-	RentSol   *float32                                         `json:"rent_sol,omitempty"`
+	RentSol *float32 `json:"rent_sol,omitempty"`
+
+	// Rule The block that placed the order and what made it act. Absent on a sale forced at the end of a
+	// scope, and on an older run.
+	Rule      *PulsightInternalCoreUsecasesBacktestOrderRule   `json:"rule,omitempty"`
 	Side      *PulsightInternalCoreUsecasesBacktestSide        `json:"side,omitempty"`
 	SolAmount *float32                                         `json:"sol_amount,omitempty"`
 	Source    *PulsightInternalCoreUsecasesBacktestTradeSource `json:"source,omitempty"`
@@ -7875,12 +8257,206 @@ type PulsightInternalCoreUsecasesBacktestMintBreakdown struct {
 	// HeldAtEnd A position still open when the run ended.
 	HeldAtEnd *bool   `json:"held_at_end,omitempty"`
 	LastTs    *string `json:"last_ts,omitempty"`
+	Losses    *int    `json:"losses,omitempty"`
 	Mint      *string `json:"mint,omitempty"`
+
+	// NetPnlSol What the token brought or cost the run: the realized PnL, less the costs of its buys and of
+	// its failed transactions, plus the position still open at the end.
+	NetPnlSol *float32 `json:"net_pnl_sol,omitempty"`
 
 	// Pool The pool most of the token's trades used.
 	Pool           *string  `json:"pool,omitempty"`
 	RealizedPnlSol *float32 `json:"realized_pnl_sol,omitempty"`
 	Sells          *int     `json:"sells,omitempty"`
+
+	// Wins The sells that made a profit, and those that made a loss.
+	Wins *int `json:"wins,omitempty"`
+}
+
+// PulsightInternalCoreUsecasesBacktestOrderRule defines model for pulsight_internal_core_usecases_backtest.OrderRule.
+type PulsightInternalCoreUsecasesBacktestOrderRule struct {
+	// Because The conditions that made it act, each with what it read. On a refused order, the conditions that
+	// were met.
+	Because *[]PulsightInternalCoreUsecasesBacktestRuleCause `json:"because,omitempty"`
+
+	// Graph The graph of the block, such as `entry` or `exit`.
+	Graph *string `json:"graph,omitempty"`
+
+	// Node The id of the block in that graph.
+	Node *string `json:"node,omitempty"`
+}
+
+// PulsightInternalCoreUsecasesBacktestPerpAct defines model for pulsight_internal_core_usecases_backtest.PerpAct.
+type PulsightInternalCoreUsecasesBacktestPerpAct string
+
+// PulsightInternalCoreUsecasesBacktestPerpAlert defines model for pulsight_internal_core_usecases_backtest.PerpAlert.
+type PulsightInternalCoreUsecasesBacktestPerpAlert struct {
+	Market *string                                        `json:"market,omitempty"`
+	Rule   *PulsightInternalCoreUsecasesBacktestOrderRule `json:"rule,omitempty"`
+	Text   *string                                        `json:"text,omitempty"`
+	Ts     *int                                           `json:"ts,omitempty"`
+}
+
+// PulsightInternalCoreUsecasesBacktestPerpDecline defines model for pulsight_internal_core_usecases_backtest.PerpDecline.
+type PulsightInternalCoreUsecasesBacktestPerpDecline struct {
+	// Detail The reason in a few words, such as the limit that was reached.
+	Detail *string `json:"detail,omitempty"`
+	Idx    *int    `json:"idx,omitempty"`
+
+	// MarginUsd The margin the order would have put in, in dollars.
+	MarginUsd *float32                                               `json:"margin_usd,omitempty"`
+	Market    *string                                                `json:"market,omitempty"`
+	Reason    *PulsightInternalCoreUsecasesBacktestPerpDeclineReason `json:"reason,omitempty"`
+	Rule      *PulsightInternalCoreUsecasesBacktestOrderRule         `json:"rule,omitempty"`
+	Side      *PulsightInternalCoreDomainStrategyPerpSide            `json:"side,omitempty"`
+	Signature *string                                                `json:"signature,omitempty"`
+	Trader    *string                                                `json:"trader,omitempty"`
+	Ts        *int                                                   `json:"ts,omitempty"`
+}
+
+// PulsightInternalCoreUsecasesBacktestPerpDeclineReason defines model for pulsight_internal_core_usecases_backtest.PerpDeclineReason.
+type PulsightInternalCoreUsecasesBacktestPerpDeclineReason string
+
+// PulsightInternalCoreUsecasesBacktestPerpHeld defines model for pulsight_internal_core_usecases_backtest.PerpHeld.
+type PulsightInternalCoreUsecasesBacktestPerpHeld struct {
+	EntryPrice *float32 `json:"entry_price,omitempty"`
+
+	// LiquidationPrice The mark price that would close it by force. Absent when none would.
+	LiquidationPrice *float32 `json:"liquidation_price,omitempty"`
+	MarginUsd        *float32 `json:"margin_usd,omitempty"`
+	Size             *float32 `json:"size,omitempty"`
+}
+
+// PulsightInternalCoreUsecasesBacktestPerpOpenPosition defines model for pulsight_internal_core_usecases_backtest.PerpOpenPosition.
+type PulsightInternalCoreUsecasesBacktestPerpOpenPosition struct {
+	EntryPrice *float32 `json:"entry_price,omitempty"`
+	FundingUsd *float32 `json:"funding_usd,omitempty"`
+	Leverage   *float32 `json:"leverage,omitempty"`
+
+	// LiquidationPrice The mark price that would close it by force. Absent when none would.
+	LiquidationPrice *float32 `json:"liquidation_price,omitempty"`
+	MarginUsd        *float32 `json:"margin_usd,omitempty"`
+
+	// Mark The mark price at the end.
+	Mark   *float32 `json:"mark,omitempty"`
+	Market *string  `json:"market,omitempty"`
+
+	// OpenedAt When it was opened, in epoch seconds.
+	OpenedAt *int `json:"opened_at,omitempty"`
+
+	// ResultPct The result in percent of the margin.
+	ResultPct *float32                                    `json:"result_pct,omitempty"`
+	ResultUsd *float32                                    `json:"result_usd,omitempty"`
+	Side      *PulsightInternalCoreDomainStrategyPerpSide `json:"side,omitempty"`
+	Size      *float32                                    `json:"size,omitempty"`
+}
+
+// PulsightInternalCoreUsecasesBacktestPerpOrder defines model for pulsight_internal_core_usecases_backtest.PerpOrder.
+type PulsightInternalCoreUsecasesBacktestPerpOrder struct {
+	// Act `open`, `add`, `reduce`, `close` or `liquidate`.
+	Act    *PulsightInternalCoreUsecasesBacktestPerpAct `json:"act,omitempty"`
+	FeeUsd *float32                                     `json:"fee_usd,omitempty"`
+
+	// FundingUsd The funding received on the part it closed. Negative when it was paid.
+	FundingUsd *float32 `json:"funding_usd,omitempty"`
+
+	// Held What is held after the order. Absent once nothing is.
+	Held     *PulsightInternalCoreUsecasesBacktestPerpHeld `json:"held,omitempty"`
+	Idx      *int                                          `json:"idx,omitempty"`
+	Leverage *float32                                      `json:"leverage,omitempty"`
+
+	// MarginUsd The margin it put in, or the part of the margin it gave back.
+	MarginUsd *float32 `json:"margin_usd,omitempty"`
+
+	// Mark The mark price at that moment.
+	Mark   *float32 `json:"mark,omitempty"`
+	Market *string  `json:"market,omitempty"`
+
+	// Price The price it was filled at.
+	Price *float32 `json:"price,omitempty"`
+
+	// ResultPct The same result, in percent of the margin of that part.
+	ResultPct *float32 `json:"result_pct,omitempty"`
+
+	// ResultUsd What the part it closed earned, fees and funding included. Absent on an opening.
+	ResultUsd *float32 `json:"result_usd,omitempty"`
+
+	// Rule The block that placed the order and what made it act. Absent on a liquidation.
+	Rule *PulsightInternalCoreUsecasesBacktestOrderRule `json:"rule,omitempty"`
+
+	// Share The part of the position it closed, from 0 to 1.
+	Share *float32 `json:"share,omitempty"`
+
+	// Side The side of the position, `long` or `short`.
+	Side      *PulsightInternalCoreDomainStrategyPerpSide `json:"side,omitempty"`
+	Signature *string                                     `json:"signature,omitempty"`
+
+	// Size The size of the order, in units of the market's asset.
+	Size *float32 `json:"size,omitempty"`
+
+	// Trader The trader it follows, and the transaction it follows.
+	Trader *string `json:"trader,omitempty"`
+
+	// Ts When it was filled, in epoch seconds.
+	Ts *int `json:"ts,omitempty"`
+
+	// Usd The size of the order in dollars.
+	Usd *float32 `json:"usd,omitempty"`
+}
+
+// PulsightInternalCoreUsecasesBacktestPerpRows defines model for pulsight_internal_core_usecases_backtest.PerpRows.
+type PulsightInternalCoreUsecasesBacktestPerpRows struct {
+	Alerts   *[]PulsightInternalCoreUsecasesBacktestPerpAlert   `json:"alerts,omitempty"`
+	Declines *[]PulsightInternalCoreUsecasesBacktestPerpDecline `json:"declines,omitempty"`
+	Orders   *[]PulsightInternalCoreUsecasesBacktestPerpOrder   `json:"orders,omitempty"`
+
+	// Truncated True when the run did more than these lists keep: 20,000 orders, 5,000 refusals and 1,000
+	// alerts at most, the oldest ones.
+	Truncated *bool `json:"truncated,omitempty"`
+}
+
+// PulsightInternalCoreUsecasesBacktestPerpSummary defines model for pulsight_internal_core_usecases_backtest.PerpSummary.
+type PulsightInternalCoreUsecasesBacktestPerpSummary struct {
+	Alerts *int `json:"alerts,omitempty"`
+
+	// Curve What the run was worth over time: about 500 points, each an epoch second and dollars. A list
+	// of runs leaves it out.
+	Curve *[][]float32 `json:"curve,omitempty"`
+
+	// Declined The orders a limit refused.
+	Declined *int `json:"declined,omitempty"`
+
+	// EndingUsd What the balance and the open positions are worth at the end.
+	EndingUsd *float32 `json:"ending_usd,omitempty"`
+	FeesUsd   *float32 `json:"fees_usd,omitempty"`
+
+	// FundingUsd The funding received. Negative when it was paid.
+	FundingUsd     *float32 `json:"funding_usd,omitempty"`
+	Liquidated     *int     `json:"liquidated,omitempty"`
+	Lost           *int     `json:"lost,omitempty"`
+	MaxDrawdownPct *float32 `json:"max_drawdown_pct,omitempty"`
+
+	// MaxDrawdownUsd The largest fall from a high, in dollars and in percent.
+	MaxDrawdownUsd *float32 `json:"max_drawdown_usd,omitempty"`
+
+	// Open The positions still open at the end.
+	Open *[]PulsightInternalCoreUsecasesBacktestPerpOpenPosition `json:"open,omitempty"`
+
+	// Positions The positions closed, and how they ended.
+	Positions *int `json:"positions,omitempty"`
+
+	// ResultPct The result in percent of the starting balance.
+	ResultPct *float32 `json:"result_pct,omitempty"`
+	ResultUsd *float32 `json:"result_usd,omitempty"`
+
+	// SimulationAssumptions What the simulation leaves out, in plain sentences. A list of runs leaves it out.
+	SimulationAssumptions *[]string `json:"simulation_assumptions,omitempty"`
+	StartingUsd           *float32  `json:"starting_usd,omitempty"`
+	VolumeUsd             *float32  `json:"volume_usd,omitempty"`
+
+	// Warnings What to know about this run's data, such as a market whose prices start later than the period.
+	Warnings *[]string `json:"warnings,omitempty"`
+	Won      *int      `json:"won,omitempty"`
 }
 
 // PulsightInternalCoreUsecasesBacktestPreviewMarker defines model for pulsight_internal_core_usecases_backtest.PreviewMarker.
@@ -7922,6 +8498,81 @@ type PulsightInternalCoreUsecasesBacktestPreviewSkip struct {
 	Ts        *int                                               `json:"ts,omitempty"`
 }
 
+// PulsightInternalCoreUsecasesBacktestRuleCause defines model for pulsight_internal_core_usecases_backtest.RuleCause.
+type PulsightInternalCoreUsecasesBacktestRuleCause struct {
+	// Node The id of the condition, in the same graph.
+	Node *string `json:"node,omitempty"`
+
+	// Read What the condition read at that moment. Absent when it reads no number.
+	Read *PulsightInternalCoreUsecasesBacktestRuleReading `json:"read,omitempty"`
+
+	// Trader The trader who acted. Present when the condition follows several traders.
+	Trader *string `json:"trader,omitempty"`
+}
+
+// PulsightInternalCoreUsecasesBacktestRuleReading defines model for pulsight_internal_core_usecases_backtest.RuleReading.
+type PulsightInternalCoreUsecasesBacktestRuleReading struct {
+	// Unit The unit of the value, such as `sol`, `percent`, `gain`, `count` or `seconds`.
+	Unit  *string  `json:"unit,omitempty"`
+	Value *float32 `json:"value,omitempty"`
+}
+
+// PulsightInternalCoreUsecasesBacktestRunCurrency defines model for pulsight_internal_core_usecases_backtest.RunCurrency.
+type PulsightInternalCoreUsecasesBacktestRunCurrency string
+
+// PulsightInternalCoreUsecasesBacktestRunOverview defines model for pulsight_internal_core_usecases_backtest.RunOverview.
+type PulsightInternalCoreUsecasesBacktestRunOverview struct {
+	CreatedAt *string `json:"created_at,omitempty"`
+
+	// Currency `SOL`, or `USD` on perpetual markets. The amounts below are in it.
+	Currency *PulsightInternalCoreUsecasesBacktestRunCurrency `json:"currency,omitempty"`
+
+	// Error Why the run failed. Absent when it did not.
+	Error      *string `json:"error,omitempty"`
+	FinishedAt *string `json:"finished_at,omitempty"`
+	Id         *string `json:"id,omitempty"`
+
+	// Markets The perpetual markets it played. Absent on tokens.
+	Markets *[]string `json:"markets,omitempty"`
+
+	// Mint The token of a run on a single one.
+	Mint        *string `json:"mint,omitempty"`
+	ProgressPct *int    `json:"progress_pct,omitempty"`
+
+	// Result What the run gave. Absent until it is done.
+	Result          *PulsightInternalCoreUsecasesBacktestRunResult      `json:"result,omitempty"`
+	StartingBalance *float32                                            `json:"starting_balance,omitempty"`
+	Status          *PulsightInternalCoreUsecasesBacktestBacktestStatus `json:"status,omitempty"`
+	StrategyId      *string                                             `json:"strategy_id,omitempty"`
+
+	// StrategyName The name the strategy has now.
+	StrategyName *string `json:"strategy_name,omitempty"`
+
+	// TimeFrom The start of the period it played.
+	TimeFrom  *string                                        `json:"time_from,omitempty"`
+	TimeTo    *string                                        `json:"time_to,omitempty"`
+	Timeframe *PulsightInternalCoreDomainAggregatorTimeframe `json:"timeframe,omitempty"`
+}
+
+// PulsightInternalCoreUsecasesBacktestRunResult defines model for pulsight_internal_core_usecases_backtest.RunResult.
+type PulsightInternalCoreUsecasesBacktestRunResult struct {
+	// Curve What the run was worth over its period: 60 values at regular times. Absent when it did not trade.
+	Curve  *[]float32 `json:"curve,omitempty"`
+	Losses *int       `json:"losses,omitempty"`
+
+	// MaxDrawdown The largest fall from a high.
+	MaxDrawdown *float32 `json:"max_drawdown,omitempty"`
+	Pnl         *float32 `json:"pnl,omitempty"`
+	RoiPct      *float32 `json:"roi_pct,omitempty"`
+
+	// TokensTraded How many tokens it traded. Absent on perpetual markets.
+	TokensTraded *int `json:"tokens_traded,omitempty"`
+
+	// Trades Every fill, buys included. On perpetual markets, the positions it closed.
+	Trades *int `json:"trades,omitempty"`
+	Wins   *int `json:"wins,omitempty"`
+}
+
 // PulsightInternalCoreUsecasesBacktestSide defines model for pulsight_internal_core_usecases_backtest.Side.
 type PulsightInternalCoreUsecasesBacktestSide string
 
@@ -7944,8 +8595,11 @@ type PulsightInternalCoreUsecasesBacktestTargetMintComparison struct {
 
 // PulsightInternalCoreUsecasesBacktestTimeRange defines model for pulsight_internal_core_usecases_backtest.TimeRange.
 type PulsightInternalCoreUsecasesBacktestTimeRange struct {
+	// From First moment of the run.
 	From *string `json:"from,omitempty"`
-	To   *string `json:"to,omitempty"`
+
+	// To End of the run, not included. A moment to come is read as now.
+	To *string `json:"to,omitempty"`
 }
 
 // PulsightInternalCoreUsecasesBacktestTipSubmission defines model for pulsight_internal_core_usecases_backtest.TipSubmission.
@@ -8374,6 +9028,33 @@ type PostBacktestsParams struct {
 	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
 }
 
+// GetBacktestsOverviewParams defines parameters for GetBacktestsOverview.
+type GetBacktestsOverviewParams struct {
+	// StrategyId Keeps the backtests of one strategy
+	StrategyId *string `form:"strategy_id,omitempty" json:"strategy_id,omitempty"`
+
+	// Name Keeps the backtests of the strategies whose name holds this text
+	Name *string `form:"name,omitempty" json:"name,omitempty"`
+
+	// Outcome Keeps the backtests that made money, lost some, are still running or failed
+	Outcome *GetBacktestsOverviewParamsOutcome `form:"outcome,omitempty" json:"outcome,omitempty"`
+
+	// Sort The best and the worst come by result in percent
+	Sort *GetBacktestsOverviewParamsSort `form:"sort,omitempty" json:"sort,omitempty"`
+
+	// Limit Page size (default 50, max 200)
+	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// Offset Page offset (default 0)
+	Offset *int `form:"offset,omitempty" json:"offset,omitempty"`
+}
+
+// GetBacktestsOverviewParamsOutcome defines parameters for GetBacktestsOverview.
+type GetBacktestsOverviewParamsOutcome string
+
+// GetBacktestsOverviewParamsSort defines parameters for GetBacktestsOverview.
+type GetBacktestsOverviewParamsSort string
+
 // GetBacktestsByIdBreakdownParams defines parameters for GetBacktestsByIdBreakdown.
 type GetBacktestsByIdBreakdownParams struct {
 	// Include Comma-separated: mints, declines, equity, target (default mints,declines,equity)
@@ -8550,8 +9231,11 @@ type GetMintsByPubkeyActivityParams struct {
 	// To Range end, unix seconds (exclusive)
 	To int `form:"to" json:"to"`
 
-	// Fields Opt-in parts, comma-separated: tips, traders, trader_base, launch
+	// Fields Opt-in parts, comma-separated: tips, traders, trader_base, launch, volumes, buyers, sellers
 	Fields *string `form:"fields,omitempty" json:"fields,omitempty"`
+
+	// Apart Wallets whose trades get points of their own, comma-separated, at most 200
+	Apart *string `form:"apart,omitempty" json:"apart,omitempty"`
 }
 
 // GetMintsByPubkeyBundlersParams defines parameters for GetMintsByPubkeyBundlers.
@@ -9912,6 +10596,13 @@ type ClientInterface interface {
 	// Corresponds with GET /api/backtests/limits (the `GetBacktestsLimits` operationId).
 	GetBacktestsLimits(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetBacktestsOverview List Every Backtest
+	//
+	// The backtests of your account in one line each: the period, the main figures and a small curve. The backtests of a deleted strategy are left out.
+	//
+	// Corresponds with GET /api/backtests/overview (the `GetBacktestsOverview` operationId).
+	GetBacktestsOverview(ctx context.Context, params *GetBacktestsOverviewParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// PostBacktestsPickTokensWithBody Pick Backtest Tokens
 	//
 	// Takes any type of body and a specified content type.
@@ -9947,6 +10638,13 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /api/backtests/{id}/declines (the `GetBacktestsByIdDeclines` operationId).
 	GetBacktestsByIdDeclines(ctx context.Context, id string, params *GetBacktestsByIdDeclinesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetBacktestsByIdPerps Perpetual Orders of a Backtest
+	//
+	// The orders, the refusals and the alerts of a backtest on perpetual markets, oldest first, with amounts in dollars. The lists stay empty until the backtest is done. A backtest on tokens has its trades instead.
+	//
+	// Corresponds with GET /api/backtests/{id}/perps (the `GetBacktestsByIdPerps` operationId).
+	GetBacktestsByIdPerps(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetBacktestsByIdTrades List Backtest Trades
 	//
@@ -10053,7 +10751,7 @@ type ClientInterface interface {
 
 	// GetMintsByPubkeyActivity Mint Activity Seed
 	//
-	// Returns the token's trades and network fees per minute over [from, to), in lamports and in micro-USD, with the totals before `from`. At most 25 hours. `fields` adds more: `tips`, `traders` (each minute's wallets as packed keys), `trader_base` (the wallets that traded before the range) and `launch` (the launch bundle and the first trade). The response's `fields` names what it carries.
+	// Returns the token's trades and network fees per minute over [from, to), in lamports and in micro-USD, with the totals before `from`. At most 25 hours. `fields` adds more: `tips`, `traders` (each minute's wallets as packed keys), `trader_base` (the wallets that traded before the range), `launch` (the launch bundle and the first trade), `volumes` (buys and sells apart), `buyers` and `sellers` (packed keys). The response's `fields` names what it carries.
 	//
 	// Corresponds with GET /api/mints/{pubkey}/activity (the `GetMintsByPubkeyActivity` operationId).
 	GetMintsByPubkeyActivity(ctx context.Context, pubkey string, params *GetMintsByPubkeyActivityParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -10910,6 +11608,23 @@ func (c *Client) GetBacktestsLimits(ctx context.Context, reqEditors ...RequestEd
 	return c.Client.Do(req)
 }
 
+// GetBacktestsOverview List Every Backtest
+//
+// The backtests of your account in one line each: the period, the main figures and a small curve. The backtests of a deleted strategy are left out.
+//
+// Corresponds with GET /api/backtests/overview (the `GetBacktestsOverview` operationId).
+func (c *Client) GetBacktestsOverview(ctx context.Context, params *GetBacktestsOverviewParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetBacktestsOverviewRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // PostBacktestsPickTokensWithBody Pick Backtest Tokens
 //
 // Takes any type of body and a specified content type.
@@ -10996,6 +11711,23 @@ func (c *Client) GetBacktestsByIdBreakdown(ctx context.Context, id string, param
 // Corresponds with GET /api/backtests/{id}/declines (the `GetBacktestsByIdDeclines` operationId).
 func (c *Client) GetBacktestsByIdDeclines(ctx context.Context, id string, params *GetBacktestsByIdDeclinesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetBacktestsByIdDeclinesRequest(c.Server, id, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetBacktestsByIdPerps Perpetual Orders of a Backtest
+//
+// The orders, the refusals and the alerts of a backtest on perpetual markets, oldest first, with amounts in dollars. The lists stay empty until the backtest is done. A backtest on tokens has its trades instead.
+//
+// Corresponds with GET /api/backtests/{id}/perps (the `GetBacktestsByIdPerps` operationId).
+func (c *Client) GetBacktestsByIdPerps(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetBacktestsByIdPerpsRequest(c.Server, id)
 	if err != nil {
 		return nil, err
 	}
@@ -11261,7 +11993,7 @@ func (c *Client) GetMintsByPubkey(ctx context.Context, pubkey string, reqEditors
 
 // GetMintsByPubkeyActivity Mint Activity Seed
 //
-// Returns the token's trades and network fees per minute over [from, to), in lamports and in micro-USD, with the totals before `from`. At most 25 hours. `fields` adds more: `tips`, `traders` (each minute's wallets as packed keys), `trader_base` (the wallets that traded before the range) and `launch` (the launch bundle and the first trade). The response's `fields` names what it carries.
+// Returns the token's trades and network fees per minute over [from, to), in lamports and in micro-USD, with the totals before `from`. At most 25 hours. `fields` adds more: `tips`, `traders` (each minute's wallets as packed keys), `trader_base` (the wallets that traded before the range), `launch` (the launch bundle and the first trade), `volumes` (buys and sells apart), `buyers` and `sellers` (packed keys). The response's `fields` names what it carries.
 //
 // Corresponds with GET /api/mints/{pubkey}/activity (the `GetMintsByPubkeyActivity` operationId).
 func (c *Client) GetMintsByPubkeyActivity(ctx context.Context, pubkey string, params *GetMintsByPubkeyActivityParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -13307,6 +14039,120 @@ func NewGetBacktestsLimitsRequest(server string) (*http.Request, error) {
 	return req, nil
 }
 
+// NewGetBacktestsOverviewRequest constructs an http.Request for the GetBacktestsOverview method
+func NewGetBacktestsOverviewRequest(server string, params *GetBacktestsOverviewParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/backtests/overview"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.StrategyId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "strategy_id", *params.StrategyId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Name != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "name", *params.Name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Outcome != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "outcome", *params.Outcome, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Sort != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort", *params.Sort, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Offset != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "offset", *params.Offset, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewPostBacktestsPickTokensRequest calls the generic PostBacktestsPickTokens builder with application/json body
 func NewPostBacktestsPickTokensRequest(server string, body PostBacktestsPickTokensJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -13587,6 +14433,40 @@ func NewGetBacktestsByIdDeclinesRequest(server string, id string, params *GetBac
 			rawQueryFragments = append(rawQueryFragments, encoded)
 		}
 		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetBacktestsByIdPerpsRequest constructs an http.Request for the GetBacktestsByIdPerps method
+func NewGetBacktestsByIdPerpsRequest(server string, id string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/backtests/" + pathParam0 + "/perps"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
 	}
 
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
@@ -14656,6 +15536,18 @@ func NewGetMintsByPubkeyActivityRequest(server string, pubkey string, params *Ge
 		if params.Fields != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "fields", *params.Fields, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Apart != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "apart", *params.Apart, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -22083,6 +22975,15 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /api/backtests/limits (the `GetBacktestsLimits` operationId).
 	GetBacktestsLimitsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetBacktestsLimitsResponse, error)
 
+	// GetBacktestsOverviewWithResponse List Every Backtest
+	//
+	// The backtests of your account in one line each: the period, the main figures and a small curve. The backtests of a deleted strategy are left out.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/backtests/overview (the `GetBacktestsOverview` operationId).
+	GetBacktestsOverviewWithResponse(ctx context.Context, params *GetBacktestsOverviewParams, reqEditors ...RequestEditorFn) (*GetBacktestsOverviewResponse, error)
+
 	// PostBacktestsPickTokensWithBodyWithResponse Pick Backtest Tokens
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
@@ -22126,6 +23027,15 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /api/backtests/{id}/declines (the `GetBacktestsByIdDeclines` operationId).
 	GetBacktestsByIdDeclinesWithResponse(ctx context.Context, id string, params *GetBacktestsByIdDeclinesParams, reqEditors ...RequestEditorFn) (*GetBacktestsByIdDeclinesResponse, error)
+
+	// GetBacktestsByIdPerpsWithResponse Perpetual Orders of a Backtest
+	//
+	// The orders, the refusals and the alerts of a backtest on perpetual markets, oldest first, with amounts in dollars. The lists stay empty until the backtest is done. A backtest on tokens has its trades instead.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/backtests/{id}/perps (the `GetBacktestsByIdPerps` operationId).
+	GetBacktestsByIdPerpsWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*GetBacktestsByIdPerpsResponse, error)
 
 	// GetBacktestsByIdTradesWithResponse List Backtest Trades
 	//
@@ -22262,7 +23172,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetMintsByPubkeyActivityWithResponse Mint Activity Seed
 	//
-	// Returns the token's trades and network fees per minute over [from, to), in lamports and in micro-USD, with the totals before `from`. At most 25 hours. `fields` adds more: `tips`, `traders` (each minute's wallets as packed keys), `trader_base` (the wallets that traded before the range) and `launch` (the launch bundle and the first trade). The response's `fields` names what it carries.
+	// Returns the token's trades and network fees per minute over [from, to), in lamports and in micro-USD, with the totals before `from`. At most 25 hours. `fields` adds more: `tips`, `traders` (each minute's wallets as packed keys), `trader_base` (the wallets that traded before the range), `launch` (the launch bundle and the first trade), `volumes` (buys and sells apart), `buyers` and `sellers` (packed keys). The response's `fields` names what it carries.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -23449,6 +24359,68 @@ func (r GetBacktestsLimitsResponse) ContentType() string {
 	return ""
 }
 
+// GetBacktestsOverviewResponse200Headers the declared response headers of an HTTP 200 response for GetBacktestsOverview
+type GetBacktestsOverviewResponse200Headers struct {
+	XTotalCount *int
+}
+
+type GetBacktestsOverviewResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]PulsightInternalCoreUsecasesBacktestRunOverview
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+	// Headers200 the parsed response headers for an HTTP 200 response
+	Headers200 *GetBacktestsOverviewResponse200Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetBacktestsOverviewResponse) GetJSON200() *[]PulsightInternalCoreUsecasesBacktestRunOverview {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetBacktestsOverviewResponse) GetJSON400() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetBacktestsOverviewResponse) GetJSON401() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON401
+}
+
+// GetBody returns the raw response body bytes
+func (r GetBacktestsOverviewResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetBacktestsOverviewResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetBacktestsOverviewResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetBacktestsOverviewResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type PostBacktestsPickTokensResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -23690,6 +24662,61 @@ func (r GetBacktestsByIdDeclinesResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetBacktestsByIdDeclinesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetBacktestsByIdPerpsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *PulsightInternalCoreUsecasesBacktestPerpRows
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetBacktestsByIdPerpsResponse) GetJSON200() *PulsightInternalCoreUsecasesBacktestPerpRows {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetBacktestsByIdPerpsResponse) GetJSON400() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetBacktestsByIdPerpsResponse) GetJSON404() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r GetBacktestsByIdPerpsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetBacktestsByIdPerpsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetBacktestsByIdPerpsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetBacktestsByIdPerpsResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -27348,6 +28375,8 @@ type PostStrategiesResponse struct {
 	JSON409 *InternalAdaptersPrimaryHttpHandlerErrorResponse
 	// JSON429 the response for an HTTP 429 `application/json` response
 	JSON429 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalAdaptersPrimaryHttpHandlerErrorResponse
 }
 
 // GetJSON201 returns the response for an HTTP 201 `application/json` response
@@ -27373,6 +28402,11 @@ func (r PostStrategiesResponse) GetJSON409() *InternalAdaptersPrimaryHttpHandler
 // GetJSON429 returns the response for an HTTP 429 `application/json` response
 func (r PostStrategiesResponse) GetJSON429() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
 	return r.JSON429
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r PostStrategiesResponse) GetJSON500() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON500
 }
 
 // GetBody returns the raw response body bytes
@@ -27569,6 +28603,8 @@ type PostStrategiesValidateResponse struct {
 	JSON200 *PulsightInternalCorePortsInputStrategyValidation
 	// JSON400 the response for an HTTP 400 `application/json` response
 	JSON400 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalAdaptersPrimaryHttpHandlerErrorResponse
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -27579,6 +28615,11 @@ func (r PostStrategiesValidateResponse) GetJSON200() *PulsightInternalCorePortsI
 // GetJSON400 returns the response for an HTTP 400 `application/json` response
 func (r PostStrategiesValidateResponse) GetJSON400() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
 	return r.JSON400
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r PostStrategiesValidateResponse) GetJSON500() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON500
 }
 
 // GetBody returns the raw response body bytes
@@ -27751,6 +28792,8 @@ type PutStrategiesByIdResponse struct {
 	JSON403 *InternalAdaptersPrimaryHttpHandlerErrorResponse
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalAdaptersPrimaryHttpHandlerErrorResponse
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -27771,6 +28814,11 @@ func (r PutStrategiesByIdResponse) GetJSON403() *InternalAdaptersPrimaryHttpHand
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
 func (r PutStrategiesByIdResponse) GetJSON404() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
 	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r PutStrategiesByIdResponse) GetJSON500() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON500
 }
 
 // GetBody returns the raw response body bytes
@@ -30084,6 +31132,21 @@ func (c *ClientWithResponses) GetBacktestsLimitsWithResponse(ctx context.Context
 	return ParseGetBacktestsLimitsResponse(rsp)
 }
 
+// GetBacktestsOverviewWithResponse List Every Backtest
+//
+// The backtests of your account in one line each: the period, the main figures and a small curve. The backtests of a deleted strategy are left out.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/backtests/overview (the `GetBacktestsOverview` operationId).
+func (c *ClientWithResponses) GetBacktestsOverviewWithResponse(ctx context.Context, params *GetBacktestsOverviewParams, reqEditors ...RequestEditorFn) (*GetBacktestsOverviewResponse, error) {
+	rsp, err := c.GetBacktestsOverview(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetBacktestsOverviewResponse(rsp)
+}
+
 // PostBacktestsPickTokensWithBodyWithResponse Pick Backtest Tokens
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
@@ -30162,6 +31225,21 @@ func (c *ClientWithResponses) GetBacktestsByIdDeclinesWithResponse(ctx context.C
 		return nil, err
 	}
 	return ParseGetBacktestsByIdDeclinesResponse(rsp)
+}
+
+// GetBacktestsByIdPerpsWithResponse Perpetual Orders of a Backtest
+//
+// The orders, the refusals and the alerts of a backtest on perpetual markets, oldest first, with amounts in dollars. The lists stay empty until the backtest is done. A backtest on tokens has its trades instead.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/backtests/{id}/perps (the `GetBacktestsByIdPerps` operationId).
+func (c *ClientWithResponses) GetBacktestsByIdPerpsWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*GetBacktestsByIdPerpsResponse, error) {
+	rsp, err := c.GetBacktestsByIdPerps(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetBacktestsByIdPerpsResponse(rsp)
 }
 
 // GetBacktestsByIdTradesWithResponse List Backtest Trades
@@ -30389,7 +31467,7 @@ func (c *ClientWithResponses) GetMintsByPubkeyWithResponse(ctx context.Context, 
 
 // GetMintsByPubkeyActivityWithResponse Mint Activity Seed
 //
-// Returns the token's trades and network fees per minute over [from, to), in lamports and in micro-USD, with the totals before `from`. At most 25 hours. `fields` adds more: `tips`, `traders` (each minute's wallets as packed keys), `trader_base` (the wallets that traded before the range) and `launch` (the launch bundle and the first trade). The response's `fields` names what it carries.
+// Returns the token's trades and network fees per minute over [from, to), in lamports and in micro-USD, with the totals before `from`. At most 25 hours. `fields` adds more: `tips`, `traders` (each minute's wallets as packed keys), `trader_base` (the wallets that traded before the range), `launch` (the launch bundle and the first trade), `volumes` (buys and sells apart), `buyers` and `sellers` (packed keys). The response's `fields` names what it carries.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -32148,6 +33226,59 @@ func ParseGetBacktestsLimitsResponse(rsp *http.Response) (*GetBacktestsLimitsRes
 	return response, nil
 }
 
+// ParseGetBacktestsOverviewResponse parses an HTTP response from a GetBacktestsOverviewWithResponse call
+func ParseGetBacktestsOverviewResponse(rsp *http.Response) (*GetBacktestsOverviewResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetBacktestsOverviewResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []PulsightInternalCoreUsecasesBacktestRunOverview
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		var headers GetBacktestsOverviewResponse200Headers
+		if values := rsp.Header.Values("X-Total-Count"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Total-Count", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTotalCount = &value
+		}
+		response.Headers200 = &headers
+	}
+
+	return response, nil
+}
+
 // ParsePostBacktestsPickTokensResponse parses an HTTP response from a PostBacktestsPickTokensWithResponse call
 func ParsePostBacktestsPickTokensResponse(rsp *http.Response) (*PostBacktestsPickTokensResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -32318,6 +33449,46 @@ func ParseGetBacktestsByIdDeclinesResponse(rsp *http.Response) (*GetBacktestsByI
 			headers.XTotalCount = &value
 		}
 		response.Headers200 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseGetBacktestsByIdPerpsResponse parses an HTTP response from a GetBacktestsByIdPerpsWithResponse call
+func ParseGetBacktestsByIdPerpsResponse(rsp *http.Response) (*GetBacktestsByIdPerpsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetBacktestsByIdPerpsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PulsightInternalCoreUsecasesBacktestPerpRows
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
 	}
 
 	return response, nil
@@ -35039,6 +36210,13 @@ func ParsePostStrategiesResponse(rsp *http.Response) (*PostStrategiesResponse, e
 		}
 		response.JSON429 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
 	}
 
 	return response, nil
@@ -35185,6 +36363,13 @@ func ParsePostStrategiesValidateResponse(rsp *http.Response) (*PostStrategiesVal
 		}
 		response.JSON400 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
 	}
 
 	return response, nil
@@ -35313,6 +36498,13 @@ func ParsePutStrategiesByIdResponse(rsp *http.Response) (*PutStrategiesByIdRespo
 			return nil, err
 		}
 		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
 
 	}
 
