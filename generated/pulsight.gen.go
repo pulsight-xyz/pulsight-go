@@ -899,6 +899,27 @@ func (e PulsightInternalCoreDomainStrategyPerpSide) Valid() bool {
 	}
 }
 
+// Defines values for PulsightInternalCoreDomainStrategyPerpVenue.
+const (
+	PerpVenueGMTrade PulsightInternalCoreDomainStrategyPerpVenue = "gmtrade"
+	PerpVenueJupiter PulsightInternalCoreDomainStrategyPerpVenue = "jupiter"
+	PerpVenuePhoenix PulsightInternalCoreDomainStrategyPerpVenue = "phoenix"
+)
+
+// Valid indicates whether the value is a known member of the PulsightInternalCoreDomainStrategyPerpVenue enum.
+func (e PulsightInternalCoreDomainStrategyPerpVenue) Valid() bool {
+	switch e {
+	case PerpVenueGMTrade:
+		return true
+	case PerpVenueJupiter:
+		return true
+	case PerpVenuePhoenix:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for PulsightInternalCoreDomainStrategyVenueID.
 const (
 	VenueHyperliquid PulsightInternalCoreDomainStrategyVenueID = "hyperliquid"
@@ -1279,6 +1300,7 @@ const (
 	PerpDeclineCooldown         PulsightInternalCoreUsecasesBacktestPerpDeclineReason = "cooldown"
 	PerpDeclineDailyLoss        PulsightInternalCoreUsecasesBacktestPerpDeclineReason = "daily_loss"
 	PerpDeclineMarginCap        PulsightInternalCoreUsecasesBacktestPerpDeclineReason = "margin_cap"
+	PerpDeclineMarginTooSmall   PulsightInternalCoreUsecasesBacktestPerpDeclineReason = "margin_too_small"
 	PerpDeclineMaxPositions     PulsightInternalCoreUsecasesBacktestPerpDeclineReason = "max_positions"
 	PerpDeclineNotEnoughMargin  PulsightInternalCoreUsecasesBacktestPerpDeclineReason = "not_enough_margin"
 	PerpDeclineNothingToClose   PulsightInternalCoreUsecasesBacktestPerpDeclineReason = "nothing_to_close"
@@ -1286,6 +1308,7 @@ const (
 	PerpDeclineOpensPerPosition PulsightInternalCoreUsecasesBacktestPerpDeclineReason = "opens_per_position"
 	PerpDeclineOtherSide        PulsightInternalCoreUsecasesBacktestPerpDeclineReason = "other_side"
 	PerpDeclineOverLeverage     PulsightInternalCoreUsecasesBacktestPerpDeclineReason = "over_leverage"
+	PerpDeclinePoolIsFull       PulsightInternalCoreUsecasesBacktestPerpDeclineReason = "pool_is_full"
 	PerpDeclinePriceLimit       PulsightInternalCoreUsecasesBacktestPerpDeclineReason = "price_limit"
 	PerpDeclineThinBook         PulsightInternalCoreUsecasesBacktestPerpDeclineReason = "thin_book"
 	PerpDeclineUnpriced         PulsightInternalCoreUsecasesBacktestPerpDeclineReason = "unpriced"
@@ -1301,6 +1324,8 @@ func (e PulsightInternalCoreUsecasesBacktestPerpDeclineReason) Valid() bool {
 		return true
 	case PerpDeclineMarginCap:
 		return true
+	case PerpDeclineMarginTooSmall:
+		return true
 	case PerpDeclineMaxPositions:
 		return true
 	case PerpDeclineNotEnoughMargin:
@@ -1314,6 +1339,8 @@ func (e PulsightInternalCoreUsecasesBacktestPerpDeclineReason) Valid() bool {
 	case PerpDeclineOtherSide:
 		return true
 	case PerpDeclineOverLeverage:
+		return true
+	case PerpDeclinePoolIsFull:
 		return true
 	case PerpDeclinePriceLimit:
 		return true
@@ -2333,6 +2360,30 @@ func (e GetPerpsPositioningParamsVenue) Valid() bool {
 	}
 }
 
+// Defines values for GetPerpsTradedMarketsParamsPeriod.
+const (
+	GetPerpsTradedMarketsParamsPeriodAll  GetPerpsTradedMarketsParamsPeriod = "all"
+	GetPerpsTradedMarketsParamsPeriodN1d  GetPerpsTradedMarketsParamsPeriod = "1d"
+	GetPerpsTradedMarketsParamsPeriodN30d GetPerpsTradedMarketsParamsPeriod = "30d"
+	GetPerpsTradedMarketsParamsPeriodN7d  GetPerpsTradedMarketsParamsPeriod = "7d"
+)
+
+// Valid indicates whether the value is a known member of the GetPerpsTradedMarketsParamsPeriod enum.
+func (e GetPerpsTradedMarketsParamsPeriod) Valid() bool {
+	switch e {
+	case GetPerpsTradedMarketsParamsPeriodAll:
+		return true
+	case GetPerpsTradedMarketsParamsPeriodN1d:
+		return true
+	case GetPerpsTradedMarketsParamsPeriodN30d:
+		return true
+	case GetPerpsTradedMarketsParamsPeriodN7d:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for GetPerpsTradersParamsPeriod.
 const (
 	GetPerpsTradersParamsPeriodAll  GetPerpsTradersParamsPeriod = "all"
@@ -3296,9 +3347,12 @@ type InternalAdaptersPrimaryHttpHandlerPaginatedCreditLedger struct {
 
 // InternalAdaptersPrimaryHttpHandlerSimulationAssumptionsResponse defines model for internal_adapters_primary_http_handler.SimulationAssumptionsResponse.
 type InternalAdaptersPrimaryHttpHandlerSimulationAssumptionsResponse struct {
-	// PerpSimulationAssumptions The same for a backtest on perpetual markets, as in its
+	// PerpSimulationAssumptions The same for a backtest on the perpetual markets of Phoenix, as in its
 	// `perp_summary.simulation_assumptions`.
 	PerpSimulationAssumptions *[]string `json:"perp_simulation_assumptions,omitempty"`
+
+	// PerpSimulationAssumptionsByVenue The same for each venue of perpetual markets, such as `jupiter`.
+	PerpSimulationAssumptionsByVenue *map[string][]string `json:"perp_simulation_assumptions_by_venue,omitempty"`
 
 	// SimulationAssumptions What a backtest leaves out, in plain sentences. It is the same list as in each run's
 	// `summary.simulation_assumptions`.
@@ -6230,7 +6284,14 @@ type PulsightInternalCoreDomainPerpsMarket struct {
 
 	// PriceVenue The venue the price comes from: the one with an order book, else the one that
 	// trades the market most.
-	PriceVenue *PulsightInternalCoreDomainPerpsVenue     `json:"price_venue,omitempty"`
+	PriceVenue *PulsightInternalCoreDomainPerpsVenue `json:"price_venue,omitempty"`
+
+	// Rates The rates of the last hour on the venue that lists the market. Null when several
+	// venues are added up.
+	Rates *PulsightInternalCoreDomainPerpsRates `json:"rates"`
+
+	// ReopensAt When the market takes orders again. Null while a venue takes them.
+	ReopensAt  *string                                   `json:"reopens_at"`
 	Side       *PulsightInternalCoreDomainPerpsSideShare `json:"side,omitempty"`
 	Symbol     *string                                   `json:"symbol,omitempty"`
 	Traders24h *int                                      `json:"traders_24h,omitempty"`
@@ -6265,7 +6326,14 @@ type PulsightInternalCoreDomainPerpsMarketDetail struct {
 
 	// PriceVenue The venue the price comes from: the one with an order book, else the one that
 	// trades the market most.
-	PriceVenue *PulsightInternalCoreDomainPerpsVenue     `json:"price_venue,omitempty"`
+	PriceVenue *PulsightInternalCoreDomainPerpsVenue `json:"price_venue,omitempty"`
+
+	// Rates The rates of the last hour on the venue that lists the market. Null when several
+	// venues are added up.
+	Rates *PulsightInternalCoreDomainPerpsRates `json:"rates"`
+
+	// ReopensAt When the market takes orders again. Null while a venue takes them.
+	ReopensAt  *string                                   `json:"reopens_at"`
 	Side       *PulsightInternalCoreDomainPerpsSideShare `json:"side,omitempty"`
 	Symbol     *string                                   `json:"symbol,omitempty"`
 	Traders24h *int                                      `json:"traders_24h,omitempty"`
@@ -6695,6 +6763,29 @@ type PulsightInternalCoreDomainPerpsTradePage struct {
 	NextBefore *int `json:"next_before"`
 }
 
+// PulsightInternalCoreDomainPerpsTradedMarket defines model for pulsight_internal_core_domain_perps.TradedMarket.
+type PulsightInternalCoreDomainPerpsTradedMarket struct {
+	Class  *PulsightInternalCoreDomainPerpsClass `json:"class,omitempty"`
+	Closed *int                                  `json:"closed,omitempty"`
+	Market *string                               `json:"market,omitempty"`
+	Name   *string                               `json:"name,omitempty"`
+	Net    *PulsightInternalCoreDomainPerpsMoney `json:"net,omitempty"`
+
+	// Open Positions the wallets have open on it now.
+	Open *int `json:"open,omitempty"`
+
+	// Traders The wallets that traded it over the period or hold it now, the largest volume first.
+	Traders *[]string                             `json:"traders,omitempty"`
+	Venue   *PulsightInternalCoreDomainPerpsVenue `json:"venue,omitempty"`
+	Volume  *PulsightInternalCoreDomainPerpsMoney `json:"volume,omitempty"`
+}
+
+// PulsightInternalCoreDomainPerpsTradedMarkets defines model for pulsight_internal_core_domain_perps.TradedMarkets.
+type PulsightInternalCoreDomainPerpsTradedMarkets struct {
+	Items  *[]PulsightInternalCoreDomainPerpsTradedMarket `json:"items,omitempty"`
+	Period *PulsightInternalCoreDomainPerpsPeriod         `json:"period,omitempty"`
+}
+
 // PulsightInternalCoreDomainPerpsTraderMarkets defines model for pulsight_internal_core_domain_perps.TraderMarkets.
 type PulsightInternalCoreDomainPerpsTraderMarkets struct {
 	// Best The position closed over the period with the highest net result in dollars, and in
@@ -6926,6 +7017,16 @@ type PulsightInternalCoreDomainStrategyNodeKind = map[string]any
 
 // PulsightInternalCoreDomainStrategyPerpSide defines model for pulsight_internal_core_domain_strategy.PerpSide.
 type PulsightInternalCoreDomainStrategyPerpSide string
+
+// PulsightInternalCoreDomainStrategyPerpVenue defines model for pulsight_internal_core_domain_strategy.PerpVenue.
+type PulsightInternalCoreDomainStrategyPerpVenue string
+
+// PulsightInternalCoreDomainStrategyPerpVenueMarket defines model for pulsight_internal_core_domain_strategy.PerpVenueMarket.
+type PulsightInternalCoreDomainStrategyPerpVenueMarket struct {
+	// Market The symbol, such as `SOL`.
+	Market *string                                      `json:"market,omitempty"`
+	Venue  *PulsightInternalCoreDomainStrategyPerpVenue `json:"venue,omitempty"`
+}
 
 // PulsightInternalCoreDomainStrategyRecord defines model for pulsight_internal_core_domain_strategy.Record.
 type PulsightInternalCoreDomainStrategyRecord struct {
@@ -7239,7 +7340,23 @@ type PulsightInternalCoreDomainTraderTrader struct {
 	LandedTxsAll *int    `json:"landed_txs_all,omitempty"`
 
 	// LastActiveTimestamp Activity
-	LastActiveTimestamp        *int     `json:"last_active_timestamp,omitempty"`
+	LastActiveTimestamp *int `json:"last_active_timestamp,omitempty"`
+
+	// LosingSells1d The sells of the last day that lost money in SOL.
+	LosingSells1d    *int `json:"losing_sells_1d,omitempty"`
+	LosingSells1dUsd *int `json:"losing_sells_1d_usd,omitempty"`
+
+	// LosingSells30d The sells of the last 30 days that lost money in SOL.
+	LosingSells30d    *int `json:"losing_sells_30d,omitempty"`
+	LosingSells30dUsd *int `json:"losing_sells_30d_usd,omitempty"`
+
+	// LosingSells7d The sells of the last 7 days that lost money in SOL.
+	LosingSells7d    *int `json:"losing_sells_7d,omitempty"`
+	LosingSells7dUsd *int `json:"losing_sells_7d_usd,omitempty"`
+
+	// LosingSellsAll Every sell that lost money in SOL.
+	LosingSellsAll             *int     `json:"losing_sells_all,omitempty"`
+	LosingSellsAllUsd          *int     `json:"losing_sells_all_usd,omitempty"`
 	MedianBuyCountPerToken     *float32 `json:"median_buy_count_per_token,omitempty"`
 	MedianFirstBuyReactivity   *float32 `json:"median_first_buy_reactivity,omitempty"`
 	MedianHoldingTime          *float32 `json:"median_holding_time,omitempty"`
@@ -7364,14 +7481,30 @@ type PulsightInternalCoreDomainTraderTrader struct {
 	TxFees7dUsd   *float32 `json:"tx_fees_7d_usd,omitempty"`
 	UpdatedAt     *string  `json:"updated_at,omitempty"`
 	WalletAddress *string  `json:"wallet_address,omitempty"`
-	Winrate1d     *float32 `json:"winrate_1d,omitempty"`
-	Winrate1dUsd  *float32 `json:"winrate_1d_usd,omitempty"`
-	Winrate30d    *float32 `json:"winrate_30d,omitempty"`
-	Winrate30dUsd *float32 `json:"winrate_30d_usd,omitempty"`
-	Winrate7d     *float32 `json:"winrate_7d,omitempty"`
-	Winrate7dUsd  *float32 `json:"winrate_7d_usd,omitempty"`
-	WinrateAll    *float32 `json:"winrate_all,omitempty"`
-	WinrateAllUsd *float32 `json:"winrate_all_usd,omitempty"`
+
+	// WinningSells1d The sells of the last day that made a profit in SOL. The `_usd` fields count them in USD.
+	WinningSells1d    *int `json:"winning_sells_1d,omitempty"`
+	WinningSells1dUsd *int `json:"winning_sells_1d_usd,omitempty"`
+
+	// WinningSells30d The sells of the last 30 days that made a profit in SOL. The `_usd` fields count them in USD.
+	WinningSells30d    *int `json:"winning_sells_30d,omitempty"`
+	WinningSells30dUsd *int `json:"winning_sells_30d_usd,omitempty"`
+
+	// WinningSells7d The sells of the last 7 days that made a profit in SOL. The `_usd` fields count them in USD.
+	WinningSells7d    *int `json:"winning_sells_7d,omitempty"`
+	WinningSells7dUsd *int `json:"winning_sells_7d_usd,omitempty"`
+
+	// WinningSellsAll Every sell that made a profit in SOL. The `_usd` fields count them in USD.
+	WinningSellsAll    *int     `json:"winning_sells_all,omitempty"`
+	WinningSellsAllUsd *int     `json:"winning_sells_all_usd,omitempty"`
+	Winrate1d          *float32 `json:"winrate_1d,omitempty"`
+	Winrate1dUsd       *float32 `json:"winrate_1d_usd,omitempty"`
+	Winrate30d         *float32 `json:"winrate_30d,omitempty"`
+	Winrate30dUsd      *float32 `json:"winrate_30d_usd,omitempty"`
+	Winrate7d          *float32 `json:"winrate_7d,omitempty"`
+	Winrate7dUsd       *float32 `json:"winrate_7d_usd,omitempty"`
+	WinrateAll         *float32 `json:"winrate_all,omitempty"`
+	WinrateAllUsd      *float32 `json:"winrate_all_usd,omitempty"`
 }
 
 // PulsightInternalCoreDomainTraderTradesPerTokenTrait defines model for pulsight_internal_core_domain_trader.TradesPerTokenTrait.
@@ -7768,17 +7901,17 @@ type PulsightInternalCoreUsecasesBacktestBacktestDecline struct {
 
 // PulsightInternalCoreUsecasesBacktestBacktestEstimate defines model for pulsight_internal_core_usecases_backtest.BacktestEstimate.
 type PulsightInternalCoreUsecasesBacktestBacktestEstimate struct {
-	// Credits What the run should cost, in api credits: 10 per token and day, 20 below a one-minute
-	// timeframe, doubled when each pool is simulated, and doubled again when the strategy uses an
-	// `any_trade` block. At least 100, and never more than `credits_hold`.
+	// Credits What the run should cost, in api credits: 10 per token or perpetual market and day, 20 below
+	// a one-minute timeframe, doubled when each pool is simulated, and doubled again when the
+	// strategy uses an `any_trade` block. At least 100, and never more than `credits_hold`.
 	Credits *int `json:"credits,omitempty"`
 
 	// CreditsHold The credits taken before the run starts, for the most tokens it can have. What is above the
 	// run's price comes back once its tokens are known.
 	CreditsHold *int `json:"credits_hold,omitempty"`
 
-	// EstimatedTicks The size of the run in ticks: the candles in the window, times its tokens, times their pools
-	// when each is simulated.
+	// EstimatedTicks The size of the run in ticks: the candles in the window, times its tokens or perpetual
+	// markets, times the pools of a token when each is simulated.
 	EstimatedTicks *int `json:"estimated_ticks,omitempty"`
 
 	// MaxTickBudget The largest run accepted, in ticks, whatever its price.
@@ -7788,10 +7921,11 @@ type PulsightInternalCoreUsecasesBacktestBacktestEstimate struct {
 	MaxWindowSecs *int `json:"max_window_secs,omitempty"`
 
 	// MintsCount How many tokens the run would have: the ones you listed, or those the strategy's own
-	// selection finds over the window.
+	// selection finds over the window. On perpetual markets, how many markets: the ones it picks,
+	// or those its traders trade over the window.
 	MintsCount *int `json:"mints_count,omitempty"`
 
-	// Warnings What to know about the tokens found, such as a selection that stopped at its limit.
+	// Warnings What to know about the tokens or markets found, such as a selection that stopped at its limit.
 	Warnings *[]string `json:"warnings,omitempty"`
 
 	// WithinBudget True when `estimated_ticks` is within `max_tick_budget`.
@@ -8295,6 +8429,9 @@ type PulsightInternalCoreUsecasesBacktestPerpAlert struct {
 	Rule   *PulsightInternalCoreUsecasesBacktestOrderRule `json:"rule,omitempty"`
 	Text   *string                                        `json:"text,omitempty"`
 	Ts     *int                                           `json:"ts,omitempty"`
+
+	// Venue The exchange of the market.
+	Venue *PulsightInternalCoreDomainStrategyPerpVenue `json:"venue,omitempty"`
 }
 
 // PulsightInternalCoreUsecasesBacktestPerpDecline defines model for pulsight_internal_core_usecases_backtest.PerpDecline.
@@ -8312,6 +8449,9 @@ type PulsightInternalCoreUsecasesBacktestPerpDecline struct {
 	Signature *string                                                `json:"signature,omitempty"`
 	Trader    *string                                                `json:"trader,omitempty"`
 	Ts        *int                                                   `json:"ts,omitempty"`
+
+	// Venue The exchange of the market.
+	Venue *PulsightInternalCoreDomainStrategyPerpVenue `json:"venue,omitempty"`
 }
 
 // PulsightInternalCoreUsecasesBacktestPerpDeclineReason defines model for pulsight_internal_core_usecases_backtest.PerpDeclineReason.
@@ -8349,6 +8489,9 @@ type PulsightInternalCoreUsecasesBacktestPerpOpenPosition struct {
 	ResultUsd *float32                                    `json:"result_usd,omitempty"`
 	Side      *PulsightInternalCoreDomainStrategyPerpSide `json:"side,omitempty"`
 	Size      *float32                                    `json:"size,omitempty"`
+
+	// Venue The exchange of the market.
+	Venue *PulsightInternalCoreDomainStrategyPerpVenue `json:"venue,omitempty"`
 }
 
 // PulsightInternalCoreUsecasesBacktestPerpOrder defines model for pulsight_internal_core_usecases_backtest.PerpOrder.
@@ -8402,6 +8545,9 @@ type PulsightInternalCoreUsecasesBacktestPerpOrder struct {
 
 	// Usd The size of the order in dollars.
 	Usd *float32 `json:"usd,omitempty"`
+
+	// Venue The exchange of the market.
+	Venue *PulsightInternalCoreDomainStrategyPerpVenue `json:"venue,omitempty"`
 }
 
 // PulsightInternalCoreUsecasesBacktestPerpRows defines model for pulsight_internal_core_usecases_backtest.PerpRows.
@@ -8431,10 +8577,13 @@ type PulsightInternalCoreUsecasesBacktestPerpSummary struct {
 	FeesUsd   *float32 `json:"fees_usd,omitempty"`
 
 	// FundingUsd The funding received. Negative when it was paid.
-	FundingUsd     *float32 `json:"funding_usd,omitempty"`
-	Liquidated     *int     `json:"liquidated,omitempty"`
-	Lost           *int     `json:"lost,omitempty"`
-	MaxDrawdownPct *float32 `json:"max_drawdown_pct,omitempty"`
+	FundingUsd *float32 `json:"funding_usd,omitempty"`
+	Liquidated *int     `json:"liquidated,omitempty"`
+	Lost       *int     `json:"lost,omitempty"`
+
+	// Markets The markets it traded: the ones you picked, or the ones your traders traded in the period.
+	Markets        *[]PulsightInternalCoreDomainStrategyPerpVenueMarket `json:"markets,omitempty"`
+	MaxDrawdownPct *float32                                             `json:"max_drawdown_pct,omitempty"`
 
 	// MaxDrawdownUsd The largest fall from a high, in dollars and in percent.
 	MaxDrawdownUsd *float32 `json:"max_drawdown_usd,omitempty"`
@@ -8532,7 +8681,7 @@ type PulsightInternalCoreUsecasesBacktestRunOverview struct {
 	FinishedAt *string `json:"finished_at,omitempty"`
 	Id         *string `json:"id,omitempty"`
 
-	// Markets The perpetual markets it played. Absent on tokens.
+	// Markets The perpetual markets it played, each named once whatever its exchanges. Absent on tokens.
 	Markets *[]string `json:"markets,omitempty"`
 
 	// Mint The token of a run on a single one.
@@ -8799,13 +8948,29 @@ type PulsightInternalCoreUsecasesTraderTraderListItem struct {
 
 	// Label The name of a known wallet, such as "Bybit". `label_type` gives its kind, such as "cex" or
 	// "kol". Empty when unknown.
-	Label                  *string  `json:"label,omitempty"`
-	LabelType              *string  `json:"label_type,omitempty"`
-	LandedTxs1d            *int     `json:"landed_txs_1d,omitempty"`
-	LandedTxs30d           *int     `json:"landed_txs_30d,omitempty"`
-	LandedTxs7d            *int     `json:"landed_txs_7d,omitempty"`
-	LandedTxsAll           *int     `json:"landed_txs_all,omitempty"`
-	LastActiveTimestamp    *int     `json:"last_active_timestamp,omitempty"`
+	Label               *string `json:"label,omitempty"`
+	LabelType           *string `json:"label_type,omitempty"`
+	LandedTxs1d         *int    `json:"landed_txs_1d,omitempty"`
+	LandedTxs30d        *int    `json:"landed_txs_30d,omitempty"`
+	LandedTxs7d         *int    `json:"landed_txs_7d,omitempty"`
+	LandedTxsAll        *int    `json:"landed_txs_all,omitempty"`
+	LastActiveTimestamp *int    `json:"last_active_timestamp,omitempty"`
+
+	// LosingSells1d The sells of the last day that lost money in SOL.
+	LosingSells1d    *int `json:"losing_sells_1d,omitempty"`
+	LosingSells1dUsd *int `json:"losing_sells_1d_usd,omitempty"`
+
+	// LosingSells30d The sells of the last 30 days that lost money in SOL.
+	LosingSells30d    *int `json:"losing_sells_30d,omitempty"`
+	LosingSells30dUsd *int `json:"losing_sells_30d_usd,omitempty"`
+
+	// LosingSells7d The sells of the last 7 days that lost money in SOL.
+	LosingSells7d    *int `json:"losing_sells_7d,omitempty"`
+	LosingSells7dUsd *int `json:"losing_sells_7d_usd,omitempty"`
+
+	// LosingSellsAll Every sell that lost money in SOL.
+	LosingSellsAll         *int     `json:"losing_sells_all,omitempty"`
+	LosingSellsAllUsd      *int     `json:"losing_sells_all_usd,omitempty"`
 	MedianBuyCountPerToken *float32 `json:"median_buy_count_per_token,omitempty"`
 
 	// MedianBuyImpactPct30d The median price move of the wallet's buys over the last 30 days, in percent.
@@ -8967,14 +9132,30 @@ type PulsightInternalCoreUsecasesTraderTraderListItem struct {
 	TxFees7dUsd   *float32 `json:"tx_fees_7d_usd,omitempty"`
 	UpdatedAt     *string  `json:"updated_at,omitempty"`
 	WalletAddress *string  `json:"wallet_address,omitempty"`
-	Winrate1d     *float32 `json:"winrate_1d,omitempty"`
-	Winrate1dUsd  *float32 `json:"winrate_1d_usd,omitempty"`
-	Winrate30d    *float32 `json:"winrate_30d,omitempty"`
-	Winrate30dUsd *float32 `json:"winrate_30d_usd,omitempty"`
-	Winrate7d     *float32 `json:"winrate_7d,omitempty"`
-	Winrate7dUsd  *float32 `json:"winrate_7d_usd,omitempty"`
-	WinrateAll    *float32 `json:"winrate_all,omitempty"`
-	WinrateAllUsd *float32 `json:"winrate_all_usd,omitempty"`
+
+	// WinningSells1d The sells of the last day that made a profit in SOL. The `_usd` fields count them in USD.
+	WinningSells1d    *int `json:"winning_sells_1d,omitempty"`
+	WinningSells1dUsd *int `json:"winning_sells_1d_usd,omitempty"`
+
+	// WinningSells30d The sells of the last 30 days that made a profit in SOL. The `_usd` fields count them in USD.
+	WinningSells30d    *int `json:"winning_sells_30d,omitempty"`
+	WinningSells30dUsd *int `json:"winning_sells_30d_usd,omitempty"`
+
+	// WinningSells7d The sells of the last 7 days that made a profit in SOL. The `_usd` fields count them in USD.
+	WinningSells7d    *int `json:"winning_sells_7d,omitempty"`
+	WinningSells7dUsd *int `json:"winning_sells_7d_usd,omitempty"`
+
+	// WinningSellsAll Every sell that made a profit in SOL. The `_usd` fields count them in USD.
+	WinningSellsAll    *int     `json:"winning_sells_all,omitempty"`
+	WinningSellsAllUsd *int     `json:"winning_sells_all_usd,omitempty"`
+	Winrate1d          *float32 `json:"winrate_1d,omitempty"`
+	Winrate1dUsd       *float32 `json:"winrate_1d_usd,omitempty"`
+	Winrate30d         *float32 `json:"winrate_30d,omitempty"`
+	Winrate30dUsd      *float32 `json:"winrate_30d_usd,omitempty"`
+	Winrate7d          *float32 `json:"winrate_7d,omitempty"`
+	Winrate7dUsd       *float32 `json:"winrate_7d_usd,omitempty"`
+	WinrateAll         *float32 `json:"winrate_all,omitempty"`
+	WinrateAllUsd      *float32 `json:"winrate_all_usd,omitempty"`
 }
 
 // PulsightInternalCoreUsecasesTraderTraderListResult defines model for pulsight_internal_core_usecases_trader.TraderListResult.
@@ -9155,6 +9336,9 @@ type GetMintsParams struct {
 
 	// Search The start of a token's address, a part of its name or symbol, or a pool address, which lists that pool's tokens first with `matched_pool`. It also lifts the default liquidity floor
 	Search *string `form:"search,omitempty" json:"search,omitempty"`
+
+	// Mint Only these tokens, at most 100 (repeatable or comma-separated). It also lifts the default liquidity floor, and a token that did not trade in the last 24 hours is left out
+	Mint *[]string `form:"mint,omitempty" json:"mint,omitempty"`
 
 	// Sort trades, traders, recent, volume, buys, sells, net_buy, price_change, liquidity_usdc, age (newest first) or organic (number of organic traders)
 	Sort *string `form:"sort,omitempty" json:"sort,omitempty"`
@@ -9766,6 +9950,18 @@ type GetPerpsPositioningParamsPeriod string
 // GetPerpsPositioningParamsVenue defines parameters for GetPerpsPositioning.
 type GetPerpsPositioningParamsVenue string
 
+// GetPerpsTradedMarketsParams defines parameters for GetPerpsTradedMarkets.
+type GetPerpsTradedMarketsParams struct {
+	// Trader The wallets, at most 100 (repeatable or comma-separated)
+	Trader []string `form:"trader" json:"trader"`
+
+	// Period Period
+	Period *GetPerpsTradedMarketsParamsPeriod `form:"period,omitempty" json:"period,omitempty"`
+}
+
+// GetPerpsTradedMarketsParamsPeriod defines parameters for GetPerpsTradedMarkets.
+type GetPerpsTradedMarketsParamsPeriod string
+
 // GetPerpsTradersParams defines parameters for GetPerpsTraders.
 type GetPerpsTradersParams struct {
 	// Period Period the traders are ranked and filtered over
@@ -9780,11 +9976,14 @@ type GetPerpsTradersParams struct {
 	// Unit Currency money is ranked and filtered in
 	Unit *GetPerpsTradersParamsUnit `form:"unit,omitempty" json:"unit,omitempty"`
 
-	// Scope known keeps the wallets that carry a public label, all ranks everyone. When absent, known once 20 of them trade, all until then: `scope` in the answer says which. A search ignores it.
+	// Scope known keeps the wallets that carry a public label, all ranks everyone. When absent, known once 20 of them trade, all until then: `scope` in the answer says which. A search and `trader` ignore it.
 	Scope *GetPerpsTradersParamsScope `form:"scope,omitempty" json:"scope,omitempty"`
 
-	// Search Wallet address, or its first characters
+	// Search A wallet address, its first characters, or a part of a known wallet's name
 	Search *string `form:"search,omitempty" json:"search,omitempty"`
+
+	// Trader Only these wallets, at most 100 (repeatable or comma-separated)
+	Trader *[]string `form:"trader,omitempty" json:"trader,omitempty"`
 
 	// Market Only traders with a position open now on this market, by its symbol (SOL)
 	Market *string `form:"market,omitempty" json:"market,omitempty"`
@@ -10296,11 +10495,17 @@ type GetTradersParams struct {
 	// Direction Sort Direction
 	Direction *string `form:"direction,omitempty" json:"direction,omitempty"`
 
-	// Window The window the page is ranked over. It lists the traders with at least 10 trades in the last 30 days who traded in the window, or all of them for the lifetime. A `search`, `favorites_only` or `tracked_only` page matches wallets whatever their activity. An `f=` filter without a window reads 30 days when window=30d, and 7 days otherwise.
+	// Window The window the page is ranked over. It lists the traders with at least 10 trades in the last 30 days who traded in the window, or all of them for the lifetime. A `search`, `wallet`, `favorites_only` or `tracked_only` page matches wallets whatever their activity. An `f=` filter without a window reads 30 days when window=30d, and 7 days otherwise.
 	Window *GetTradersParamsWindow `form:"window,omitempty" json:"window,omitempty"`
 
 	// F Filters as `key[_window]|op|value[|value2]`, combined with AND. A key without a window reads 30 days when window=30d, and 7 days otherwise. A buy-impact key needs its window on a 1d or all page. `label|any|<category>[,<category>]` keeps the known wallets of these categories, such as kol, pumpfun or fomo, and `label|any|*` every known wallet.
 	F *[]string `form:"f,omitempty" json:"f,omitempty"`
+
+	// Search A wallet address, its first characters, or a part of a known wallet's name
+	Search *string `form:"search,omitempty" json:"search,omitempty"`
+
+	// Wallet Only these wallets, at most 100 (repeatable or comma-separated)
+	Wallet *[]string `form:"wallet,omitempty" json:"wallet,omitempty"`
 
 	// FavoritesOnly Restrict to the caller's favorited traders (authenticated only)
 	FavoritesOnly *bool `form:"favorites_only,omitempty" json:"favorites_only,omitempty"`
@@ -10326,7 +10531,7 @@ type GetTradersParamsWindow string
 
 // GetTradersSearchParams defines parameters for GetTradersSearch.
 type GetTradersSearchParams struct {
-	// Q Wallet address or address prefix
+	// Q A wallet address, its first characters, or a part of a known wallet's name
 	Q *string `form:"q,omitempty" json:"q,omitempty"`
 
 	// Chain Blockchain. Only `sol` is accepted, and it is the default.
@@ -10980,6 +11185,13 @@ type ClientInterface interface {
 	// Corresponds with GET /api/perps/positioning (the `GetPerpsPositioning` operationId).
 	GetPerpsPositioning(ctx context.Context, params *GetPerpsPositioningParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetPerpsTradedMarkets Perps markets of a list of wallets
+	//
+	// Every market a list of wallets traded over a period, or holds a position on now. There is one entry per market and venue, the largest volume first. Figures add the wallets up, and `traders` names them.
+	//
+	// Corresponds with GET /api/perps/traded-markets (the `GetPerpsTradedMarkets` operationId).
+	GetPerpsTradedMarkets(ctx context.Context, params *GetPerpsTradedMarketsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetPerpsTraders Perps leaderboard
 	//
 	// Perps traders ranked on one figure of a period, with what each holds now. Net PnL is realized PnL plus funding minus fees. A rank on win rate, return, profit factor, hold or leverage needs `min_closed` closed positions. Money is a `{sol, usd}` pair in lamports and micro-dollars, or micro-dollars alone when its name ends in `_usd`.
@@ -11364,7 +11576,7 @@ type ClientInterface interface {
 
 	// GetTradersSearch Search Traders
 	//
-	// Finds traders by wallet address, whole or by its first characters.
+	// Finds traders by wallet address, whole or by its first characters, or by a part of a known wallet's name.
 	//
 	// Corresponds with GET /api/traders/search (the `GetTradersSearch` operationId).
 	GetTradersSearch(ctx context.Context, params *GetTradersSearchParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -12552,6 +12764,23 @@ func (c *Client) GetPerpsPositioning(ctx context.Context, params *GetPerpsPositi
 	return c.Client.Do(req)
 }
 
+// GetPerpsTradedMarkets Perps markets of a list of wallets
+//
+// Every market a list of wallets traded over a period, or holds a position on now. There is one entry per market and venue, the largest volume first. Figures add the wallets up, and `traders` names them.
+//
+// Corresponds with GET /api/perps/traded-markets (the `GetPerpsTradedMarkets` operationId).
+func (c *Client) GetPerpsTradedMarkets(ctx context.Context, params *GetPerpsTradedMarketsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetPerpsTradedMarketsRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // GetPerpsTraders Perps leaderboard
 //
 // Perps traders ranked on one figure of a period, with what each holds now. Net PnL is realized PnL plus funding minus fees. A rank on win rate, return, profit factor, hold or leverage needs `min_closed` closed positions. Money is a `{sol, usd}` pair in lamports and micro-dollars, or micro-dollars alone when its name ends in `_usd`.
@@ -13476,7 +13705,7 @@ func (c *Client) GetTradersByWalletByWalletAddress(ctx context.Context, walletAd
 
 // GetTradersSearch Search Traders
 //
-// Finds traders by wallet address, whole or by its first characters.
+// Finds traders by wallet address, whole or by its first characters, or by a part of a known wallet's name.
 //
 // Corresponds with GET /api/traders/search (the `GetTradersSearch` operationId).
 func (c *Client) GetTradersSearch(ctx context.Context, params *GetTradersSearchParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -15173,6 +15402,18 @@ func NewGetMintsRequest(server string, params *GetMintsParams) (*http.Request, e
 		if params.Search != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "search", *params.Search, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Mint != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "mint", *params.Mint, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -18365,6 +18606,72 @@ func NewGetPerpsPositioningRequest(server string, params *GetPerpsPositioningPar
 	return req, nil
 }
 
+// NewGetPerpsTradedMarketsRequest constructs an http.Request for the GetPerpsTradedMarkets method
+func NewGetPerpsTradedMarketsRequest(server string, params *GetPerpsTradedMarketsParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/perps/traded-markets"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Trader != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "trader", params.Trader, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Period != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "period", *params.Period, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewGetPerpsTradersRequest constructs an http.Request for the GetPerpsTraders method
 func NewGetPerpsTradersRequest(server string, params *GetPerpsTradersParams) (*http.Request, error) {
 	var err error
@@ -18456,6 +18763,18 @@ func NewGetPerpsTradersRequest(server string, params *GetPerpsTradersParams) (*h
 		if params.Search != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "search", *params.Search, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Trader != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "trader", *params.Trader, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -21698,6 +22017,30 @@ func NewGetTradersRequest(server string, params *GetTradersParams) (*http.Reques
 
 		}
 
+		if params.Search != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "search", *params.Search, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Wallet != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "wallet", *params.Wallet, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.FavoritesOnly != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "favorites_only", *params.FavoritesOnly, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
@@ -23467,6 +23810,15 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /api/perps/positioning (the `GetPerpsPositioning` operationId).
 	GetPerpsPositioningWithResponse(ctx context.Context, params *GetPerpsPositioningParams, reqEditors ...RequestEditorFn) (*GetPerpsPositioningResponse, error)
 
+	// GetPerpsTradedMarketsWithResponse Perps markets of a list of wallets
+	//
+	// Every market a list of wallets traded over a period, or holds a position on now. There is one entry per market and venue, the largest volume first. Figures add the wallets up, and `traders` names them.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/perps/traded-markets (the `GetPerpsTradedMarkets` operationId).
+	GetPerpsTradedMarketsWithResponse(ctx context.Context, params *GetPerpsTradedMarketsParams, reqEditors ...RequestEditorFn) (*GetPerpsTradedMarketsResponse, error)
+
 	// GetPerpsTradersWithResponse Perps leaderboard
 	//
 	// Perps traders ranked on one figure of a period, with what each holds now. Net PnL is realized PnL plus funding minus fees. A rank on win rate, return, profit factor, hold or leverage needs `min_closed` closed positions. Money is a `{sol, usd}` pair in lamports and micro-dollars, or micro-dollars alone when its name ends in `_usd`.
@@ -23923,7 +24275,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetTradersSearchWithResponse Search Traders
 	//
-	// Finds traders by wallet address, whole or by its first characters.
+	// Finds traders by wallet address, whole or by its first characters, or by a part of a known wallet's name.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -27470,6 +27822,61 @@ func (r GetPerpsPositioningResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetPerpsPositioningResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetPerpsTradedMarketsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *PulsightInternalCoreDomainPerpsTradedMarkets
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalAdaptersPrimaryHttpHandlerErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetPerpsTradedMarketsResponse) GetJSON200() *PulsightInternalCoreDomainPerpsTradedMarkets {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetPerpsTradedMarketsResponse) GetJSON400() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetPerpsTradedMarketsResponse) GetJSON500() *InternalAdaptersPrimaryHttpHandlerErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetPerpsTradedMarketsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetPerpsTradedMarketsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetPerpsTradedMarketsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetPerpsTradedMarketsResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -31960,6 +32367,21 @@ func (c *ClientWithResponses) GetPerpsPositioningWithResponse(ctx context.Contex
 	return ParseGetPerpsPositioningResponse(rsp)
 }
 
+// GetPerpsTradedMarketsWithResponse Perps markets of a list of wallets
+//
+// Every market a list of wallets traded over a period, or holds a position on now. There is one entry per market and venue, the largest volume first. Figures add the wallets up, and `traders` names them.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/perps/traded-markets (the `GetPerpsTradedMarkets` operationId).
+func (c *ClientWithResponses) GetPerpsTradedMarketsWithResponse(ctx context.Context, params *GetPerpsTradedMarketsParams, reqEditors ...RequestEditorFn) (*GetPerpsTradedMarketsResponse, error) {
+	rsp, err := c.GetPerpsTradedMarkets(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetPerpsTradedMarketsResponse(rsp)
+}
+
 // GetPerpsTradersWithResponse Perps leaderboard
 //
 // Perps traders ranked on one figure of a period, with what each holds now. Net PnL is realized PnL plus funding minus fees. A rank on win rate, return, profit factor, hold or leverage needs `min_closed` closed positions. Money is a `{sol, usd}` pair in lamports and micro-dollars, or micro-dollars alone when its name ends in `_usd`.
@@ -32740,7 +33162,7 @@ func (c *ClientWithResponses) GetTradersByWalletByWalletAddressWithResponse(ctx 
 
 // GetTradersSearchWithResponse Search Traders
 //
-// Finds traders by wallet address, whole or by its first characters.
+// Finds traders by wallet address, whole or by its first characters, or by a part of a known wallet's name.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -35509,6 +35931,46 @@ func ParseGetPerpsPositioningResponse(rsp *http.Response) (*GetPerpsPositioningR
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest PulsightInternalCoreDomainPerpsPositioning
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalAdaptersPrimaryHttpHandlerErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetPerpsTradedMarketsResponse parses an HTTP response from a GetPerpsTradedMarketsWithResponse call
+func ParseGetPerpsTradedMarketsResponse(rsp *http.Response) (*GetPerpsTradedMarketsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetPerpsTradedMarketsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PulsightInternalCoreDomainPerpsTradedMarkets
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
